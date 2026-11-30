@@ -247,3 +247,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-231**: carregar_velocidades atribui direto no campo
 - **ALT-232**: Velocidade por faixa — base (Faixa.patio, VELOCIDADE_GERAL, Trem.velocidade)
 - **ALT-233**: Pátio de cada faixa (ISN, PST, PCX, PMC)
+- **ALT-234**: Velocidade nos move-to da circulação e do ISN (por faixa de destino)

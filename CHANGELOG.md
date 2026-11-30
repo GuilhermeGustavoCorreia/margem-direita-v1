@@ -2725,3 +2725,12 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Decidido para a parte 3:** os move-to sem faixa de destino usam o pátio direto: `ir_encoste_coperXI` (GestorDeCirculacao) → PST; `ir_linha02` (GestorDeISN) → ISN.
 - **Sem validação no startup:** faixa sem pátio só aparece no `Log.warn` do `Trem.velocidade()` quando usada.
 - **Arquivos:** `_alp/Agents/GestorDeCirculacao/Variables.xml`, `_alp/Agents/GestorDeISN/Variables.xml`
+
+## ALT-234 — velocidade-nos-move-to-da-circulacao
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 3 de 5 da velocidade por faixa. `cruiseSpeed` (km/h) preenchido nos 50 TrainMoveTo da circulação e do ISN (antes vazio: o trem andava na velocidade de criação, em geral 24 km/h).
+  - 41 `ir_*`/`recuar_*` do GestorDeCirculacao e 7 `ir_isn_*` do GestorDeISN: `((Trem) train).velocidade(faixa_<destino>)`, com a faixa da track de destino do bloco (não o `faixa_atual`). Ex.: `ir_via1_intermar_a_tec` → `faixa_via1_intermar_a`; `recuar_intervalo4000_b` → `faixa_intervalo4000_b`.
+  - `ir_encoste_coperXI` → `VELOCIDADE_PST`; `ir_linha02` (ISN) → `VELOCIDADE_ISN` (destino é ponto, sem faixa).
+- **Efeito esperado:** ISN e PST a 20 km/h, PMC e PCX a 12 km/h (antes 24). A velocidade fica com o trem: até a parte 4, o terminal manobra na velocidade da última faixa (ex.: trem que chega ao T39 pelo PMC manobra a 12).
+- **Arquivos:** `_alp/Agents/GestorDeCirculacao/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `docs/gestores.md`

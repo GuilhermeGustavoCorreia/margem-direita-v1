@@ -2129,6 +2129,10 @@ seguir_para_faixa((Trem) agent, faixa_isn_a, faixa_isn_b, "nascimento");]]></Cod
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_a)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2463,6 +2467,10 @@ seguir_para_faixa((Trem) agent, faixa_isn_b, faixa_isn_c, "fim isn_linha01_a");]
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_b)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2799,6 +2807,10 @@ seguir_para_faixa(trem, faixa_isn_c, trem.estacionarISN ? faixa_isn_linha02_e : 
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_c)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -3092,6 +3104,10 @@ seguir_para_faixa((Trem) agent, faixa_isn_d, faixa_isn_e, "fim isn_linha01_c");]
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_linha02_e)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -3244,6 +3260,10 @@ faixa_isn_linha02_e.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_ISN]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -3780,6 +3800,10 @@ seguir_para_faixa(trem, faixa_isn_porteira, main().gestorDeCirculacao.faixa_val_
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_d)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4114,6 +4138,10 @@ seguir_para_faixa((Trem) agent, faixa_isn_e, faixa_isn_porteira, "fim isn_linha0
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_e)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4448,6 +4476,10 @@ seguir_para_faixa((Trem) agent, faixa_isn_porteira, main().gestorDeCirculacao.fa
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[((Trem) train).velocidade(faixa_isn_porteira)]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
