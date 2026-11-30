@@ -2742,3 +2742,15 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Inclui:** `reencostarTraseira` do CoperXI (destino `pst_marginal_a`) e movimentos até pontos de linhas compartilhadas (ex.: `paraFrente` do T39): todos com a velocidade de manobra.
 - **Efeito esperado:** manobra de ~24 para 8 km/h; ciclos dos terminais mais longos.
 - **Arquivos:** `_alp/Agents/{ADM,Bracell,CoperXI,CoperXXI,CostaLeite,Eldorado,MoegaoMar,MoegaoTerra,Suzano,T39,TEC,TEC_ACUCAR,TES,Tgrao}/EmbeddedObjects.xml`, `docs/gestores.md`
+
+## ALT-236 — velocidade-alivios-e-dvs
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 5 de 5 da velocidade por faixa.
+  - GestorDeAlivios, linha 4000 (`ir_linha_4000`, `avancar_criar_loco`, `recuar_track178`, `voltar_do_excedente`): `cruiseSpeed = main().gestorDeCirculacao.VELOCIDADE_PMC`.
+  - GestorDeAlivios, entrada no terminal: `ir_entrada_terminal`/`ir_entrada_terminal1` → `main().velocidade_manobra_de(alivio_em_andamento_pcx.get_moega_atual())`; `ir_entrada_terminal_pst` → `...(alivio_em_andamento_pst.get_moega_atual())`; `ir_alivio_pmc` → `...(terminal_alivio_pmc)`.
+  - Main: nova função `velocidade_manobra_de(Object terminal)` → double: lê `VELOCIDADE_MANOBRA` por reflexão; null ou sem a variável → `VELOCIDADE_GERAL` + `Log.warn`.
+  - GestorDeDVs: nova variável `VELOCIDADE_DV` (double, km/h, padrão 8); `cruiseSpeed = VELOCIDADE_DV` em `ir_ponto`, `ir_linha` e `ir_saida`.
+  - `velocidade_circulacao.csv`: nova linha `DV;8`. `carregar_velocidades()` aplica em `gestorDeDVs.VELOCIDADE_DV` e passa a exigir a linha DV (falta → erro, para a simulação).
+- **Ficam sem velocidade (decidido):** `irDV3/4/5` (fora do fluxo), `MoverTremCompleto` e `MoverTremCompleto_Ponto` (herdam a velocidade de quem chama), `DescargaContinua` (sem uso). TrainSources continuam com `velocidadeMnb_efetiva` (só vale até o 1º move-to).
+- **Arquivos:** `_alp/Agents/GestorDeAlivios/EmbeddedObjects.xml`, `_alp/Agents/GestorDeDVs/EmbeddedObjects.xml`, `_alp/Agents/GestorDeDVs/Variables.xml`, `_alp/Agents/Main/Code/Functions.java`, `_alp/Agents/Main/Code/Functions.xml`, `simulacao/input/velocidade_circulacao.csv`, `docs/gestores.md`

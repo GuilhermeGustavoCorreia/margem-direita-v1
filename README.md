@@ -249,3 +249,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-233**: Pátio de cada faixa (ISN, PST, PCX, PMC)
 - **ALT-234**: Velocidade nos move-to da circulação e do ISN (por faixa de destino)
 - **ALT-235**: Velocidade de manobra nos move-to dos 14 terminais
+- **ALT-236**: Velocidade nos alívios (PMC e manobra do terminal) e nas DVs (VELOCIDADE_DV)

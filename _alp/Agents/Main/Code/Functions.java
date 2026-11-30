@@ -599,7 +599,7 @@ for (String[] l : circ) {
 	vel_circ.put(trecho, val);
 	traceln(String.format("[velocidade]   %-6s -> %.1f km/h", trecho, val));
 }
-String[] trechos_obrigatorios = { "ISN", "PST", "PMC", "PCX" };
+String[] trechos_obrigatorios = { "ISN", "PST", "PMC", "PCX", "DV" };
 for (String trecho : trechos_obrigatorios) {
 	if (!vel_circ.containsKey(trecho)) {
 		Log.erro("Main", "carregar_velocidades", "velocidade_circulacao.csv: falta a linha " + trecho);
@@ -611,6 +611,7 @@ if (vel_circ.containsKey("PMC")) gestorDeCirculacao.VELOCIDADE_PMC = vel_circ.ge
 if (vel_circ.containsKey("PCX")) gestorDeCirculacao.VELOCIDADE_PCX = vel_circ.get("PCX");
 if (vel_circ.containsKey("ISN")) gestorDeISN.VELOCIDADE_ISN = vel_circ.get("ISN");
 if (vel_circ.containsKey("GERAL")) gestorDeCirculacao.VELOCIDADE_GERAL = vel_circ.get("GERAL");
+if (vel_circ.containsKey("DV"))    gestorDeDVs.VELOCIDADE_DV = vel_circ.get("DV");
 
 // ---- input/velocidade_manobra.csv: agente;instancia;velocidade_kmh ----
 ArrayList<String[]> manobra = ler_csv(pasta + "/input/velocidade_manobra.csv");
@@ -655,4 +656,23 @@ for (String[] l : manobra) {
 if (erros > 0)
 	error("[velocidade] " + erros + " erro(s) em velocidade_circulacao.csv/velocidade_manobra.csv. Ver as linhas [velocidade] no log");
 traceln("[velocidade] leitura concluida sem erros");
+/*ALCODEEND*/}
+
+double velocidade_manobra_de(Object terminal)
+{/*ALCODESTART::1801500000004*/
+// VELOCIDADE_MANOBRA (km/h) do terminal, lida por reflexao (nao faz parte da interface ITerminalMoega).
+// Terminal null ou sem a variavel: VELOCIDADE_GERAL, com aviso no log.
+if (terminal != null) {
+	try {
+		java.lang.reflect.Field f;
+		try { f = terminal.getClass().getField("VELOCIDADE_MANOBRA"); }
+		catch (NoSuchFieldException nf) { f = terminal.getClass().getDeclaredField("VELOCIDADE_MANOBRA"); f.setAccessible(true); }
+		return f.getDouble(terminal);
+	} catch (Exception ex) {
+		Log.warn("Main", "velocidade_manobra_de", terminal.getClass().getSimpleName() + " sem VELOCIDADE_MANOBRA (" + ex.getMessage() + ") -> GERAL");
+	}
+} else {
+	Log.warn("Main", "velocidade_manobra_de", "terminal null -> GERAL");
+}
+return gestorDeCirculacao.VELOCIDADE_GERAL;
 /*ALCODEEND*/}
