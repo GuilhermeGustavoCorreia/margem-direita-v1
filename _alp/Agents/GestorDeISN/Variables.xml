@@ -113,7 +113,8 @@ faixa_isn_a.recurso        	= rp_isn_a;
 faixa_isn_a.track          	= main().isn_linha01_a;
 faixa_isn_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_a.enter          	= circular_isn_a;
-faixa_isn_a.linhaTMDS			= pl_isn_linha01_a;]]></Code>
+faixa_isn_a.linhaTMDS			= pl_isn_linha01_a;
+faixa_isn_a.patio           = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -141,7 +142,8 @@ faixa_isn_b.recurso        	= rp_isn_b;
 faixa_isn_b.track          	= main().isn_linha01_b;
 faixa_isn_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_b.enter          	= circular_isn_b;
-faixa_isn_b.linhaTMDS			= isn_linha01_b;]]></Code>
+faixa_isn_b.linhaTMDS			= isn_linha01_b;
+faixa_isn_b.patio           = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -169,7 +171,8 @@ faixa_isn_c.recurso        	= rp_isn_c;
 faixa_isn_c.track          	= main().isn_linha01_c;
 faixa_isn_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_c.enter          	= circular_isn_c;
-faixa_isn_c.linhaTMDS			= isn_linha01_c;]]></Code>
+faixa_isn_c.linhaTMDS			= isn_linha01_c;
+faixa_isn_c.patio           = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -197,7 +200,8 @@ faixa_isn_d.recurso        	= rp_isn_d;
 faixa_isn_d.track          	= main().isn_linha01_d;
 faixa_isn_d.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_d.enter          	= circular_isn_d;
-faixa_isn_d.linhaTMDS			= isn_linha01_d;]]></Code>
+faixa_isn_d.linhaTMDS			= isn_linha01_d;
+faixa_isn_d.patio           = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -225,7 +229,8 @@ faixa_isn_e.recurso        	= rp_isn_e;
 faixa_isn_e.track          	= main().isn_linha01_e;
 faixa_isn_e.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_e.enter          	= circular_isn_e;
-faixa_isn_e.linhaTMDS			= isn_linha01_e;]]></Code>
+faixa_isn_e.linhaTMDS			= isn_linha01_e;
+faixa_isn_e.patio           = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -253,7 +258,8 @@ faixa_isn_porteira.recurso        	= rp_isn_porteira;
 faixa_isn_porteira.track          	= main().psn_linha_porteira;
 faixa_isn_porteira.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_porteira.enter          	= circular_isn_porteira;
-faixa_isn_porteira.linhaTMDS			= pl_isn_porteira;]]></Code>
+faixa_isn_porteira.linhaTMDS			= pl_isn_porteira;
+faixa_isn_porteira.patio           = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -281,7 +287,8 @@ faixa_isn_linha02_e.recurso    	= rp_isn_linha02_e;
 faixa_isn_linha02_e.track      	= main().isn_linha02_e;
 faixa_isn_linha02_e.estado     	= Faixa.EstadoFaixa.LIVRE;
 faixa_isn_linha02_e.enter      	= null;
-faixa_isn_linha02_e.linhaTMDS	= l_isn_linha02_e;]]></Code>
+faixa_isn_linha02_e.linhaTMDS	= l_isn_linha02_e;
+faixa_isn_linha02_e.patio       = "ISN";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>

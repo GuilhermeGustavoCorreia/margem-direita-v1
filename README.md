@@ -246,3 +246,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-230**: Velocidades viram variáveis (AnyLogic não gera setter de parâmetro)
 - **ALT-231**: carregar_velocidades atribui direto no campo
 - **ALT-232**: Velocidade por faixa — base (Faixa.patio, VELOCIDADE_GERAL, Trem.velocidade)
+- **ALT-233**: Pátio de cada faixa (ISN, PST, PCX, PMC)

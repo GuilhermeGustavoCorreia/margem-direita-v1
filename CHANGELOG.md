@@ -2713,3 +2713,15 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - Trem: nova função `velocidade(Faixa faixa)` → double (km/h). Devolve `VELOCIDADE_ISN/PST/PMC/PCX` conforme `faixa.patio`; faixa sem pátio ou null devolve `VELOCIDADE_GERAL` e loga `Log.warn` (uma vez por faixa).
 - **Próximas partes:** 2) preencher `patio` das 60 faixas (GestorDeCirculacao e GestorDeISN); 3) `cruiseSpeed` dos `ir_*` da circulação e do ISN; 4) terminais (`VELOCIDADE_MANOBRA`); 5) GestorDeAlivios, GestorDeDVs, MoverTremCompleto e TrainSources.
 - **Arquivos:** `_alp/Classes/Class.Faixa.java`, `_alp/Agents/GestorDeCirculacao/Variables.xml`, `_alp/Agents/Main/Code/Functions.java`, `_alp/Agents/Trem/Code/Functions.java`, `_alp/Agents/Trem/Code/Functions.xml`
+
+## ALT-233 — patio-das-faixas
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 2 de 5 da velocidade por faixa. Cada faixa ganha `faixa_x.patio = "..."` no próprio valor inicial (opção no código, sem CSV). Nenhum move-to muda.
+  - **ISN (7):** `isn_linha01_a` a `_e`, `psn_linha_porteira`, `isn_linha02_e`.
+  - **PST (28):** de `pst_marginal_c` e `pst_silosMuro_b` até as DVs e o ISN: `pst_marginal_a/b/c`, `pst_silosMuro_a/b`, `via3_intermar`, `via3_a` a `_d`, `via2_a` a `_f`, `via2_intermar_a` a `_c`, `via1_intermar_a` a `_d`, `val_via2_a`, `val_via2`, `dv_entrada_c`, `track_entrada_pera`, `railwayTrack199`.
+  - **PCX (1):** `pst_silosMuro_c`.
+  - **PMC (24):** `pmc_intervalo4000_a` a `_c`, `pmc_linha1000/2000/3000/4000/6000/7000_*`.
+- **Decidido para a parte 3:** os move-to sem faixa de destino usam o pátio direto: `ir_encoste_coperXI` (GestorDeCirculacao) → PST; `ir_linha02` (GestorDeISN) → ISN.
+- **Sem validação no startup:** faixa sem pátio só aparece no `Log.warn` do `Trem.velocidade()` quando usada.
+- **Arquivos:** `_alp/Agents/GestorDeCirculacao/Variables.xml`, `_alp/Agents/GestorDeISN/Variables.xml`

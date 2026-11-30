@@ -68,7 +68,8 @@ faixa_via3_intermar.recurso 	= rp_via3_intermar;
 faixa_via3_intermar.track   	= main().via3_intermar;
 faixa_via3_intermar.estado  	= Faixa.EstadoFaixa.LIVRE;
 faixa_via3_intermar.enter   	= circular_via3_intermar;
-faixa_via3_intermar.linhaTMDS	= pl_pst_via_3_intermar;]]></Code>
+faixa_via3_intermar.linhaTMDS	= pl_pst_via_3_intermar;
+faixa_via3_intermar.patio    = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -96,7 +97,8 @@ faixa_via3_a.recurso        	= rp_pst_via3_a;
 faixa_via3_a.track          	= main().via3_a;
 faixa_via3_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via3_a.enter          	= circular_via3_a;
-faixa_via3_a.linhaTMDS			= pl_pst_via_3_a;]]></Code>
+faixa_via3_a.linhaTMDS			= pl_pst_via_3_a;
+faixa_via3_a.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -124,7 +126,8 @@ faixa_via3_b.recurso  	= rp_pst_via3_b;
 faixa_via3_b.track    	= main().via3_b;
 faixa_via3_b.estado   	= Faixa.EstadoFaixa.LIVRE;
 faixa_via3_b.enter    	= circular_via3_b;
-faixa_via3_b.linhaTMDS	= pl_pst_via_3_b;]]></Code>
+faixa_via3_b.linhaTMDS	= pl_pst_via_3_b;
+faixa_via3_b.patio     = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -153,7 +156,8 @@ faixa_via3_c.recurso   = rp_via3_c;
 faixa_via3_c.track     = main().via3_c;
 faixa_via3_c.estado    = Faixa.EstadoFaixa.LIVRE;
 faixa_via3_c.enter     = circular_via3_c;
-faixa_via3_c.linhaTMDS = pl_via3_c;]]></Code>
+faixa_via3_c.linhaTMDS = pl_via3_c;
+faixa_via3_c.patio     = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -182,7 +186,8 @@ faixa_via3_d.recurso   = rp_via3_d;
 faixa_via3_d.track     = main().via3_d;
 faixa_via3_d.estado    = Faixa.EstadoFaixa.LIVRE;
 faixa_via3_d.enter     = circular_via3_d;
-faixa_via3_d.linhaTMDS = pl_via3_d;]]></Code>
+faixa_via3_d.linhaTMDS = pl_via3_d;
+faixa_via3_d.patio     = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -211,7 +216,8 @@ faixa_silosMuro_a.recurso   = rp_silosMuro_a;
 faixa_silosMuro_a.track     = main().pst_silosMuro_a;
 faixa_silosMuro_a.estado    = Faixa.EstadoFaixa.LIVRE;
 faixa_silosMuro_a.enter     = circular_silosMuro_a;
-faixa_silosMuro_a.linhaTMDS = pl_silosMuro_a;]]></Code>
+faixa_silosMuro_a.linhaTMDS = pl_silosMuro_a;
+faixa_silosMuro_a.patio     = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -240,7 +246,8 @@ faixa_silosMuro_b.recurso   = rp_silosMuro_b;
 faixa_silosMuro_b.track     = main().pst_silosMuro_b;
 faixa_silosMuro_b.estado    = Faixa.EstadoFaixa.LIVRE;
 faixa_silosMuro_b.enter     = circular_silosMuro_b;
-faixa_silosMuro_b.linhaTMDS = pl_silosMuro_b;]]></Code>
+faixa_silosMuro_b.linhaTMDS = pl_silosMuro_b;
+faixa_silosMuro_b.patio     = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -269,7 +276,8 @@ faixa_silosMuro_c.recurso   = rp_silosMuro_c;
 faixa_silosMuro_c.track     = main().pst_silosMuro_c;
 faixa_silosMuro_c.estado    = Faixa.EstadoFaixa.LIVRE;
 faixa_silosMuro_c.enter     = circular_silosMuro_c;
-faixa_silosMuro_c.linhaTMDS = pl_silosMuro_c;]]></Code>
+faixa_silosMuro_c.linhaTMDS = pl_silosMuro_c;
+faixa_silosMuro_c.patio     = "PCX";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -297,7 +305,8 @@ faixa_via2_c.recurso 	= rp_via2_c;
 faixa_via2_c.track   	= main().via2_c;
 faixa_via2_c.estado  	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_c.enter   	= circular_via2_c;
-faixa_via2_c.linhaTMDS	= pl_pst_via_2_c;]]></Code>
+faixa_via2_c.linhaTMDS	= pl_pst_via_2_c;
+faixa_via2_c.patio    = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -326,7 +335,8 @@ faixa_entrada_pera.recurso   = rp_entrada_pera;
 faixa_entrada_pera.track     = main().track_entrada_pera;
 faixa_entrada_pera.estado    = Faixa.EstadoFaixa.LIVRE;
 faixa_entrada_pera.enter     = circular_entrada_pera;
-faixa_entrada_pera.linhaTMDS = pl_entrada_pera;]]></Code>
+faixa_entrada_pera.linhaTMDS = pl_entrada_pera;
+faixa_entrada_pera.patio     = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -354,7 +364,8 @@ faixa_via2_d.recurso        	= rp_pst_via2_d;
 faixa_via2_d.track          	= main().via2_d;
 faixa_via2_d.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_d.enter          	= circular_via2_d;
-faixa_via2_d.linhaTMDS			= pl_pst_via2_d;]]></Code>
+faixa_via2_d.linhaTMDS			= pl_pst_via2_d;
+faixa_via2_d.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -382,7 +393,8 @@ faixa_via2_b.recurso        	= rp_pst_via2_b;
 faixa_via2_b.track          	= main().via2_b;
 faixa_via2_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_b.enter          	= circular_via2_b;
-faixa_via2_b.linhaTMDS			= pl_pst_via2_b;]]></Code>
+faixa_via2_b.linhaTMDS			= pl_pst_via2_b;
+faixa_via2_b.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -410,7 +422,8 @@ faixa_via2_a.recurso        	= rp_pst_via2_a;
 faixa_via2_a.track          	= main().via2_a;
 faixa_via2_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_a.enter          	= circular_via2_a;
-faixa_via2_a.linhaTMDS			= pl_pst_via2_a;]]></Code>
+faixa_via2_a.linhaTMDS			= pl_pst_via2_a;
+faixa_via2_a.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -438,7 +451,8 @@ faixa_via2_intermar_c.recurso        	= rp_pst_via2_intermar_c;
 faixa_via2_intermar_c.track          	= main().via2_intermar_c;
 faixa_via2_intermar_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_intermar_c.enter          	= circular_via2_intermar_c;
-faixa_via2_intermar_c.linhaTMDS			= pl_pst_via2_intermar_c;]]></Code>
+faixa_via2_intermar_c.linhaTMDS			= pl_pst_via2_intermar_c;
+faixa_via2_intermar_c.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -466,7 +480,8 @@ faixa_via2_intermar_b.recurso        	= rp_pst_via2_intermar_b;
 faixa_via2_intermar_b.track          	= main().via2_intermar_b;
 faixa_via2_intermar_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_intermar_b.enter          	= circular_via2_intermar_b;
-faixa_via2_intermar_b.linhaTMDS			= pl_pst_via2_intermar_b;]]></Code>
+faixa_via2_intermar_b.linhaTMDS			= pl_pst_via2_intermar_b;
+faixa_via2_intermar_b.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -494,7 +509,8 @@ faixa_via2_intermar_a.recurso        	= rp_pst_via2_intermar_a;
 faixa_via2_intermar_a.track          	= main().via2_intermar_a;
 faixa_via2_intermar_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_intermar_a.enter          	= circular_via2_intermar_a;
-faixa_via2_intermar_a.linhaTMDS			= pl_pst_via2_intermar_a;]]></Code>
+faixa_via2_intermar_a.linhaTMDS			= pl_pst_via2_intermar_a;
+faixa_via2_intermar_a.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -522,7 +538,8 @@ faixa_railwayTrack199.recurso        	= rp_pst_railwayTrack199;
 faixa_railwayTrack199.track          	= main().railwayTrack199;
 faixa_railwayTrack199.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_railwayTrack199.enter          	= circular_railwayTrack199;
-faixa_railwayTrack199.linhaTMDS			= pl_pst_railwayTrack199;]]></Code>
+faixa_railwayTrack199.linhaTMDS			= pl_pst_railwayTrack199;
+faixa_railwayTrack199.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -550,7 +567,8 @@ faixa_val_via2.recurso        	= rp_pst_val_via2;
 faixa_val_via2.track          	= main().val_via2;
 faixa_val_via2.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_val_via2.enter          	= circular_val_via2;
-faixa_val_via2.linhaTMDS			= pl_pst_val_via2;]]></Code>
+faixa_val_via2.linhaTMDS			= pl_pst_val_via2;
+faixa_val_via2.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -578,7 +596,8 @@ faixa_marginal_a.recurso        	= rp_pmc_marginal_a;
 faixa_marginal_a.track          	= main().pst_marginal_a;
 faixa_marginal_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_marginal_a.enter          	= circular_marginal_a;
-faixa_marginal_a.linhaTMDS			= pl_pmc_marginal_a;]]></Code>
+faixa_marginal_a.linhaTMDS			= pl_pmc_marginal_a;
+faixa_marginal_a.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -606,7 +625,8 @@ faixa_marginal_b.recurso        	= rp_pmc_marginal_b;
 faixa_marginal_b.track          	= main().pst_marginal_b;
 faixa_marginal_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_marginal_b.enter          	= circular_marginal_b;
-faixa_marginal_b.linhaTMDS			= pl_pmc_marginal_b;]]></Code>
+faixa_marginal_b.linhaTMDS			= pl_pmc_marginal_b;
+faixa_marginal_b.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -634,7 +654,8 @@ faixa_marginal_c.recurso        	= rp_pmc_marginal_c;
 faixa_marginal_c.track          	= main().pst_marginal_c;
 faixa_marginal_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_marginal_c.enter          	= circular_marginal_c;
-faixa_marginal_c.linhaTMDS			= pl_pmc_marginal_c;]]></Code>
+faixa_marginal_c.linhaTMDS			= pl_pmc_marginal_c;
+faixa_marginal_c.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -662,7 +683,8 @@ faixa_intervalo4000_a.recurso        	= rp_pmc_intervalo4000_a;
 faixa_intervalo4000_a.track          	= main().pmc_intervalo4000_a;
 faixa_intervalo4000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_intervalo4000_a.enter          	= circular_intervalo4000_a;
-faixa_intervalo4000_a.linhaTMDS			= pl_pmc_intervalo4000_a;]]></Code>
+faixa_intervalo4000_a.linhaTMDS			= pl_pmc_intervalo4000_a;
+faixa_intervalo4000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -690,7 +712,8 @@ faixa_intervalo4000_b.recurso        	= rp_pmc_intervalo4000_b;
 faixa_intervalo4000_b.track          	= main().pmc_intervalo4000_b;
 faixa_intervalo4000_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_intervalo4000_b.enter          	= circular_intervalo4000_b;
-faixa_intervalo4000_b.linhaTMDS			= pl_pmc_intervalo4000_b;]]></Code>
+faixa_intervalo4000_b.linhaTMDS			= pl_pmc_intervalo4000_b;
+faixa_intervalo4000_b.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -718,7 +741,8 @@ faixa_intervalo4000_c.recurso        	= rp_pmc_intervalo4000_c;
 faixa_intervalo4000_c.track          	= main().pmc_intervalo4000_c;
 faixa_intervalo4000_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_intervalo4000_c.enter          	= circular_intervalo4000_c;
-faixa_intervalo4000_c.linhaTMDS			= pl_pmc_intervalo4000_c;]]></Code>
+faixa_intervalo4000_c.linhaTMDS			= pl_pmc_intervalo4000_c;
+faixa_intervalo4000_c.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -746,7 +770,8 @@ faixa_via1_intermar_d.recurso 	= rp_via1_intermar_d;
 faixa_via1_intermar_d.track   	= main().via1_intermar_d;
 faixa_via1_intermar_d.estado  	= Faixa.EstadoFaixa.LIVRE;
 faixa_via1_intermar_d.enter   	= circular_via1_intermar_d;
-faixa_via1_intermar_d.linhaTMDS	= pl_pst_via_1_intermar_d;]]></Code>
+faixa_via1_intermar_d.linhaTMDS	= pl_pst_via_1_intermar_d;
+faixa_via1_intermar_d.patio    = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -774,7 +799,8 @@ faixa_via1_intermar_c.recurso 	= rp_via1_intermar_c;
 faixa_via1_intermar_c.track   	= main().via1_intermar_c;
 faixa_via1_intermar_c.estado  	= Faixa.EstadoFaixa.LIVRE;
 faixa_via1_intermar_c.enter   	= circular_via1_intermar_c;
-faixa_via1_intermar_c.linhaTMDS	= pl_pst_via_1_intermar_c;]]></Code>
+faixa_via1_intermar_c.linhaTMDS	= pl_pst_via_1_intermar_c;
+faixa_via1_intermar_c.patio    = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -802,7 +828,8 @@ faixa_via1_intermar_b.recurso 	= rp_via1_intermar_b;
 faixa_via1_intermar_b.track   	= main().via1_intermar_b;
 faixa_via1_intermar_b.estado  	= Faixa.EstadoFaixa.LIVRE;
 faixa_via1_intermar_b.enter   	= circular_via1_intermar_b;
-faixa_via1_intermar_b.linhaTMDS	= pl_pst_via_1_intermar_b;]]></Code>
+faixa_via1_intermar_b.linhaTMDS	= pl_pst_via_1_intermar_b;
+faixa_via1_intermar_b.patio    = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -830,7 +857,8 @@ faixa_via1_intermar_a.recurso 	= rp_via1_intermar_a;
 faixa_via1_intermar_a.track   	= main().via1_intermar_a;
 faixa_via1_intermar_a.estado  	= Faixa.EstadoFaixa.LIVRE;
 faixa_via1_intermar_a.enter   	= circular_via1_intermar_a;
-faixa_via1_intermar_a.linhaTMDS	= pl_pst_via_1_intermar_a;]]></Code>
+faixa_via1_intermar_a.linhaTMDS	= pl_pst_via_1_intermar_a;
+faixa_via1_intermar_a.patio    = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -858,7 +886,8 @@ faixa_linha1000_a.recurso        	= rp_pmc_linha1000_a;
 faixa_linha1000_a.track          	= main().pmc_linha1000_a;
 faixa_linha1000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha1000_a.enter          	= circular_via3_a;
-faixa_linha1000_a.linhaTMDS			= pl_pmc_linha1000_a;]]></Code>
+faixa_linha1000_a.linhaTMDS			= pl_pmc_linha1000_a;
+faixa_linha1000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -886,7 +915,8 @@ faixa_linha1000_b.recurso        	= rp_pmc_linha1000_b;
 faixa_linha1000_b.track          	= main().pmc_linha1000_b;
 faixa_linha1000_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha1000_b.enter          	= circular_via3_b;
-faixa_linha1000_b.linhaTMDS			= pl_pmc_linha1000_b;]]></Code>
+faixa_linha1000_b.linhaTMDS			= pl_pmc_linha1000_b;
+faixa_linha1000_b.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -914,7 +944,8 @@ faixa_linha1000_c.recurso        	= rp_pmc_linha1000_c;
 faixa_linha1000_c.track          	= main().pmc_linha1000_c;
 faixa_linha1000_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha1000_c.enter          	= circular_via3_c;
-faixa_linha1000_c.linhaTMDS			= pl_pmc_linha1000_c;]]></Code>
+faixa_linha1000_c.linhaTMDS			= pl_pmc_linha1000_c;
+faixa_linha1000_c.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -942,7 +973,8 @@ faixa_linha2000_a.recurso        	= rp_pmc_linha2000_a;
 faixa_linha2000_a.track          	= main().pmc_linha2000_a;
 faixa_linha2000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha2000_a.enter          	= circular_via3_a;
-faixa_linha2000_a.linhaTMDS			= pl_pmc_linha2000_a;]]></Code>
+faixa_linha2000_a.linhaTMDS			= pl_pmc_linha2000_a;
+faixa_linha2000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -970,7 +1002,8 @@ faixa_linha2000_b.recurso        	= rp_pmc_linha2000_b;
 faixa_linha2000_b.track          	= main().pmc_linha2000_b;
 faixa_linha2000_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha2000_b.enter          	= circular_via3_b;
-faixa_linha2000_b.linhaTMDS			= pl_pmc_linha2000_b;]]></Code>
+faixa_linha2000_b.linhaTMDS			= pl_pmc_linha2000_b;
+faixa_linha2000_b.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -998,7 +1031,8 @@ faixa_linha2000_c.recurso        	= rp_pmc_linha2000_c;
 faixa_linha2000_c.track          	= main().pmc_linha2000_c;
 faixa_linha2000_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha2000_c.enter          	= circular_via3_c;
-faixa_linha2000_c.linhaTMDS			= pl_pmc_linha2000_c;]]></Code>
+faixa_linha2000_c.linhaTMDS			= pl_pmc_linha2000_c;
+faixa_linha2000_c.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1026,7 +1060,8 @@ faixa_linha2000_d.recurso        	= rp_pmc_linha2000_d;
 faixa_linha2000_d.track          	= main().pmc_linha2000_d;
 faixa_linha2000_d.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha2000_d.enter          	= circular_via3_d;
-faixa_linha2000_d.linhaTMDS			= pl_pmc_linha2000_d;]]></Code>
+faixa_linha2000_d.linhaTMDS			= pl_pmc_linha2000_d;
+faixa_linha2000_d.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1054,7 +1089,8 @@ faixa_linha2000_e.recurso        	= rp_pmc_linha2000_e;
 faixa_linha2000_e.track          	= main().pmc_linha2000_e;
 faixa_linha2000_e.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha2000_e.enter          	= circular_via3_e;
-faixa_linha2000_e.linhaTMDS			= pl_pmc_linha2000_e;]]></Code>
+faixa_linha2000_e.linhaTMDS			= pl_pmc_linha2000_e;
+faixa_linha2000_e.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1082,7 +1118,8 @@ faixa_linha3000_a.recurso        	= rp_pmc_linha3000_a;
 faixa_linha3000_a.track          	= main().pmc_linha3000_a;
 faixa_linha3000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha3000_a.enter          	= circular_via3_a;
-faixa_linha3000_a.linhaTMDS			= pl_pmc_linha3000_a;]]></Code>
+faixa_linha3000_a.linhaTMDS			= pl_pmc_linha3000_a;
+faixa_linha3000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1110,7 +1147,8 @@ faixa_linha3000_b.recurso        	= rp_pmc_linha3000_b;
 faixa_linha3000_b.track          	= main().pmc_linha3000_b;
 faixa_linha3000_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha3000_b.enter          	= circular_via3_b;
-faixa_linha3000_b.linhaTMDS			= pl_pmc_linha3000_b;]]></Code>
+faixa_linha3000_b.linhaTMDS			= pl_pmc_linha3000_b;
+faixa_linha3000_b.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1138,7 +1176,8 @@ faixa_linha3000_c.recurso        	= rp_pmc_linha3000_c;
 faixa_linha3000_c.track          	= main().pmc_linha3000_c;
 faixa_linha3000_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha3000_c.enter          	= circular_via3_c;
-faixa_linha3000_c.linhaTMDS			= pl_pmc_linha3000_c;]]></Code>
+faixa_linha3000_c.linhaTMDS			= pl_pmc_linha3000_c;
+faixa_linha3000_c.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1166,7 +1205,8 @@ faixa_linha3000_d.recurso        	= rp_pmc_linha3000_d;
 faixa_linha3000_d.track          	= main().pmc_linha3000_d;
 faixa_linha3000_d.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha3000_d.enter          	= circular_via3_d;
-faixa_linha3000_d.linhaTMDS			= pl_pmc_linha3000_d;]]></Code>
+faixa_linha3000_d.linhaTMDS			= pl_pmc_linha3000_d;
+faixa_linha3000_d.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1194,7 +1234,8 @@ faixa_linha3000_e.recurso        	= rp_pmc_linha3000_e;
 faixa_linha3000_e.track          	= main().pmc_linha3000_e;
 faixa_linha3000_e.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha3000_e.enter          	= circular_via3_e;
-faixa_linha3000_e.linhaTMDS			= pl_pmc_linha3000_e;]]></Code>
+faixa_linha3000_e.linhaTMDS			= pl_pmc_linha3000_e;
+faixa_linha3000_e.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1222,7 +1263,8 @@ faixa_linha4000_a.recurso        	= rp_pmc_linha4000_a;
 faixa_linha4000_a.track          	= main().pmc_linha4000_a;
 faixa_linha4000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha1000_a.enter          	= circular_via3_a;
-faixa_linha4000_a.linhaTMDS			= pl_pmc_linha4000_a;]]></Code>
+faixa_linha4000_a.linhaTMDS			= pl_pmc_linha4000_a;
+faixa_linha4000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1250,7 +1292,8 @@ faixa_linha7000_a.recurso        	= rp_pmc_linha7000_a;
 faixa_linha7000_a.track          	= main().pmc_linha7000_a;
 faixa_linha7000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 // sem enter (faixa usada so pelas manobras do Tgrao)
-faixa_linha7000_a.linhaTMDS			= pl_pmc_linha7000_a;]]></Code>
+faixa_linha7000_a.linhaTMDS			= pl_pmc_linha7000_a;
+faixa_linha7000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1278,7 +1321,8 @@ faixa_linha7000_b.recurso        	= rp_pmc_linha7000_b;
 faixa_linha7000_b.track          	= main().pmc_linha7000_b;
 faixa_linha7000_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 // sem enter (faixa usada so pelas manobras do Tgrao)
-faixa_linha7000_b.linhaTMDS			= pl_pmc_linha7000_b;]]></Code>
+faixa_linha7000_b.linhaTMDS			= pl_pmc_linha7000_b;
+faixa_linha7000_b.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1306,7 +1350,8 @@ faixa_linha7000_c.recurso        	= rp_pmc_linha7000_c;
 faixa_linha7000_c.track          	= main().pmc_linha7000_c;
 faixa_linha7000_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 // sem enter (faixa usada so pelas manobras do Tgrao)
-faixa_linha7000_c.linhaTMDS			= pl_pmc_linha7000_c;]]></Code>
+faixa_linha7000_c.linhaTMDS			= pl_pmc_linha7000_c;
+faixa_linha7000_c.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1334,7 +1379,8 @@ faixa_linha7000_d.recurso        	= rp_pmc_linha7000_d;
 faixa_linha7000_d.track          	= main().pmc_linha7000_d;
 faixa_linha7000_d.estado         	= Faixa.EstadoFaixa.LIVRE;
 // sem enter (faixa usada so pelas manobras do Tgrao)
-faixa_linha7000_d.linhaTMDS			= pl_pmc_linha7000_d;]]></Code>
+faixa_linha7000_d.linhaTMDS			= pl_pmc_linha7000_d;
+faixa_linha7000_d.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1363,7 +1409,8 @@ faixa_linha6000_a.track          	= main().pmc_linha6000_a;
 faixa_linha6000_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 // enter para a chegada da Suzano (antes sem enter, so manobras do Tgrao)
 faixa_linha6000_a.enter            = circular_linha6000_a;
-faixa_linha6000_a.linhaTMDS			= pl_pmc_linha6000_a;]]></Code>
+faixa_linha6000_a.linhaTMDS			= pl_pmc_linha6000_a;
+faixa_linha6000_a.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1391,7 +1438,8 @@ faixa_linha4000_b.recurso        	= rp_pmc_linha4000_b;
 faixa_linha4000_b.track          	= main().pmc_linha4000_b;
 faixa_linha4000_b.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha1000_b.enter          	= circular_via3_b;
-faixa_linha4000_b.linhaTMDS			= pl_pmc_linha4000_b;]]></Code>
+faixa_linha4000_b.linhaTMDS			= pl_pmc_linha4000_b;
+faixa_linha4000_b.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1419,7 +1467,8 @@ faixa_linha4000_c.recurso        	= rp_pmc_linha4000_c;
 faixa_linha4000_c.track          	= main().pmc_linha4000_c;
 faixa_linha4000_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 //faixa_linha1000_c.enter          	= circular_via3_c;
-faixa_linha4000_c.linhaTMDS			= pl_pmc_linha4000_c;]]></Code>
+faixa_linha4000_c.linhaTMDS			= pl_pmc_linha4000_c;
+faixa_linha4000_c.patio           = "PMC";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1469,7 +1518,8 @@ faixa_via2_e.recurso        	= rp_pst_via2_e;
 faixa_via2_e.track          	= main().via2_e;
 faixa_via2_e.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_e.enter          	= circular_via2_e;
-faixa_via2_e.linhaTMDS			= pl_pst_via2_e;]]></Code>
+faixa_via2_e.linhaTMDS			= pl_pst_via2_e;
+faixa_via2_e.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1497,7 +1547,8 @@ faixa_via2_f.recurso        	= rp_pst_via2_f;
 faixa_via2_f.track          	= main().via2_f;
 faixa_via2_f.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_via2_f.enter          	= circular_via2_f;
-faixa_via2_f.linhaTMDS			= pl_pst_via2_f;]]></Code>
+faixa_via2_f.linhaTMDS			= pl_pst_via2_f;
+faixa_via2_f.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1547,7 +1598,8 @@ faixa_val_via2_a.recurso        	= rp_val_via2_a;
 faixa_val_via2_a.track          	= main().val_via2_a;
 faixa_val_via2_a.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_val_via2_a.enter          	= circular_val_via2_a;
-faixa_val_via2_a.linhaTMDS			= pl_pst_val_via2_a;]]></Code>
+faixa_val_via2_a.linhaTMDS			= pl_pst_val_via2_a;
+faixa_val_via2_a.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
@@ -1575,7 +1627,8 @@ faixa_dv_entrada_c.recurso        	= rp_dv_entrada_c;
 faixa_dv_entrada_c.track          	= main().dv_entrada_c;
 faixa_dv_entrada_c.estado         	= Faixa.EstadoFaixa.LIVRE;
 faixa_dv_entrada_c.enter          	= circular_dv_entrada_c;
-faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;]]></Code>
+faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;
+faixa_dv_entrada_c.patio           = "PST";]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
