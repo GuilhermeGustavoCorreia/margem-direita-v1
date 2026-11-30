@@ -814,6 +814,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -1894,6 +1898,10 @@ encoste_terminal.take(agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2344,6 +2352,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2497,6 +2509,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2650,6 +2666,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2934,6 +2954,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4060,6 +4084,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4210,6 +4238,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4360,6 +4392,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4510,6 +4546,10 @@ atualizarFerroviaEProdutoEmAtendimento((Trem) agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -6847,6 +6887,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -6997,6 +7041,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -7147,6 +7195,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -7297,6 +7349,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8198,6 +8254,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8351,6 +8411,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8504,6 +8568,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8657,6 +8725,10 @@ main().gestorDeAlivios.retornar_alivio_pmc((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>

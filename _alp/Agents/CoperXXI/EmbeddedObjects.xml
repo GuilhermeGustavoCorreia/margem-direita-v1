@@ -80,6 +80,10 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -232,6 +236,10 @@ listar_trens_linha("engatar_b");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -1570,6 +1578,10 @@ traceln(String.format("[%.1f][CoperXII][entrar_moega] trem=%d lote com %d carros
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -1721,6 +1733,10 @@ log_analise("ir_encoste", train, "chegou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -3905,6 +3921,10 @@ log_analise("e_ultimo_grupo", agent, "true");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4059,6 +4079,10 @@ listar_trens_linha("ir_lote_b");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -6457,6 +6481,10 @@ Log.info("CoperXXI", "alivio_aguarda_sair", String.format("trem=%d ainda na psnS
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8470,6 +8498,10 @@ log_analise("tirar_loco_segunda", train, "vai cortar");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8864,6 +8896,10 @@ new RailwayTrack[] {
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -12834,6 +12870,10 @@ proxima_peca((Trem) agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>

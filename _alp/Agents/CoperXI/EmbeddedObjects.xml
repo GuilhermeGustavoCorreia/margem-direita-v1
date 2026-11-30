@@ -799,6 +799,10 @@ log_analise("tira10vgs3", train2, "parte cortada");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2039,6 +2043,10 @@ log_analise("tira4vgs5", train2, "parte cortada");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2349,6 +2357,10 @@ log_analise("tira4vgs6", train2, "parte cortada");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -3906,6 +3918,10 @@ formacaoVzs.take(agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4154,6 +4170,10 @@ log_analise("formarBlocoMar_b", train, "bateu (outHit)");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4314,6 +4334,10 @@ log_analise("formarBlocoTerra_b", train, "bateu (outHit)");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4476,6 +4500,10 @@ log_analise("formarBlocoMar_a", train, "bateu (outHit)");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -6150,6 +6178,10 @@ log_analise("acumular3", train1, "acoplou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -6306,6 +6338,10 @@ log_analise("pega_linhaMar_a", train, "chegou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -7985,6 +8021,10 @@ fazendoAlivio = false;]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -8139,6 +8179,10 @@ log_analise("pega_linhaTerra_a", train, "chegou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -13653,6 +13697,10 @@ if (agent.resourceUnits().isEmpty())
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -14098,6 +14146,10 @@ log_analise("trainCouple", train1, "acoplou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -14253,6 +14305,10 @@ log_analise("avancarEntrada", train, "chegou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -14556,6 +14612,10 @@ log_analise("tira10vgs4", train2, "parte cortada");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -19031,6 +19091,10 @@ log_analise("analisar_composicao", agent, "inicio");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -19419,6 +19483,10 @@ log_analise("mnbVazios_liberar17", agent, "soltou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -21429,6 +21497,10 @@ traceln(time() + " | enterLinhaMar_b3 (excedente) | carros: " + ((Trem) agent).s
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -22016,6 +22088,10 @@ traceln(time() + " | enter_linhaTerra_a1 (excedente) | carros: " + ((Trem) agent
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -24315,6 +24391,10 @@ log_analise("semHelper", agent, "false");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -24541,6 +24621,10 @@ log_analise("reacoplarTraseira", train1, "acoplou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -24699,6 +24783,10 @@ log_analise("ir_marginal", train, "chegou");]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>

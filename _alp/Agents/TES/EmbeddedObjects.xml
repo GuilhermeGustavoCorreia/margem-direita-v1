@@ -1371,6 +1371,10 @@ novo_lote.take(agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -1616,6 +1620,10 @@ atualizar_licenciamento_linha3000((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2625,6 +2633,10 @@ esperar_encoste_3000.take(agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -2965,6 +2977,10 @@ exec_descraga_linha03.take(agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -3490,6 +3506,10 @@ ficar_linha04.take(agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -4193,6 +4213,10 @@ Log.info("TES", "descarga_linha03", String.format("lote=%d parou, %d vagoes carr
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -5042,6 +5066,10 @@ Log.info("TES", "descarga_linha03", String.format("lote=%d parou, %d vagoes carr
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -9474,6 +9502,10 @@ iniciar_descarga_moegas();]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -9909,6 +9941,10 @@ Log.info("TES", "alivio_inicio", String.format("pega lote=%d (%d vagoes, %d vazi
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -10345,6 +10381,10 @@ Log.info("TES", "alivio_inicio", String.format("pega lote=%d (%d vagoes, %d vazi
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -12538,6 +12578,10 @@ analisar_alivio.take(agent)]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -13333,6 +13377,10 @@ alivio_linha05.take(agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -16168,6 +16216,10 @@ Log.info("TES", "liberar_silosMuro_c_loco", String.format("lote=%d engatou a loc
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -16375,6 +16427,10 @@ esperar_resto_3000.take(agent);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[VELOCIDADE_MANOBRA]]></Code>
+					<Unit Class="SpeedUnits">KPH</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>

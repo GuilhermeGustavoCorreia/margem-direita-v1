@@ -2734,3 +2734,11 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - `ir_encoste_coperXI` → `VELOCIDADE_PST`; `ir_linha02` (ISN) → `VELOCIDADE_ISN` (destino é ponto, sem faixa).
 - **Efeito esperado:** ISN e PST a 20 km/h, PMC e PCX a 12 km/h (antes 24). A velocidade fica com o trem: até a parte 4, o terminal manobra na velocidade da última faixa (ex.: trem que chega ao T39 pelo PMC manobra a 12).
 - **Arquivos:** `_alp/Agents/GestorDeCirculacao/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `docs/gestores.md`
+
+## ALT-235 — velocidade-de-manobra-nos-terminais
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 4 de 5 da velocidade por faixa. `cruiseSpeed = VELOCIDADE_MANOBRA` (km/h, variável do próprio terminal, 8 km/h pelo `velocidade_manobra.csv`) nos 162 TrainMoveTo dos 14 terminais, aplicado em todos de uma vez: CoperXI 22, T39 18, Eldorado 18, Suzano 18, Bracell 15, TES 14, ADM 10, CoperXXI 10, CostaLeite 10, MoegaoMar 9, MoegaoTerra 9, Tgrao 7, TEC 1, TEC_ACUCAR 1. Antes vazio (velocidade de criação, 24 km/h, ou da última faixa).
+- **Inclui:** `reencostarTraseira` do CoperXI (destino `pst_marginal_a`) e movimentos até pontos de linhas compartilhadas (ex.: `paraFrente` do T39): todos com a velocidade de manobra.
+- **Efeito esperado:** manobra de ~24 para 8 km/h; ciclos dos terminais mais longos.
+- **Arquivos:** `_alp/Agents/{ADM,Bracell,CoperXI,CoperXXI,CostaLeite,Eldorado,MoegaoMar,MoegaoTerra,Suzano,T39,TEC,TEC_ACUCAR,TES,Tgrao}/EmbeddedObjects.xml`, `docs/gestores.md`
