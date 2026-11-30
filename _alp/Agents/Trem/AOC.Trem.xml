@@ -2,7 +2,6 @@
 <ActiveObjectClass>
 	<Id>1773066591674</Id>
 	<Name><![CDATA[Trem]]></Name>
-	<Import><![CDATA[import org.eclipse.jdt.internal.compiler.batch.Main;]]></Import>
 	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1773066591669</Id>

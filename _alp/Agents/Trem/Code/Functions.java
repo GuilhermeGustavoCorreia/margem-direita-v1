@@ -306,7 +306,7 @@ double velocidade(Faixa faixa)
 {/*ALCODESTART::1801500000002*/
 // Velocidade de cruzeiro (km/h) para um movimento na faixa, pelo patio dela.
 // Faixa sem patio (ou null): VELOCIDADE_GERAL, com aviso no log.
-Main m 		 = (Main) getEngine().getRoot();
+margemdireitamodel.Main m = (margemdireitamodel.Main) getEngine().getRoot();
 String patio = (faixa != null) ? faixa.patio : null;
 
 if ("ISN".equals(patio)) return m.gestorDeISN.VELOCIDADE_ISN;

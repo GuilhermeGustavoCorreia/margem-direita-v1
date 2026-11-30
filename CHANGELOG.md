@@ -2754,3 +2754,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - `velocidade_circulacao.csv`: nova linha `DV;8`. `carregar_velocidades()` aplica em `gestorDeDVs.VELOCIDADE_DV` e passa a exigir a linha DV (falta → erro, para a simulação).
 - **Ficam sem velocidade (decidido):** `irDV3/4/5` (fora do fluxo), `MoverTremCompleto` e `MoverTremCompleto_Ponto` (herdam a velocidade de quem chama), `DescargaContinua` (sem uso). TrainSources continuam com `velocidadeMnb_efetiva` (só vale até o 1º move-to).
 - **Arquivos:** `_alp/Agents/GestorDeAlivios/EmbeddedObjects.xml`, `_alp/Agents/GestorDeDVs/EmbeddedObjects.xml`, `_alp/Agents/GestorDeDVs/Variables.xml`, `_alp/Agents/Main/Code/Functions.java`, `_alp/Agents/Main/Code/Functions.xml`, `simulacao/input/velocidade_circulacao.csv`, `docs/gestores.md`
+
+## ALT-237 — trem-velocidade-main
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **Problema:** 1ª rodada com a velocidade por faixa caiu às 00:03 de 01/01, no `ir_isn_a`: `Cannot cast from Agent to Main` e `gestorDeCirculacao/gestorDeISN cannot be resolved` em `Trem.velocidade`. O `Trem` tinha a importação acidental `import org.eclipse.jdt.internal.compiler.batch.Main;`, então `Main` ali era a classe do compilador Eclipse, não o Main do modelo.
+- **O que:** `Trem.velocidade` usa o nome completo `margemdireitamodel.Main`; removida a importação acidental do `Trem` (nenhum código usava).
+- **Arquivos:** `_alp/Agents/Trem/AOC.Trem.xml`, `_alp/Agents/Trem/Code/Functions.java`
