@@ -19,6 +19,8 @@ public class Faixa implements Serializable {
     public Enter 			enter;
     public int				idTremLicenciado;
     public ShapePolyLine 	linhaTMDS;		
+    public String			patio;				// ISN, PST, PMC ou PCX; define a velocidade (Trem.velocidade)
+    public boolean			avisou_sem_patio;	// evita repetir o aviso de faixa sem patio no log
     //funções
     public boolean estaLicenciadaParaEsteTrem(int idTrem) {
     	

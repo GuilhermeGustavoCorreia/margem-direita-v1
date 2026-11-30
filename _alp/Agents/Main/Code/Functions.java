@@ -577,7 +577,7 @@ void carregar_velocidades()
 {/*ALCODESTART::1801410000001*/
 // ALT-228: le input/velocidade_circulacao.csv e input/velocidade_manobra.csv e aplica
 // VELOCIDADE_PST/PMC/PCX (GestorDeCirculacao), VELOCIDADE_ISN (GestorDeISN) e
-// VELOCIDADE_MANOBRA (cada terminal ITerminalMoega). So valida e aplica; GERAL ainda nao e usado.
+// VELOCIDADE_MANOBRA (cada terminal ITerminalMoega). GERAL vai para VELOCIDADE_GERAL (faixa sem patio).
 String pasta = pasta_simulacao;
 int erros = 0;
 
@@ -610,8 +610,7 @@ if (vel_circ.containsKey("PST")) gestorDeCirculacao.VELOCIDADE_PST = vel_circ.ge
 if (vel_circ.containsKey("PMC")) gestorDeCirculacao.VELOCIDADE_PMC = vel_circ.get("PMC");
 if (vel_circ.containsKey("PCX")) gestorDeCirculacao.VELOCIDADE_PCX = vel_circ.get("PCX");
 if (vel_circ.containsKey("ISN")) gestorDeISN.VELOCIDADE_ISN = vel_circ.get("ISN");
-if (vel_circ.containsKey("GERAL"))
-	traceln("[velocidade]   GERAL -> " + vel_circ.get("GERAL") + " km/h (ainda nao aplicado a nenhum move-to)");
+if (vel_circ.containsKey("GERAL")) gestorDeCirculacao.VELOCIDADE_GERAL = vel_circ.get("GERAL");
 
 // ---- input/velocidade_manobra.csv: agente;instancia;velocidade_kmh ----
 ArrayList<String[]> manobra = ler_csv(pasta + "/input/velocidade_manobra.csv");

@@ -243,3 +243,6 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-227**: GestorDeChegadas — coluna cauda_porteira no trens_criados.csv
 - **ALT-228**: Parâmetros de velocidade (PST, PMC, PCX, ISN e MANOBRA dos terminais)
 - **ALT-229**: Main lê os CSVs de velocidade e aplica os parâmetros (PST, PMC, PCX, ISN, MANOBRA)
+- **ALT-230**: Velocidades viram variáveis (AnyLogic não gera setter de parâmetro)
+- **ALT-231**: carregar_velocidades atribui direto no campo
+- **ALT-232**: Velocidade por faixa — base (Faixa.patio, VELOCIDADE_GERAL, Trem.velocidade)

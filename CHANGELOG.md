@@ -2702,3 +2702,14 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Problema:** a ALT-230 trocou os 18 de `Parameter` para `Variable` esperando ganhar setters públicos, mas o erro de compilação continuou idêntico (`setVELOCIDADE_PST(Double) is undefined`). AnyLogic não gera método `set*` para esses elementos; eles viram campo público direto na classe gerada (mesmo padrão que já permite o `getField(instancia)` do `terminais_moega.csv` achar os terminais como campo de `Main`).
 - **O que:** `carregar_velocidades()` não chama mais `setVELOCIDADE_PST/PMC/PCX/ISN(...)`; atribui direto no campo (`gestorDeCirculacao.VELOCIDADE_PST = ...`). Para `VELOCIDADE_MANOBRA` nos terminais, a invocação por reflexão de método (`getMethod("setVELOCIDADE_MANOBRA", ...)`) virou acesso por reflexão de campo (`getField("VELOCIDADE_MANOBRA")` + `vf.setDouble(obj, val)`), com o mesmo fallback para `getDeclaredField` já usado no `terminais_moega.csv`.
 - **Arquivos:** `_alp/Agents/Main/Code/Functions.java`
+
+## ALT-232 — velocidade-por-faixa-base
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 1 de 5 da velocidade por faixa. Só cria a base; nenhum TrainMoveTo muda.
+  - `Faixa`: novos campos `patio` (String: ISN, PST, PMC ou PCX) e `avisou_sem_patio` (boolean).
+  - GestorDeCirculacao: nova variável `VELOCIDADE_GERAL` (double, km/h, padrão 10).
+  - Main `carregar_velocidades()`: a linha `GERAL` do `velocidade_circulacao.csv` agora vai para `gestorDeCirculacao.VELOCIDADE_GERAL` (antes só era logada).
+  - Trem: nova função `velocidade(Faixa faixa)` → double (km/h). Devolve `VELOCIDADE_ISN/PST/PMC/PCX` conforme `faixa.patio`; faixa sem pátio ou null devolve `VELOCIDADE_GERAL` e loga `Log.warn` (uma vez por faixa).
+- **Próximas partes:** 2) preencher `patio` das 60 faixas (GestorDeCirculacao e GestorDeISN); 3) `cruiseSpeed` dos `ir_*` da circulação e do ISN; 4) terminais (`VELOCIDADE_MANOBRA`); 5) GestorDeAlivios, GestorDeDVs, MoverTremCompleto e TrainSources.
+- **Arquivos:** `_alp/Classes/Class.Faixa.java`, `_alp/Agents/GestorDeCirculacao/Variables.xml`, `_alp/Agents/Main/Code/Functions.java`, `_alp/Agents/Trem/Code/Functions.java`, `_alp/Agents/Trem/Code/Functions.xml`

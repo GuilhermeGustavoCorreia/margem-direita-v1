@@ -302,3 +302,25 @@ if (descarregados < qt_vagoes) {
 }
 /*ALCODEEND*/}
 
+double velocidade(Faixa faixa)
+{/*ALCODESTART::1801500000002*/
+// Velocidade de cruzeiro (km/h) para um movimento na faixa, pelo patio dela.
+// Faixa sem patio (ou null): VELOCIDADE_GERAL, com aviso no log.
+Main m 		 = (Main) getEngine().getRoot();
+String patio = (faixa != null) ? faixa.patio : null;
+
+if ("ISN".equals(patio)) return m.gestorDeISN.VELOCIDADE_ISN;
+if ("PST".equals(patio)) return m.gestorDeCirculacao.VELOCIDADE_PST;
+if ("PMC".equals(patio)) return m.gestorDeCirculacao.VELOCIDADE_PMC;
+if ("PCX".equals(patio)) return m.gestorDeCirculacao.VELOCIDADE_PCX;
+
+double v = m.gestorDeCirculacao.VELOCIDADE_GERAL;
+if (faixa == null) {
+	Log.warn("Trem", "velocidade", String.format("trem=%d sem faixa -> GERAL %.1f km/h", getId(), v));
+} else if (!faixa.avisou_sem_patio) {
+	faixa.avisou_sem_patio = true;
+	Log.warn("Trem", "velocidade", String.format("faixa=%s patio=%s -> GERAL %.1f km/h",
+		faixa.recurso != null ? faixa.recurso.getName() : "?", patio, v));
+}
+return v;
+/*ALCODEEND*/}
