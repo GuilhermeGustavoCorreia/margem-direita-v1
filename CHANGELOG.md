@@ -2687,3 +2687,11 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - `VELOCIDADE_PCX` (GestorDeCirculacao): valor padrão 10 → 12, para bater com o CSV.
 - **Risco a conferir na 1ª compilação:** o setter `setVELOCIDADE_MANOBRA` é o que o AnyLogic gera automaticamente para o parâmetro (nome exato, sem gerador próprio); se o AnyLogic não gerar com esse nome, a invocação por reflexão falha em runtime (`Log.erro`, não erro de compilação) para todos os terminais.
 - **Arquivos:** `_alp/Agents/Main/Code/Functions.java`, `_alp/Agents/Main/Code/Functions.xml`, `_alp/Agents/Main/AOC.Main.xml`, `_alp/Agents/GestorDeCirculacao/Variables.xml`
+
+## ALT-230 — velocidades-como-variaveis
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **Problema:** erro de compilação na 1ª rodada da ALT-229: `The method setVELOCIDADE_PST(Double) is undefined for the type GestorDeCirculacao` (e igual para PMC, PCX, ISN). AnyLogic só gera setter público para `Variable`; um `Parameter` embedado (não é agente de população) só ganha getter — por isso `carregar_velocidades()` não conseguia aplicar nenhum valor.
+- **O que:** os 5 parâmetros da ALT-228 (`VELOCIDADE_PST`, `VELOCIDADE_PMC`, `VELOCIDADE_PCX` no GestorDeCirculacao; `VELOCIDADE_ISN` no GestorDeISN) e o `VELOCIDADE_MANOBRA` dos 14 terminais viram `Variable` (`PlainVariable`, `AccessType="public"`) em vez de `Parameter`. Mesmo nome, tipo (`double`) e valor inicial; só o tipo de elemento muda.
+- **Efeito colateral:** os 18 agora aparecem na seção "Variables" do AnyLogic, não em "Parameters".
+- **Arquivos:** `_alp/Agents/{GestorDeCirculacao,GestorDeISN,CoperXI,MoegaoTerra,CostaLeite,Tgrao,CoperXXI,MoegaoMar,Bracell,Suzano,Eldorado,T39,ADM,TES,TEC,TEC_ACUCAR}/Variables.xml`

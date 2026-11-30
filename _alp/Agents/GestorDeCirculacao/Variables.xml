@@ -1758,7 +1758,7 @@ faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;]]></Code>
 			</CollectionInitializer>
 		</Properties>
 	</Variable>
-	<Variable Class="Parameter">
+	<Variable Class="PlainVariable">
 		<Id>1801400000001</Id>
 		<Name><![CDATA[VELOCIDADE_PST]]></Name>
 		<X>-1330</X>
@@ -1770,23 +1770,17 @@ faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;]]></Code>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
 			<Type><![CDATA[double]]></Type>
-			<UnitType>NONE</UnitType>
-			<SdArray>false</SdArray>
-			<DefaultValue Class="CodeValue">
+			<InitialValue Class="CodeValue">
 				<Code><![CDATA[20]]></Code>
-			</DefaultValue>
-			<ParameterEditor>
-				<Id>1801400000002</Id>
-				<EditorContolType>TEXT_BOX</EditorContolType>
-				<MinSliderValue>0</MinSliderValue>
-				<MaxSliderValue>100</MaxSliderValue>
-				<DelimeterType>NO_DELIMETER</DelimeterType>
-			</ParameterEditor>
+			</InitialValue>
 		</Properties>
 	</Variable>
-	<Variable Class="Parameter">
+	<Variable Class="PlainVariable">
 		<Id>1801400000003</Id>
 		<Name><![CDATA[VELOCIDADE_PMC]]></Name>
 		<X>-1330</X>
@@ -1798,23 +1792,17 @@ faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;]]></Code>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
 			<Type><![CDATA[double]]></Type>
-			<UnitType>NONE</UnitType>
-			<SdArray>false</SdArray>
-			<DefaultValue Class="CodeValue">
+			<InitialValue Class="CodeValue">
 				<Code><![CDATA[12]]></Code>
-			</DefaultValue>
-			<ParameterEditor>
-				<Id>1801400000004</Id>
-				<EditorContolType>TEXT_BOX</EditorContolType>
-				<MinSliderValue>0</MinSliderValue>
-				<MaxSliderValue>100</MaxSliderValue>
-				<DelimeterType>NO_DELIMETER</DelimeterType>
-			</ParameterEditor>
+			</InitialValue>
 		</Properties>
 	</Variable>
-	<Variable Class="Parameter">
+	<Variable Class="PlainVariable">
 		<Id>1801400000005</Id>
 		<Name><![CDATA[VELOCIDADE_PCX]]></Name>
 		<X>-1330</X>
@@ -1826,20 +1814,14 @@ faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;]]></Code>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
 			<Type><![CDATA[double]]></Type>
-			<UnitType>NONE</UnitType>
-			<SdArray>false</SdArray>
-			<DefaultValue Class="CodeValue">
+			<InitialValue Class="CodeValue">
 				<Code><![CDATA[12]]></Code>
-			</DefaultValue>
-			<ParameterEditor>
-				<Id>1801400000006</Id>
-				<EditorContolType>TEXT_BOX</EditorContolType>
-				<MinSliderValue>0</MinSliderValue>
-				<MaxSliderValue>100</MaxSliderValue>
-				<DelimeterType>NO_DELIMETER</DelimeterType>
-			</ParameterEditor>
+			</InitialValue>
 		</Properties>
 	</Variable>
 </Variables>

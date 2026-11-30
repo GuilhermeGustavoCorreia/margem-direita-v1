@@ -1151,7 +1151,7 @@
 			</CollectionInitializer>
 		</Properties>
 	</Variable>
-	<Variable Class="Parameter">
+	<Variable Class="PlainVariable">
 		<Id>1801400000009</Id>
 		<Name><![CDATA[VELOCIDADE_MANOBRA]]></Name>
 		<X>-180</X>
@@ -1163,20 +1163,14 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
 			<Type><![CDATA[double]]></Type>
-			<UnitType>NONE</UnitType>
-			<SdArray>false</SdArray>
-			<DefaultValue Class="CodeValue">
+			<InitialValue Class="CodeValue">
 				<Code><![CDATA[8]]></Code>
-			</DefaultValue>
-			<ParameterEditor>
-				<Id>1801400000010</Id>
-				<EditorContolType>TEXT_BOX</EditorContolType>
-				<MinSliderValue>0</MinSliderValue>
-				<MaxSliderValue>100</MaxSliderValue>
-				<DelimeterType>NO_DELIMETER</DelimeterType>
-			</ParameterEditor>
+			</InitialValue>
 		</Properties>
 	</Variable>
 </Variables>

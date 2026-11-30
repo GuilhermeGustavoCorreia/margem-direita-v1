@@ -285,7 +285,7 @@ faixa_isn_linha02_e.linhaTMDS	= l_isn_linha02_e;]]></Code>
 			</InitialValue>
 		</Properties>
 	</Variable>
-	<Variable Class="Parameter">
+	<Variable Class="PlainVariable">
 		<Id>1801400000007</Id>
 		<Name><![CDATA[VELOCIDADE_ISN]]></Name>
 		<X>400</X>
@@ -297,20 +297,14 @@ faixa_isn_linha02_e.linhaTMDS	= l_isn_linha02_e;]]></Code>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
 			<Type><![CDATA[double]]></Type>
-			<UnitType>NONE</UnitType>
-			<SdArray>false</SdArray>
-			<DefaultValue Class="CodeValue">
+			<InitialValue Class="CodeValue">
 				<Code><![CDATA[20]]></Code>
-			</DefaultValue>
-			<ParameterEditor>
-				<Id>1801400000008</Id>
-				<EditorContolType>TEXT_BOX</EditorContolType>
-				<MinSliderValue>0</MinSliderValue>
-				<MaxSliderValue>100</MaxSliderValue>
-				<DelimeterType>NO_DELIMETER</DelimeterType>
-			</ParameterEditor>
+			</InitialValue>
 		</Properties>
 	</Variable>
 </Variables>
