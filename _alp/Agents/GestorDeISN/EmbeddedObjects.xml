@@ -2158,6 +2158,9 @@ faixa_atual.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -2489,6 +2492,9 @@ faixa_atual.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -2822,6 +2828,9 @@ faixa_atual.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -3112,6 +3121,9 @@ faixa_isn_linha02_e.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -3260,6 +3272,9 @@ Log.info("ISN", "indo_parada_linha02", String.format("trem=%d/%s indo para o pon
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -3794,6 +3809,9 @@ faixa_atual.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -4125,6 +4143,9 @@ faixa_atual.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>
@@ -4456,6 +4477,9 @@ faixa_atual.ocupar((Trem) train);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitYard]]></Name>

@@ -193,6 +193,28 @@
 		</Properties>
 	</Variable>
 	<Variable Class="PlainVariable">
+		<Id>1801301030002</Id>
+		<Name><![CDATA[aguardando_porteira]]></Name>
+		<X>440</X>
+		<Y>115</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[java.util.LinkedHashMap<Integer, Pedido>]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[new java.util.LinkedHashMap<Integer, Pedido>()]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
 		<Id>1795712175473</Id>
 		<Name><![CDATA[vagoes_ativos_registrados]]></Name>
 		<X>215</X>

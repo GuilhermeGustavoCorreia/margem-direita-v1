@@ -2655,3 +2655,15 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **O que (GestorDeAlivios):** `atualizar_analises` (1 s) chama `tentar_iniciar_proximo_lote()` dos dois Moegões.
 - **Fica pendente:** cruzamento Terra × Mar × CoperXXI na saída comum (`pstSaidaMoegao`, `psnSaidaCopexXXI_a`, `linhaPaqueta_a`), a licenciar pelo GestorDeCirculacao; o CoperXXI tem o mesmo bug; o alívio dos Moegões ainda engata 41 mesmo com o limite das DVs.
 - **Arquivos:** `_alp/Agents/MoegaoTerra/{EmbeddedObjects.xml,Variables.xml,Code/Functions.java,Code/Functions.xml}`, `_alp/Agents/MoegaoMar/{EmbeddedObjects.xml,Variables.xml,Code/Functions.java,Code/Functions.xml}`, `_alp/Agents/GestorDeAlivios/Code/Events.java`, `_alp/Classes/Class.Log.java` (correção 3 da ALT-225)
+
+## ALT-227 — cauda-porteira-no-trens-criados
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** nova coluna `cauda_porteira` no `trens_criados.csv` (depois de `data_entrada`): hora em que a cauda do trem carregado sai da `psn_linha_porteira`.
+  - `Pedido.hora_cauda_porteira_h` (padrão −1).
+  - GestorDeChegadas: `receber_trem` não grava mais a linha; põe o pedido em `aguardando_porteira` (`LinkedHashMap<Integer, Pedido>`, id do trem → pedido, zerado no `iniciar`).
+  - Nova função `registrar_cauda_porteira(Trem, RailwayTrack)`: com `track == main().psn_linha_porteira` e pedido pendente, grava a hora e chama `registrar_trem_csv`.
+  - On exit track de todos os TrainMoveTo do GestorDeCirculacao (42) e do GestorDeISN (8): `main().gestorDeChegadas.registrar_cauda_porteira((Trem) train, track);`.
+  - `registrar_pedidos_pendentes` grava antes os trens ainda em `aguardando_porteira` (`criado`, `cauda_porteira` vazia).
+- **Atenção:** se a rodada cair, trens que ainda não passaram pela porteira ficam fora do arquivo. Conferir no 1º compile o nome das variáveis do On exit track (`train`, `track`). O cabeçalho do CSV mudou (interface).
+- **Arquivos:** `_alp/Classes/Class.Pedido.java`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`, `_alp/Agents/GestorDeChegadas/Code/Functions.xml`, `_alp/Agents/GestorDeChegadas/Variables.xml`, `_alp/Agents/GestorDeCirculacao/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `docs/gestores.md`

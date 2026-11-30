@@ -9,7 +9,7 @@ double iniciar()
 Log.iniciar(this);
 // monta os fluxos (terminal x ferrovia) a partir do tempo_entre_chegadas.csv.
 // O arquivo já foi validado por main().carregar_configuracao().
-fluxos.clear(); fila.clear(); atendidos.clear();
+fluxos.clear(); fila.clear(); atendidos.clear(); aguardando_porteira.clear();
 pedido_atual = null; contador_pedidos = 0;
 
 for (String[] c : main().ler_csv(main().pasta_simulacao + "/input/tempo_entre_chegadas.csv")) {
@@ -140,7 +140,7 @@ if (p == null) {
 		main().gestorDeCirculacao.trens_em_circulacao.add(trem);   // a caminho do terminal
 	}
 	atendidos.add(p);
-	registrar_trem_csv(p, trem);
+	aguardando_porteira.put(trem.getId(), p);   // a linha do CSV é gravada quando a cauda sai da psn_linha_porteira
 	Log.info("Chegadas", "entrou_trilho", String.format("%s trem=%d/%s entrou no trilho -> %s",
 		p, trem.getId(), trem.prefixo, p.destino));
 }
@@ -303,7 +303,7 @@ java.io.File arq = new java.io.File(main().pasta_simulacao + "/output/trens_cria
 arq.getParentFile().mkdirs();
 csv_trens = arq.getPath();
 try (java.io.Writer w = new java.io.OutputStreamWriter(new java.io.FileOutputStream(arq, false), "UTF-8")) {
-	w.write("pedido;prefixo;trem_id;terminal;ferrovia;segmento;data_pedido;data_entrada;warm_up;situacao;motivo\n");
+	w.write("pedido;prefixo;trem_id;terminal;ferrovia;segmento;data_pedido;data_entrada;cauda_porteira;warm_up;situacao;motivo\n");
 } catch (Exception ex) {
 	error("[chegadas] não foi possível criar " + csv_trens + ": " + ex.getMessage());
 }
@@ -312,8 +312,9 @@ Log.info("Chegadas", "csv", "trens criados em " + csv_trens);
 
 double registrar_trem_csv(Pedido p,Trem trem)
 {/*ALCODESTART::1798300000502*/
-// uma linha por trem criado, gravada na hora (append) para não perder dados se a rodada cair.
-// data_pedido = horário programado do pedido; data_entrada = trem no trilho.
+// uma linha por trem criado, gravada (append) quando a cauda sai da psn_linha_porteira
+// (registrar_cauda_porteira) ou no fim da rodada, com cauda_porteira vazia (registrar_pedidos_pendentes).
+// data_pedido = horário programado do pedido; data_entrada = trem no trilho; cauda_porteira = cauda saiu da psn_linha_porteira.
 // warm_up = o trem entrou no trilho antes do fim do warm-up.
 // situacao = criado; motivo vazio (os pedidos não criados entram no fim da rodada, em registrar_pedidos_pendentes).
 String seg = "";
@@ -325,10 +326,11 @@ java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPa
 java.time.LocalDateTime t0 = Log.data_inicio.atStartOfDay();
 String data_pedido  = t0.plusSeconds(Math.round(p.hora_pedido_h  * 3600)).format(fmt);
 String data_entrada = t0.plusSeconds(Math.round(p.hora_entrada_h * 3600)).format(fmt);
+String cauda_porteira = p.hora_cauda_porteira_h < 0 ? "" : t0.plusSeconds(Math.round(p.hora_cauda_porteira_h * 3600)).format(fmt);
 boolean warm_up = p.hora_entrada_h < main().warmup_h;
 
 String linha = String.join(";", String.valueOf(p.numero), trem.prefixo, String.valueOf(trem.getId()),
-	p.instancia, p.ferrovia, seg == null ? "" : seg.toLowerCase(), data_pedido, data_entrada, String.valueOf(warm_up),
+	p.instancia, p.ferrovia, seg == null ? "" : seg.toLowerCase(), data_pedido, data_entrada, cauda_porteira, String.valueOf(warm_up),
 	"criado", "");
 try (java.io.Writer w = new java.io.OutputStreamWriter(new java.io.FileOutputStream(csv_trens, true), "UTF-8")) {
 	w.write(linha + "\n");
@@ -455,12 +457,18 @@ Log.info("Chegadas", "csv", n + " vagões no_modelo gravados no fim da rodada ("
 
 double registrar_pedidos_pendentes()
 {/*ALCODESTART::1801261651001*/
-// chamado no On destroy do Main: grava no trens_criados.csv os pedidos que não viraram trem.
+// chamado no On destroy do Main: grava no trens_criados.csv os trens criados cuja cauda
+// ainda não saiu da psn_linha_porteira (criado, cauda_porteira vazia) e os pedidos que não viraram trem.
 // injetado = pedido_atual (trem injetado, ainda não nasceu); aguardando = ainda na fila.
 // prefixo, trem_id, segmento e data_entrada ficam vazios; warm_up = pedido antes do fim do warm-up.
 // roda uma vez só por rodada/replicação.
 if (pedidos_pendentes_registrados || csv_trens == null) return;
 pedidos_pendentes_registrados = true;
+
+for (Pedido p : new java.util.ArrayList<Pedido>(aguardando_porteira.values()))
+	registrar_trem_csv(p, p.trem);
+int n_sem_cauda = aguardando_porteira.size();
+aguardando_porteira.clear();
 
 java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 java.time.LocalDateTime t0 = Log.data_inicio.atStartOfDay();
@@ -480,14 +488,27 @@ try (java.io.Writer w = new java.io.OutputStreamWriter(new java.io.FileOutputStr
 			: (p.ultimo_motivo == null ? "" : p.ultimo_motivo);
 		motivo = motivo.replace(";", " /");   // o motivo_destino junta motivos com ";", que é o separador do CSV
 		String linha = String.join(";", String.valueOf(p.numero), "", "",
-			p.instancia, p.ferrovia, "", data_pedido, "", String.valueOf(warm_up),
+			p.instancia, p.ferrovia, "", data_pedido, "", "", String.valueOf(warm_up),
 			injetado ? "injetado" : "aguardando", motivo);
 		w.write(linha + "\n");
 	}
 } catch (Exception ex) {
 	Log.warn("Chegadas", "csv", "falha ao gravar pedidos pendentes em " + csv_trens + ": " + ex.getMessage());
 }
-Log.info("Chegadas", "pedidos_pendentes", String.format("%d pedidos não criados gravados no fim da rodada (aguardando=%d, injetado=%d) em %s",
-	n_injetado + n_aguardando, n_aguardando, n_injetado, csv_trens));
+Log.info("Chegadas", "pedidos_pendentes", String.format("%d trens sem cauda_porteira e %d pedidos não criados gravados no fim da rodada (aguardando=%d, injetado=%d) em %s",
+	n_sem_cauda, n_injetado + n_aguardando, n_aguardando, n_injetado, csv_trens));
+/*ALCODEEND*/}
+
+double registrar_cauda_porteira(Trem trem,RailwayTrack track)
+{/*ALCODESTART::1801301030001*/
+// chamado no On exit track dos TrainMoveTo do GestorDeCirculacao e do GestorDeISN.
+// Quando a cauda de um trem criado sai da psn_linha_porteira, grava a hora e a linha do trens_criados.csv.
+if (track != main().psn_linha_porteira) return;
+Pedido p = aguardando_porteira.remove(trem.getId());
+if (p == null) return;   // trem sem pedido pendente (alívio, ou já registrado)
+p.hora_cauda_porteira_h = time(HOUR);
+registrar_trem_csv(p, trem);
+if (log_analise_detalhada) Log.info("Chegadas", "cauda_porteira", String.format("%s trem=%d/%s cauda saiu da psn_linha_porteira",
+	p, trem.getId(), trem.prefixo));
 /*ALCODEEND*/}
 
