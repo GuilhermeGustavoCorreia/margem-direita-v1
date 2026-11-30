@@ -1151,4 +1151,32 @@
 			</CollectionInitializer>
 		</Properties>
 	</Variable>
+	<Variable Class="Parameter">
+		<Id>1801400000009</Id>
+		<Name><![CDATA[VELOCIDADE_MANOBRA]]></Name>
+		<X>-180</X>
+		<Y>-500</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+			<Type><![CDATA[double]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<DefaultValue Class="CodeValue">
+				<Code><![CDATA[8]]></Code>
+			</DefaultValue>
+			<ParameterEditor>
+				<Id>1801400000010</Id>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
 </Variables>

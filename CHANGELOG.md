@@ -2667,3 +2667,12 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - `registrar_pedidos_pendentes` grava antes os trens ainda em `aguardando_porteira` (`criado`, `cauda_porteira` vazia).
 - **Atenção:** se a rodada cair, trens que ainda não passaram pela porteira ficam fora do arquivo. Conferir no 1º compile o nome das variáveis do On exit track (`train`, `track`). O cabeçalho do CSV mudou (interface).
 - **Arquivos:** `_alp/Classes/Class.Pedido.java`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`, `_alp/Agents/GestorDeChegadas/Code/Functions.xml`, `_alp/Agents/GestorDeChegadas/Variables.xml`, `_alp/Agents/GestorDeCirculacao/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `docs/gestores.md`
+
+## ALT-228 — parametros-de-velocidade
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** novos parâmetros de velocidade (`double`, km/h). Só criados; ainda não ligados aos TrainMoveTo nem lidos dos CSVs de `simulacao/input/` (próximo passo).
+  - GestorDeCirculacao: `VELOCIDADE_PST` = 20, `VELOCIDADE_PMC` = 12, `VELOCIDADE_PCX` = 10 (`velocidade_circulacao.csv` não tem linha PCX; usado o valor de GERAL).
+  - GestorDeISN: `VELOCIDADE_ISN` = 20.
+  - Terminais ITerminalMoega (CoperXI, MoegaoTerra, CostaLeite, Tgrao, CoperXXI, MoegaoMar, Bracell, Suzano, Eldorado, T39, ADM, TES, TEC, TEC_ACUCAR): `VELOCIDADE_MANOBRA` = 8 (`velocidade_manobra.csv`).
+- **Arquivos:** `_alp/Agents/<agente>/Variables.xml` dos 16 agentes acima
