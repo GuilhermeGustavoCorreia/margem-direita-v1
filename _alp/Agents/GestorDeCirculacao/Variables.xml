@@ -1831,7 +1831,7 @@ faixa_dv_entrada_c.linhaTMDS			= pl_pst_dv_entrada_c;]]></Code>
 			<UnitType>NONE</UnitType>
 			<SdArray>false</SdArray>
 			<DefaultValue Class="CodeValue">
-				<Code><![CDATA[10]]></Code>
+				<Code><![CDATA[12]]></Code>
 			</DefaultValue>
 			<ParameterEditor>
 				<Id>1801400000006</Id>

@@ -242,3 +242,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-226**: MoegaoTerra/MoegaoMar — próximo lote só depois que o trem do alívio sai do terminal
 - **ALT-227**: GestorDeChegadas — coluna cauda_porteira no trens_criados.csv
 - **ALT-228**: Parâmetros de velocidade (PST, PMC, PCX, ISN e MANOBRA dos terminais)
+- **ALT-229**: Main lê os CSVs de velocidade e aplica os parâmetros (PST, PMC, PCX, ISN, MANOBRA)

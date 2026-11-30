@@ -2676,3 +2676,14 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - GestorDeISN: `VELOCIDADE_ISN` = 20.
   - Terminais ITerminalMoega (CoperXI, MoegaoTerra, CostaLeite, Tgrao, CoperXXI, MoegaoMar, Bracell, Suzano, Eldorado, T39, ADM, TES, TEC, TEC_ACUCAR): `VELOCIDADE_MANOBRA` = 8 (`velocidade_manobra.csv`).
 - **Arquivos:** `_alp/Agents/<agente>/Variables.xml` dos 16 agentes acima
+
+## ALT-229 — carregar-velocidades
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** nova função `carregar_velocidades()` em Main, chamada no On startup logo depois de `carregar_configuracao()`. Lê os dois CSVs e aplica os parâmetros criados na ALT-228; ainda não altera nenhum move-to.
+  - `velocidade_circulacao.csv`: `gestorDeCirculacao.setVELOCIDADE_PST/PMC/PCX(...)` e `gestorDeISN.setVELOCIDADE_ISN(...)`. A linha `GERAL` só é logada por enquanto (ainda não tem move-to associado).
+  - `velocidade_manobra.csv`: `main().<instancia>` por reflexão (mesmo padrão do `terminais_moega.csv`) e `setVELOCIDADE_MANOBRA(...)` no objeto encontrado, também por reflexão (os terminais não têm isso na interface `ITerminalMoega`).
+  - Linha incompleta, valor não numérico ou `instancia` inexistente: `Log.erro` + conta como erro; `erros > 0` no fim chama `error(...)` (para a simulação), igual ao `carregar_configuracao()`.
+  - `VELOCIDADE_PCX` (GestorDeCirculacao): valor padrão 10 → 12, para bater com o CSV.
+- **Risco a conferir na 1ª compilação:** o setter `setVELOCIDADE_MANOBRA` é o que o AnyLogic gera automaticamente para o parâmetro (nome exato, sem gerador próprio); se o AnyLogic não gerar com esse nome, a invocação por reflexão falha em runtime (`Log.erro`, não erro de compilação) para todos os terminais.
+- **Arquivos:** `_alp/Agents/Main/Code/Functions.java`, `_alp/Agents/Main/Code/Functions.xml`, `_alp/Agents/Main/AOC.Main.xml`, `_alp/Agents/GestorDeCirculacao/Variables.xml`

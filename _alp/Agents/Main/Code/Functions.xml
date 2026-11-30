@@ -542,4 +542,21 @@ Limitação: só encontra campos declarados diretamente na classe do container �
 		<ShowLabel>true</ShowLabel>
 		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>VOID</ReturnModificator>
+		<ReturnType>void</ReturnType>
+		<Id>1801410000001</Id>
+		<Name><![CDATA[carregar_velocidades]]></Name>
+		<Description><![CDATA[ALT-228: le velocidade_circulacao.csv e velocidade_manobra.csv e aplica VELOCIDADE_PST/PMC/PCX/ISN/MANOBRA]]></Description>
+		<X>2040</X>
+		<Y>-6520</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
 </Functions>

@@ -571,3 +571,86 @@ if (erros > 0)
 traceln("[config] leitura concluída sem erros");
 /*ALCODEEND*/}
 
+
+
+void carregar_velocidades()
+{/*ALCODESTART::1801410000001*/
+// ALT-228: le input/velocidade_circulacao.csv e input/velocidade_manobra.csv e aplica
+// VELOCIDADE_PST/PMC/PCX (GestorDeCirculacao), VELOCIDADE_ISN (GestorDeISN) e
+// VELOCIDADE_MANOBRA (cada terminal ITerminalMoega). So valida e aplica; GERAL ainda nao e usado.
+String pasta = pasta_simulacao;
+int erros = 0;
+
+// ---- input/velocidade_circulacao.csv: trecho;velocidade_kmh ----
+ArrayList<String[]> circ = ler_csv(pasta + "/input/velocidade_circulacao.csv");
+java.util.Map<String, Double> vel_circ = new java.util.HashMap<>();
+traceln("[velocidade] velocidade_circulacao.csv: " + circ.size() + " trecho(s)");
+for (String[] l : circ) {
+	if (l.length < 2) {
+		traceln("[velocidade]   ERRO: linha incompleta: " + String.join(";", l)); erros++; continue;
+	}
+	String trecho = l[0].trim().toUpperCase();
+	double val;
+	try { val = Double.parseDouble(l[1].replace(',', '.')); }
+	catch (NumberFormatException ex) {
+		Log.erro("Main", "carregar_velocidades", "velocidade_circulacao.csv: valor invalido para " + trecho + " (" + l[1] + ")");
+		erros++; continue;
+	}
+	vel_circ.put(trecho, val);
+	traceln(String.format("[velocidade]   %-6s -> %.1f km/h", trecho, val));
+}
+String[] trechos_obrigatorios = { "ISN", "PST", "PMC", "PCX" };
+for (String trecho : trechos_obrigatorios) {
+	if (!vel_circ.containsKey(trecho)) {
+		Log.erro("Main", "carregar_velocidades", "velocidade_circulacao.csv: falta a linha " + trecho);
+		erros++;
+	}
+}
+if (vel_circ.containsKey("PST")) gestorDeCirculacao.setVELOCIDADE_PST(vel_circ.get("PST"));
+if (vel_circ.containsKey("PMC")) gestorDeCirculacao.setVELOCIDADE_PMC(vel_circ.get("PMC"));
+if (vel_circ.containsKey("PCX")) gestorDeCirculacao.setVELOCIDADE_PCX(vel_circ.get("PCX"));
+if (vel_circ.containsKey("ISN")) gestorDeISN.setVELOCIDADE_ISN(vel_circ.get("ISN"));
+if (vel_circ.containsKey("GERAL"))
+	traceln("[velocidade]   GERAL -> " + vel_circ.get("GERAL") + " km/h (ainda nao aplicado a nenhum move-to)");
+
+// ---- input/velocidade_manobra.csv: agente;instancia;velocidade_kmh ----
+ArrayList<String[]> manobra = ler_csv(pasta + "/input/velocidade_manobra.csv");
+traceln("[velocidade] velocidade_manobra.csv: " + manobra.size() + " terminal(is)");
+for (String[] l : manobra) {
+	if (l.length < 3) {
+		traceln("[velocidade]   ERRO: linha incompleta: " + String.join(";", l)); erros++; continue;
+	}
+	String agente = l[0], instancia = l[1];
+	double val;
+	try { val = Double.parseDouble(l[2].replace(',', '.')); }
+	catch (NumberFormatException ex) {
+		Log.erro("Main", "carregar_velocidades", agente + ": valor invalido (" + l[2] + ")");
+		erros++; continue;
+	}
+
+	// main().<instancia> por reflexao (mesmo padrao do terminais_moega.csv)
+	Object obj = null;
+	try {
+		java.lang.reflect.Field f;
+		try { f = getClass().getField(instancia); }
+		catch (NoSuchFieldException nf) { f = getClass().getDeclaredField(instancia); f.setAccessible(true); }
+		obj = f.get(this);
+	} catch (Exception ex) { obj = null; }
+
+	if (obj == null) {
+		Log.erro("Main", "carregar_velocidades", "main()." + instancia + " nao existe (" + agente + ")");
+		erros++; continue;
+	}
+	try {
+		obj.getClass().getMethod("setVELOCIDADE_MANOBRA", double.class).invoke(obj, val);
+		traceln(String.format("[velocidade]   %-12s -> %.1f km/h", agente, val));
+	} catch (Exception ex) {
+		Log.erro("Main", "carregar_velocidades", agente + ": nao foi possivel aplicar VELOCIDADE_MANOBRA (" + ex.getMessage() + ")");
+		erros++;
+	}
+}
+
+if (erros > 0)
+	error("[velocidade] " + erros + " erro(s) em velocidade_circulacao.csv/velocidade_manobra.csv. Ver as linhas [velocidade] no log");
+traceln("[velocidade] leitura concluida sem erros");
+/*ALCODEEND*/}
