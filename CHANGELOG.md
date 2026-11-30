@@ -2695,3 +2695,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **O que:** os 5 parâmetros da ALT-228 (`VELOCIDADE_PST`, `VELOCIDADE_PMC`, `VELOCIDADE_PCX` no GestorDeCirculacao; `VELOCIDADE_ISN` no GestorDeISN) e o `VELOCIDADE_MANOBRA` dos 14 terminais viram `Variable` (`PlainVariable`, `AccessType="public"`) em vez de `Parameter`. Mesmo nome, tipo (`double`) e valor inicial; só o tipo de elemento muda.
 - **Efeito colateral:** os 18 agora aparecem na seção "Variables" do AnyLogic, não em "Parameters".
 - **Arquivos:** `_alp/Agents/{GestorDeCirculacao,GestorDeISN,CoperXI,MoegaoTerra,CostaLeite,Tgrao,CoperXXI,MoegaoMar,Bracell,Suzano,Eldorado,T39,ADM,TES,TEC,TEC_ACUCAR}/Variables.xml`
+
+## ALT-231 — velocidades-campo-direto
+- **Data:** 2026-11-30
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **Problema:** a ALT-230 trocou os 18 de `Parameter` para `Variable` esperando ganhar setters públicos, mas o erro de compilação continuou idêntico (`setVELOCIDADE_PST(Double) is undefined`). AnyLogic não gera método `set*` para esses elementos; eles viram campo público direto na classe gerada (mesmo padrão que já permite o `getField(instancia)` do `terminais_moega.csv` achar os terminais como campo de `Main`).
+- **O que:** `carregar_velocidades()` não chama mais `setVELOCIDADE_PST/PMC/PCX/ISN(...)`; atribui direto no campo (`gestorDeCirculacao.VELOCIDADE_PST = ...`). Para `VELOCIDADE_MANOBRA` nos terminais, a invocação por reflexão de método (`getMethod("setVELOCIDADE_MANOBRA", ...)`) virou acesso por reflexão de campo (`getField("VELOCIDADE_MANOBRA")` + `vf.setDouble(obj, val)`), com o mesmo fallback para `getDeclaredField` já usado no `terminais_moega.csv`.
+- **Arquivos:** `_alp/Agents/Main/Code/Functions.java`

@@ -606,10 +606,10 @@ for (String trecho : trechos_obrigatorios) {
 		erros++;
 	}
 }
-if (vel_circ.containsKey("PST")) gestorDeCirculacao.setVELOCIDADE_PST(vel_circ.get("PST"));
-if (vel_circ.containsKey("PMC")) gestorDeCirculacao.setVELOCIDADE_PMC(vel_circ.get("PMC"));
-if (vel_circ.containsKey("PCX")) gestorDeCirculacao.setVELOCIDADE_PCX(vel_circ.get("PCX"));
-if (vel_circ.containsKey("ISN")) gestorDeISN.setVELOCIDADE_ISN(vel_circ.get("ISN"));
+if (vel_circ.containsKey("PST")) gestorDeCirculacao.VELOCIDADE_PST = vel_circ.get("PST");
+if (vel_circ.containsKey("PMC")) gestorDeCirculacao.VELOCIDADE_PMC = vel_circ.get("PMC");
+if (vel_circ.containsKey("PCX")) gestorDeCirculacao.VELOCIDADE_PCX = vel_circ.get("PCX");
+if (vel_circ.containsKey("ISN")) gestorDeISN.VELOCIDADE_ISN = vel_circ.get("ISN");
 if (vel_circ.containsKey("GERAL"))
 	traceln("[velocidade]   GERAL -> " + vel_circ.get("GERAL") + " km/h (ainda nao aplicado a nenhum move-to)");
 
@@ -642,7 +642,10 @@ for (String[] l : manobra) {
 		erros++; continue;
 	}
 	try {
-		obj.getClass().getMethod("setVELOCIDADE_MANOBRA", double.class).invoke(obj, val);
+		java.lang.reflect.Field vf;
+		try { vf = obj.getClass().getField("VELOCIDADE_MANOBRA"); }
+		catch (NoSuchFieldException nf) { vf = obj.getClass().getDeclaredField("VELOCIDADE_MANOBRA"); vf.setAccessible(true); }
+		vf.setDouble(obj, val);
 		traceln(String.format("[velocidade]   %-12s -> %.1f km/h", agente, val));
 	} catch (Exception ex) {
 		Log.erro("Main", "carregar_velocidades", agente + ": nao foi possivel aplicar VELOCIDADE_MANOBRA (" + ex.getMessage() + ")");
