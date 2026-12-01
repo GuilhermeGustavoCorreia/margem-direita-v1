@@ -21,7 +21,7 @@
 		<ReturnType>double</ReturnType>
 		<Id>1795840000218</Id>
 		<Name><![CDATA[verificar_saida]]></Name>
-		<Description><![CDATA[libera o trem da linha 02 quando o terminal puder receber; solta a vaga quando ele sai da linha. Chamada pelo evento ev_verificar_saida]]></Description>
+		<Description><![CDATA[chama a verificação de saída das linhas 02, 04 e 06. Chamada pelo evento ev_verificar_saida]]></Description>
 		<X>1050</X>
 		<Y>175</Y>
 		<Label>
@@ -118,6 +118,149 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>VOID</ReturnModificator>
+		<ReturnType>double</ReturnType>
+		<Id>1801720000003</Id>
+		<Name><![CDATA[verificar_saida_linha02]]></Name>
+		<Description><![CDATA[libera o trem da linha 02 quando o terminal puder receber; solta a vaga quando ele sai da linha]]></Description>
+		<X>1050</X>
+		<Y>420</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+		<ReturnType>boolean</ReturnType>
+		<Id>1801720000004</Id>
+		<Name><![CDATA[pode_trocar]]></Name>
+		<Description><![CDATA[true se a linha 04 ou a 06 está livre para um trem MRS]]></Description>
+		<X>1050</X>
+		<Y>440</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+		<ReturnType>int</ReturnType>
+		<Id>1801720000005</Id>
+		<Name><![CDATA[reservar_troca]]></Name>
+		<Description><![CDATA[reserva a linha 04 (primeiro) ou 06 para o trem; devolve 4, 6 ou 0]]></Description>
+		<X>1050</X>
+		<Y>460</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Parameter>
+			<Name><![CDATA[trem]]></Name>
+			<Type><![CDATA[Trem]]></Type>
+		</Parameter>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+		<ReturnType>int</ReturnType>
+		<Id>1801720000006</Id>
+		<Name><![CDATA[linha_troca]]></Name>
+		<Description><![CDATA[linha de troca reservada para o trem: 4, 6 ou 0]]></Description>
+		<X>1050</X>
+		<Y>480</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Parameter>
+			<Name><![CDATA[t]]></Name>
+			<Type><![CDATA[Trem]]></Type>
+		</Parameter>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+		<ReturnType>boolean</ReturnType>
+		<Id>1801720000007</Id>
+		<Name><![CDATA[esta_na_linha_troca]]></Name>
+		<Description><![CDATA[true se o trem ainda ocupa algum trecho da linha 04 ou 06]]></Description>
+		<X>1050</X>
+		<Y>500</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Parameter>
+			<Name><![CDATA[t]]></Name>
+			<Type><![CDATA[Trem]]></Type>
+		</Parameter>
+		<Parameter>
+			<Name><![CDATA[linha]]></Name>
+			<Type><![CDATA[int]]></Type>
+		</Parameter>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+		<ReturnType>boolean</ReturnType>
+		<Id>1801720000008</Id>
+		<Name><![CDATA[pode_liberar]]></Name>
+		<Description><![CDATA[terminal pode receber o trem e nenhum outro trem está a caminho dele]]></Description>
+		<X>1050</X>
+		<Y>520</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Parameter>
+			<Name><![CDATA[t]]></Name>
+			<Type><![CDATA[Trem]]></Type>
+		</Parameter>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>VOID</ReturnModificator>
+		<ReturnType>double</ReturnType>
+		<Id>1801720000009</Id>
+		<Name><![CDATA[verificar_saida_troca]]></Name>
+		<Description><![CDATA[libera o trem da linha 04/06 quando o terminal puder receber; solta a vaga quando ele sai da linha]]></Description>
+		<X>1050</X>
+		<Y>540</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Parameter>
+			<Name><![CDATA[linha]]></Name>
+			<Type><![CDATA[int]]></Type>
+		</Parameter>
 		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 </Functions>

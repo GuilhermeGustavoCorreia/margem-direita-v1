@@ -6,36 +6,12 @@ return lote_linha02 == null;
 
 double verificar_saida()
 {/*ALCODESTART::1795840000218*/
-// chamada a cada minuto pelo evento ev_verificar_saida
-// 1) trem já liberado: a vaga só é solta quando ele deixa todos os trechos da linha 02
-if (saindo_linha02 != null) {
-	if (!esta_na_linha02(saindo_linha02)) {
-		Log.info("ISN", "saiu_linha02", String.format("trem=%d/%s saiu da linha 02: vaga livre", saindo_linha02.getId(), ((Trem) saindo_linha02).prefixo));
-		saindo_linha02 = null;
-		lote_linha02   = null;
-	}
-	return;
-}
-// 2) trem parado cujo terminal já pode receber e sem outro trem a caminho dele: libera
-if (!parado_linha02 || lote_linha02 == null) return;
-
-ITerminalMoega destino = lote_linha02.ITerminalMoega_destino;
-boolean trem_a_caminho = false;
-for (Trem t : main().gestorDeCirculacao.trens_em_circulacao) {
-	if (t.ITerminalMoega_destino == destino) { trem_a_caminho = true; break; }
-}
-// a Chegadas pode ter acabado de despachar um trem direto para o mesmo terminal
-Pedido p = main().gestorDeChegadas.pedido_atual;
-if (p != null && "circulacao".equals(p.destino) && p.terminal == destino) trem_a_caminho = true;
-
-// mesma regra de ferrovia/segmento do GestorDeChegadas, com o tipo real do trem parado
-if (main().gestorDeChegadas.pode_receber_trem(destino, lote_linha02) && !trem_a_caminho) {
-	main().gestorDeCirculacao.trens_em_circulacao.add(lote_linha02);
-	Log.info("ISN", "liberado_linha02", String.format("trem=%d/%s liberado: %s pode receber", lote_linha02.getId(), ((Trem) lote_linha02).prefixo, ((Agent) lote_linha02.ITerminalMoega_destino).getName()));
-	parado_linha02 = false;
-	saindo_linha02 = lote_linha02;
-	espera_linha02.free(lote_linha02);   // segue pelo sair_linha02 -> faixa da porteira
-}
+// chamada a cada minuto pelo evento ev_verificar_saida.
+// A linha 02 vem primeiro: o trem que ela liberar já entra em trens_em_circulacao
+// e as linhas 04/06 o veem como trem a caminho do mesmo terminal.
+verificar_saida_linha02();
+verificar_saida_troca(4);
+verificar_saida_troca(6);
 /*ALCODEEND*/}
 
 boolean esta_na_linha02(Trem t)
@@ -78,3 +54,105 @@ Main main()
 return (Main) getEngine().getRoot();
 /*ALCODEEND*/}
 
+double verificar_saida_linha02()
+{/*ALCODESTART::1801720000003*/
+// 1) trem já liberado: a vaga só é solta quando ele deixa todos os trechos da linha 02
+if (saindo_linha02 != null) {
+	if (!esta_na_linha02(saindo_linha02)) {
+		Log.info("ISN", "saiu_linha02", String.format("trem=%d/%s saiu da linha 02: vaga livre", saindo_linha02.getId(), ((Trem) saindo_linha02).prefixo));
+		saindo_linha02 = null;
+		lote_linha02   = null;
+	}
+	return;
+}
+// 2) trem parado cujo terminal já pode receber e sem outro trem a caminho dele: libera
+if (!parado_linha02 || lote_linha02 == null) return;
+
+ITerminalMoega destino = lote_linha02.ITerminalMoega_destino;
+boolean trem_a_caminho = false;
+for (Trem t : main().gestorDeCirculacao.trens_em_circulacao) {
+	if (t.ITerminalMoega_destino == destino) { trem_a_caminho = true; break; }
+}
+// a Chegadas pode ter acabado de despachar um trem direto para o mesmo terminal
+Pedido p = main().gestorDeChegadas.pedido_atual;
+if (p != null && "circulacao".equals(p.destino) && p.terminal == destino) trem_a_caminho = true;
+
+// mesma regra de ferrovia/segmento do GestorDeChegadas, com o tipo real do trem parado
+if (main().gestorDeChegadas.pode_receber_trem(destino, lote_linha02) && !trem_a_caminho) {
+	main().gestorDeCirculacao.trens_em_circulacao.add(lote_linha02);
+	lote_linha02.status = StatusTrem.ISN_SAINDO;
+	Log.info("ISN", "liberado_linha02", String.format("trem=%d/%s liberado: %s pode receber", lote_linha02.getId(), ((Trem) lote_linha02).prefixo, ((Agent) lote_linha02.ITerminalMoega_destino).getName()));
+	parado_linha02 = false;
+	saindo_linha02 = lote_linha02;
+	espera_linha02.free(lote_linha02);   // segue pelo sair_linha02 -> faixa da porteira
+}
+/*ALCODEEND*/}
+
+boolean pode_trocar()
+{/*ALCODESTART::1801720000004*/
+// há vaga para um trem MRS trocar as locos (linha 04 ou 06)?
+return lote_linha04 == null || lote_linha06 == null;
+/*ALCODEEND*/}
+
+int reservar_troca(Trem trem)
+{/*ALCODESTART::1801720000005*/
+// reserva a linha 04 (primeiro) ou a 06 para o trem; devolve a linha ou 0 se não há vaga
+if (lote_linha04 == null) { lote_linha04 = trem; return 4; }
+if (lote_linha06 == null) { lote_linha06 = trem; return 6; }
+return 0;
+/*ALCODEEND*/}
+
+int linha_troca(Trem t)
+{/*ALCODESTART::1801720000006*/
+// linha de troca reservada para o trem: 4, 6 ou 0
+if (t != null && lote_linha04 == t) return 4;
+if (t != null && lote_linha06 == t) return 6;
+return 0;
+/*ALCODEEND*/}
+
+boolean esta_na_linha_troca(Trem t,int linha)
+{/*ALCODESTART::1801720000007*/
+// o trem ainda ocupa algum trecho da linha 04 (isn_linha04_a..d) ou 06 (isn_linha06_a..d)?
+RailwayTrack[] trechos = linha == 4
+	? new RailwayTrack[] { main().isn_linha04_a, main().isn_linha04_b, main().isn_linha04_c, main().isn_linha04_d }
+	: new RailwayTrack[] { main().isn_linha06_a, main().isn_linha06_b, main().isn_linha06_c, main().isn_linha06_d };
+for (RailwayTrack tr : trechos)
+	if (tr.getTrains().contains(t)) return true;
+return false;
+/*ALCODEEND*/}
+
+boolean pode_liberar(Trem t)
+{/*ALCODESTART::1801720000008*/
+// o terminal do trem pode recebê-lo e nenhum outro trem está a caminho dele
+ITerminalMoega destino = t.ITerminalMoega_destino;
+for (Trem o : main().gestorDeCirculacao.trens_em_circulacao)
+	if (o.ITerminalMoega_destino == destino) return false;
+// a Chegadas pode ter acabado de despachar um trem direto para o mesmo terminal
+Pedido p = main().gestorDeChegadas.pedido_atual;
+if (p != null && "circulacao".equals(p.destino) && p.terminal == destino) return false;
+return main().gestorDeChegadas.pode_receber_trem(destino, t);
+/*ALCODEEND*/}
+
+double verificar_saida_troca(int linha)
+{/*ALCODESTART::1801720000009*/
+// linha 04 ou 06, mesma regra da linha 02
+Trem lote    = linha == 4 ? lote_linha04   : lote_linha06;
+Trem saindo  = linha == 4 ? saindo_linha04 : saindo_linha06;
+// 1) trem já liberado: a vaga só é solta quando ele deixa todos os trechos da linha
+if (saindo != null) {
+	if (!esta_na_linha_troca(saindo, linha)) {
+		Log.info("ISN", "saiu_troca", String.format("trem=%d/%s saiu da linha %02d: vaga livre", saindo.getId(), saindo.prefixo, linha));
+		if (linha == 4) { saindo_linha04 = null; lote_linha04 = null; }
+		else            { saindo_linha06 = null; lote_linha06 = null; }
+	}
+	return;
+}
+// 2) trem parado esperando o terminal: libera quando o terminal puder receber
+if (lote == null || lote.status != StatusTrem.ISN_AGUARDANDO_TERMINAL) return;
+if (!pode_liberar(lote)) return;
+main().gestorDeCirculacao.trens_em_circulacao.add(lote);
+lote.status = StatusTrem.ISN_SAINDO;
+Log.info("ISN", "liberado_troca", String.format("trem=%d/%s liberado da linha %02d: %s pode receber", lote.getId(), lote.prefixo, linha, ((Agent) lote.ITerminalMoega_destino).getName()));
+if (linha == 4) saindo_linha04 = lote; else saindo_linha06 = lote;
+espera_troca.free(lote);   // segue pelo sair_troca -> isn_linha04_e/f
+/*ALCODEEND*/}

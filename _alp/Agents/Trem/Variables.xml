@@ -57,7 +57,7 @@
               Constant="false"
               AccessType="public"
               StaticVariable="false">
-			<Type><![CDATA[String]]></Type>
+			<Type><![CDATA[StatusTrem]]></Type>
 		</Properties>
 	</Variable>
 	<Variable Class="PlainVariable">

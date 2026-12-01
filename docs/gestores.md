@@ -137,6 +137,10 @@ O trem nasce na `circ_pos_inicio_placa_2`, dentro da `isn_linha01_a`. Documento 
   → `liberar_linha01` (Release das faixas a..c) → `espera_linha02` (Wait).
 - **Saída da linha 02**: `ev_verificar_saida` (1 min) → `verificar_saida()`: com `podeReceberNovoLote()` true dá `free`.
   `sair_linha02` zera `estacionarISN` e segue para a faixa da porteira (próxima `faixa_val_via2`), sem voltar à linha 01.
+- **Troca de locos MRS (linhas 04 e 06)** (ALT-239, parte 2: sem a troca ainda): trem MRS com `status = ISN_INDO_TROCA` (GestorDeChegadas reserva `lote_linha04`, senão `lote_linha06`, via `reservar_troca`).
+  Mesmo caminho da linha 02 até a `isn_linha02_e`; o `e_troca` manda para `ir_linha_troca` (02_f → 04_a → linha 04 ou 06, até `_isn_estacionar_linha04/06`) → `liberar_troca` → `espera_troca` (`ISN_AGUARDANDO_TERMINAL`).
+  `verificar_saida()` chama `verificar_saida_linha02()` e `verificar_saida_troca(4/6)`; libera com `pode_liberar(trem)` (terminal pode receber, nenhum trem a caminho). Saída: `sair_troca` (faixas `isn_linha04_e` → `isn_linha04_f`) → `para_isn_linha04_f` (próxima `val_via2_a`) → `para_val_via2`. A vaga é solta quando a cauda sai da `isn_linha04_a..d` / `isn_linha06_a..d` (`saindo_linha04/06`).
+- **Status do trem**: `Trem.status` é `StatusTrem` (enum em `_alp/Classes`): `ISN_CIRCULANDO`, `ISN_INDO_LINHA02`, `ISN_INDO_TROCA`, `ISN_AGUARDANDO_LOCO`, `ISN_TROCANDO_LOCO`, `ISN_AGUARDANDO_TERMINAL`, `ISN_SAINDO`, `ISN_ENTREGUE` (gravado no `para_val_via2`). `AGUARDANDO_LOCO` e `TROCANDO_LOCO` ainda não são usados.
   A vaga (`lote_linha02 = null`) só é solta quando o trem sai de todos os trechos `isn_linha02_*` (`esta_na_linha02`).
 - **Linha 04**: fora do escopo (`lote_linha04` sem uso).
 - **Traces**: prefixo `[ISN]`, tempo em horas e id do trem.
@@ -156,9 +160,9 @@ Ainda não desenvolvido. Requisitos já definidos:
 
 Em desenvolvimento (ALT-084). Parte ligada ao ISN:
 
-- `decidir_destino`: terminal pode receber → circulação; senão `gestorDeISN.pode_estacionar()` → ISN; senão espera na fila.
+- `decidir_destino`: MRS → `"isn_troca"` se `gestorDeISN.pode_trocar()` (linha 04 ou 06 livre), senão espera na fila. Rumo/VLI: terminal pode receber → circulação; senão `gestorDeISN.pode_estacionar()` → ISN (linha 02); senão espera na fila.
 - `entrada_livre`: só coloca trem com `faixa_isn_a` LIVRE e `isn_linha01_a` vazia.
-- `receber_trem`: liga trem e pedido; destino ISN grava `gestorDeISN.lote_linha02` e `trem.estacionarISN = true`; entrega em `gestorDeISN.chegada`.
+- `receber_trem`: liga trem e pedido; destino ISN grava `gestorDeISN.lote_linha02` e `trem.estacionarISN = true`; destino `isn_troca` chama `gestorDeISN.reservar_troca(trem)`, `estacionarISN = true` e `status = ISN_INDO_TROCA`; `trem_a_caminho` também conta os trens das linhas 04/06; entrega em `gestorDeISN.chegada`.
 - Os Exits `paraGestorCirculacao_chegadaCarregados` dos terminais (ADM, CoperXI, CoperXXI, MoegaoMar, MoegaoTerra, TES, Tgrao) chamam `receber_trem`.
 
 Saída (ALT-213, pasta na ALT-214): `simulacao/output/trens_criados/trens_criados.csv` (`trens_criados_rep<n>.csv` nas replicações).
@@ -166,7 +170,7 @@ Saída (ALT-213, pasta na ALT-214): `simulacao/output/trens_criados/trens_criado
 Vagões (ALT-221): `marcar_vagoes` (no `receber_trem`) copia o terminal, o id e o prefixo do trem para cada vagão e grava `posicao_absoluta`/`posicao_relativa`. No `trainExit` do GestorDeDVs (fim do circuito), `registrar_vagoes_saida` marca `hora_descarte_h` e grava uma linha por vagão em `simulacao/output/wagons/vagoes.csv` (`vagoes_rep<n>.csv` nas replicações). No `exit4` do GestorDeDVs, o log `vagoes_exit4` mostra quantos vagões saíram e o acumulado (`vagoes_no_exit4`): eles não são destruídos. A collection `vagoes_ativos` (GestorDeChegadas) guarda os vagões vivos: entra no `marcar_vagoes`, sai no `registrar_vagoes_saida`; o log mostra `ativos=<n>`.
 
 - `iniciar_csv_trens` (no `iniciar`): sobrescreve o arquivo só com o cabeçalho `pedido;prefixo;trem_id;terminal;ferrovia;segmento;data_pedido;data_entrada;cauda_porteira;warm_up;situacao;motivo`.
-- `registrar_trem_csv`: uma linha por trem que nasceu com pedido (append). O `receber_trem` põe o pedido em `aguardando_porteira` (id do trem → pedido); a linha é gravada por `registrar_cauda_porteira(trem, track)`, chamada no On exit track de todos os TrainMoveTo do GestorDeCirculacao e do GestorDeISN, quando a cauda sai da `psn_linha_porteira` (`cauda_porteira` = essa hora, `Pedido.hora_cauda_porteira_h`). Trens que não passaram até o fim da rodada são gravados no `registrar_pedidos_pendentes`, com `cauda_porteira` vazia. `data_pedido` = horário programado do pedido; `data_entrada` = trem no trilho; datas `dd/MM/yyyy HH:mm` a partir de `data_inicio`; `segmento` do 1º vagão; `warm_up` = entrada antes de `warmup_h`.
+- `registrar_trem_csv`: uma linha por trem que nasceu com pedido (append). O `receber_trem` põe o pedido em `aguardando_porteira` (id do trem → pedido); a linha é gravada por `registrar_cauda_porteira(trem, track)`, chamada no On exit track de todos os TrainMoveTo do GestorDeCirculacao e do GestorDeISN, quando a cauda sai da `psn_linha_porteira` ou, para os MRS das linhas 04/06, da `isn_linha04_f` (`cauda_porteira` = essa hora, `Pedido.hora_cauda_porteira_h`). Trens que não passaram até o fim da rodada são gravados no `registrar_pedidos_pendentes`, com `cauda_porteira` vazia. `data_pedido` = horário programado do pedido; `data_entrada` = trem no trilho; datas `dd/MM/yyyy HH:mm` a partir de `data_inicio`; `segmento` do 1º vagão; `warm_up` = entrada antes de `warmup_h`.
 - `registrar_trem_csv` grava `situacao = criado` e `motivo` vazio.
 - `registrar_pedidos_pendentes` (ALT-224, no On destroy do Main, uma vez por rodada): grava no mesmo arquivo os pedidos que não viraram trem. `situacao = injetado` para o `pedido_atual` (trem injetado, ainda não nasceu) e `aguardando` para os da `fila`; `motivo` = `ultimo_motivo` do pedido (com `;` trocado por ` /`). `prefixo`, `trem_id`, `segmento` e `data_entrada` ficam vazios; `warm_up` = pedido antes de `warmup_h`.
 

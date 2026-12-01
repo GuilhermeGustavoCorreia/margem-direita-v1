@@ -115,32 +115,6 @@ if (vazios_linhaMar > vazios_linhaTerra){
 
 /*ALCODEEND*/}
 
-boolean __existeTremManobrando()
-{/*ALCODESTART::1785179147096*/
-// Percorre cada track que faz parte das linhas da moega deste terminal (CoperXI)
-for (RailwayTrack track : linhasMoega) {
-
-    // Pega todos os trens (ou partes de trem) que estao fisicamente sobre essa track
-    for (Agent trem : track.getTrains()) {
-
-        // Le o status atual do trem (String: pode ser "manobrando" ou outros valores)
-        String status = ((Trem) trem).status;
-
-        // Se esse trem estiver com status "manobrando", o terminal
-        
-        // NAO pode receber novo lote agora - nao precisa checar o resto       
-        
-        if ("manobrando".equals(status)) {
-           // traceln("resultado: false (existe trem manobrando)");
-            return true;
-        }
-             
-    }
-}
-
-return false;
-/*ALCODEEND*/}
-
 int __getVagoes27Carregados()
 {/*ALCODESTART::1785179173136*/
 

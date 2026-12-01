@@ -78,8 +78,8 @@ if (entrada != null) {
 for (Pedido p : fila) {
 	String d = decidir_destino(p);
 	if (d == null) { registrar_motivo(p, motivo_destino(p)); continue; }
-	String porque = "circulacao".equals(d)
-		? "terminal pode receber, nenhum trem a caminho"
+	String porque = "circulacao".equals(d) ? "terminal pode receber, nenhum trem a caminho"
+		: "isn_troca".equals(d) ? "MRS: troca de locos, linha " + (main().gestorDeISN.lote_linha04 == null ? "04" : "06") + " livre"
 		: motivo_destino(p) + "; linha 02 livre";
 	Log.info("Chegadas", "decisao", String.format("%s -> %s (%s)", p, d, porque));
 	fila.remove(p);
@@ -98,7 +98,9 @@ return motivo_entrada() == null;
 
 String decidir_destino(Pedido p)
 {/*ALCODESTART::1795840000111*/
-// se o terminal pode receber e não há outro trem a caminho dele, vai direto para a circulação.
+// MRS: sempre para no ISN para trocar as locos (linha 04 ou 06); sem vaga, espera na fila.
+if ("mrs".equalsIgnoreCase(p.ferrovia)) return main().gestorDeISN.pode_trocar() ? "isn_troca" : null;
+// Rumo/VLI: se o terminal pode receber e não há outro trem a caminho dele, vai direto para a circulação.
 // Senão estaciona no ISN, se a linha 02 estiver livre. Senão espera na fila.
 if (pode_receber_tipo(p.terminal, p.ferrovia, p.segmento) && trem_a_caminho(p) == null) return "circulacao";
 if (main().gestorDeISN.pode_estacionar()) return "isn";
@@ -136,8 +138,14 @@ if (p == null) {
 	if ("isn".equals(p.destino)) {
 		main().gestorDeISN.lote_linha02 = trem;   // reserva da vaga
 		trem.estacionarISN = true;               // o GestorDeISN manda para a linha 02
+		trem.status = StatusTrem.ISN_INDO_LINHA02;
+	} else if ("isn_troca".equals(p.destino)) {
+		main().gestorDeISN.reservar_troca(trem);  // reserva a linha 04 ou 06
+		trem.estacionarISN = true;               // atravessa pela isn_linha02_e
+		trem.status = StatusTrem.ISN_INDO_TROCA;
 	} else {
 		main().gestorDeCirculacao.trens_em_circulacao.add(trem);   // a caminho do terminal
+		trem.status = StatusTrem.ISN_CIRCULANDO;
 	}
 	atendidos.add(p);
 	aguardando_porteira.put(trem.getId(), p);   // a linha do CSV é gravada quando a cauda sai da psn_linha_porteira
@@ -231,11 +239,14 @@ return String.format("faixa_isn_a=%s, %d trem(ns) na isn_linha01_a", f.estado, n
 
 Trem trem_a_caminho(Pedido p)
 {/*ALCODESTART::1796100000403*/
-// trem já despachado para o mesmo terminal: em circulação ou esperando na linha 02 (este tem a vez)
+// trem já despachado para o mesmo terminal: em circulação ou esperando na linha 02/04/06 (este tem a vez)
 for (Trem t : main().gestorDeCirculacao.trens_em_circulacao)
 	if (t.ITerminalMoega_destino == p.terminal) return t;
 Trem l2 = main().gestorDeISN.lote_linha02;
 if (l2 != null && l2.ITerminalMoega_destino == p.terminal) return l2;
+// trem MRS na linha 04/06 (trocando as locos ou esperando o terminal)
+for (Trem t : new Trem[] { main().gestorDeISN.lote_linha04, main().gestorDeISN.lote_linha06 })
+	if (t != null && t.ITerminalMoega_destino == p.terminal) return t;
 return null;
 /*ALCODEEND*/}
 
@@ -243,6 +254,11 @@ String motivo_destino(Pedido p)
 {/*ALCODESTART::1796100000404*/
 // descreve por que o pedido não vai direto para a circulação
 java.util.List<String> m = new java.util.ArrayList<String>();
+if ("mrs".equalsIgnoreCase(p.ferrovia)) {
+	Trem l4 = main().gestorDeISN.lote_linha04, l6 = main().gestorDeISN.lote_linha06;
+	return String.format("linhas 04 e 06 ocupadas por %s e %s",
+		l4 == null ? "?" : l4.getId() + "/" + l4.prefixo, l6 == null ? "?" : l6.getId() + "/" + l6.prefixo);
+}
 if (!p.terminal.podeReceberNovoLote()) m.add("terminal não pode receber");
 else if (!pode_receber_tipo(p.terminal, p.ferrovia, p.segmento))
 	m.add(String.format("terminal com outro tipo (%s/%s)", p.terminal.getFerrovia(), p.terminal.getSegmento()));
@@ -502,8 +518,9 @@ Log.info("Chegadas", "pedidos_pendentes", String.format("%d trens sem cauda_port
 double registrar_cauda_porteira(Trem trem,RailwayTrack track)
 {/*ALCODESTART::1801301030001*/
 // chamado no On exit track dos TrainMoveTo do GestorDeCirculacao e do GestorDeISN.
-// Quando a cauda de um trem criado sai da psn_linha_porteira, grava a hora e a linha do trens_criados.csv.
-if (track != main().psn_linha_porteira) return;
+// Quando a cauda de um trem criado sai do ISN, grava a hora e a linha do trens_criados.csv:
+// psn_linha_porteira (linha 01 e 02) ou isn_linha04_f (linhas 04 e 06, MRS).
+if (track != main().psn_linha_porteira && track != main().isn_linha04_f) return;
 Pedido p = aguardando_porteira.remove(trem.getId());
 if (p == null) return;   // trem sem pedido pendente (alívio, ou já registrado)
 p.hora_cauda_porteira_h = time(HOUR);

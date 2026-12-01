@@ -16,7 +16,7 @@ public class Pedido implements Serializable {
     public double           hora_pedido_h  = -1;
     public double           hora_entrada_h = -1;
     public double           hora_cauda_porteira_h = -1;   // cauda do trem carregado saiu da psn_linha_porteira
-    public String           destino;           // "circulacao" | "isn"
+    public String           destino;           // "circulacao" | "isn" (linha 02) | "isn_troca" (MRS, linha 04/06)
     public Trem             trem;
     public boolean          manual = false;     // criado pelo botão do terminal
     public String           ultimo_motivo;      // último motivo de espera registrado no log
