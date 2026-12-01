@@ -271,6 +271,13 @@ List<RailwayTrack> evitar = new ArrayList<RailwayTrack>();
 for (String l : new String[] { "DIR", "DV2", "DV3", "DV4" }) {
     if (!l.equals(linha)) evitar.add(get_track_linha(l));
 }
+// as linhas novas do ISN (04, 06, 08) ficam fora da rota: a saída das DVs passa pela linha 02, como antes,
+// e não cruza a troca de locos nem os MRS parados nas linhas 04/06
+evitar.addAll(java.util.List.of(
+    main().isn_linha04_a, main().isn_linha04_b, main().isn_linha04_c, main().isn_linha04_d,
+    main().isn_linha04_e, main().isn_linha04_f,
+    main().isn_linha06_a, main().isn_linha06_b, main().isn_linha06_c, main().isn_linha06_d,
+    main().isn_linha08_a, main().isn_linha08_b, main().isn_linha08_c, main().isn_linha08_d, main().isn_linha08_e));
 return evitar.toArray(new RailwayTrack[0]);
 /*ALCODEEND*/}
 

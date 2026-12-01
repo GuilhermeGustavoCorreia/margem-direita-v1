@@ -261,3 +261,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-245**: Troca no ISN devolve as locos MRS pelo guardar_loco
 - **ALT-246**: Loco Rumo entra inteira na isn_linha04_f (offset do TrainEnter)
 - **ALT-247**: Condição do falta_loco pelas locos na cabeça do trem
+- **ALT-248**: Saída das DVs evita as linhas 04/06/08 do ISN

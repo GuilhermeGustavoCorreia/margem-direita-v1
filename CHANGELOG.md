@@ -2854,3 +2854,12 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **O que:** condição do `falta_loco` passa a ser `locos_cabeca((Trem) agent) < troca_n` (locos já acopladas na cabeça). `troca_acopladas` fica só para o log.
 - **Rodada:** troca funcionou até o fim do acoplamento (locos MRS devolvidas pelo `guardar_loco`; 2 locos Rumo entraram na `isn_loco_inject`, recuaram e acoplaram).
 - **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`
+
+## ALT-248 — dvs-saida-evita-linhas-isn
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 01/12 parou em 10:57 de 01/01 (10,95 h, 1,5% das 720 h): `The car being added on the track 'isn_linha04_f' intersects with another car`. A loco Rumo da troca do M60 (linha 06) entrou na `isn_loco_inject` com o X20 saindo das DVs em cima da 04_f. O `ir_saida` do GestorDeDVs usa rota automática e só evitava as linhas das DVs; com as linhas novas do ISN, a rota passou pela 04_f sem licenciar as faixas dela.
+- **O que:** `get_trilhos_evitar` (GestorDeDVs) passa a evitar também `isn_linha04_a..f`, `isn_linha06_a..d` e `isn_linha08_a..e`. A saída das DVs volta a passar pela linha 02.
+- **Rodada:** trocas funcionando (M64 trocou e chegou ao TES; M90 para MoegaoTerra passou pela linha 04 sem troca e saiu pela 04_e/04_f).
+- **Pendência antiga mantida:** saída das DVs pela linha 02 com trem estacionado nela.
+- **Arquivos:** `_alp/Agents/GestorDeDVs/Code/Functions.java`
