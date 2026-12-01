@@ -571,8 +571,6 @@ if (erros > 0)
 traceln("[config] leitura concluída sem erros");
 /*ALCODEEND*/}
 
-
-
 void carregar_velocidades()
 {/*ALCODESTART::1801410000001*/
 // ALT-228: le input/velocidade_circulacao.csv e input/velocidade_manobra.csv e aplica
@@ -676,3 +674,4 @@ if (terminal != null) {
 }
 return gestorDeCirculacao.VELOCIDADE_GERAL;
 /*ALCODEEND*/}
+

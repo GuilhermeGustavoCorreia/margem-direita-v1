@@ -324,6 +324,28 @@
 			</InitialValue>
 		</Properties>
 	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1801400000021</Id>
+		<Name><![CDATA[VELOCIDADE_MANOBRA]]></Name>
+		<X>-170</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[double]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[8]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
 	<Variable Class="CollectionVariable">
 		<Id>1790638028217</Id>
 		<Name><![CDATA[primeiro_alivio_faixas]]></Name>
@@ -345,28 +367,6 @@
 	main().gestorDeCirculacao.faixa_via1_intermar_d
 }]]></Code>
 			</CollectionInitializer>
-		</Properties>
-	</Variable>
-	<Variable Class="PlainVariable">
-		<Id>1801400000021</Id>
-		<Name><![CDATA[VELOCIDADE_MANOBRA]]></Name>
-		<X>-170</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true"
-              Constant="false"
-              AccessType="public"
-              StaticVariable="false">
-			<Type><![CDATA[double]]></Type>
-			<InitialValue Class="CodeValue">
-				<Code><![CDATA[8]]></Code>
-			</InitialValue>
 		</Properties>
 	</Variable>
 </Variables>

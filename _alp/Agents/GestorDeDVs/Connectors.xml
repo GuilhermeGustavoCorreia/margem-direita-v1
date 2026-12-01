@@ -3,8 +3,9 @@
 	<Connector>
 		<Id>1787925651279</Id>
 		<Name><![CDATA[connector]]></Name>
-		<X>1610</X>
-		<Y>-120</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-790</X>
+		<Y>880</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -46,8 +47,9 @@
 	<Connector>
 		<Id>1787925660881</Id>
 		<Name><![CDATA[connector1]]></Name>
-		<X>1660</X>
-		<Y>-70</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-740</X>
+		<Y>930</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -93,8 +95,9 @@
 	<Connector>
 		<Id>1787925663741</Id>
 		<Name><![CDATA[connector2]]></Name>
-		<X>1820</X>
-		<Y>-20</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>980</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -140,8 +143,9 @@
 	<Connector>
 		<Id>1787925684967</Id>
 		<Name><![CDATA[connector3]]></Name>
-		<X>1820</X>
-		<Y>-120</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>880</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -183,8 +187,9 @@
 	<Connector>
 		<Id>1787925695511</Id>
 		<Name><![CDATA[connector4]]></Name>
-		<X>1820</X>
-		<Y>-70</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>930</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -269,8 +274,9 @@
 	<Connector>
 		<Id>1787938609467</Id>
 		<Name><![CDATA[connector10]]></Name>
-		<X>620</X>
-		<Y>720</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-860</X>
+		<Y>100</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -312,8 +318,9 @@
 	<Connector>
 		<Id>1787938620136</Id>
 		<Name><![CDATA[connector11]]></Name>
-		<X>700</X>
-		<Y>770</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-780</X>
+		<Y>150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -359,8 +366,9 @@
 	<Connector>
 		<Id>1787938660745</Id>
 		<Name><![CDATA[connector12]]></Name>
-		<X>550</X>
-		<Y>820</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-930</X>
+		<Y>200</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -406,8 +414,9 @@
 	<Connector>
 		<Id>1787938788882</Id>
 		<Name><![CDATA[connector5]]></Name>
-		<X>900</X>
-		<Y>720</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>100</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -449,8 +458,9 @@
 	<Connector>
 		<Id>1787938788884</Id>
 		<Name><![CDATA[connector13]]></Name>
-		<X>830</X>
-		<Y>720</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-650</X>
+		<Y>100</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -492,8 +502,9 @@
 	<Connector>
 		<Id>1787938794398</Id>
 		<Name><![CDATA[connector14]]></Name>
-		<X>720</X>
-		<Y>770</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-760</X>
+		<Y>150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -543,8 +554,9 @@
 	<Connector>
 		<Id>1787938854603</Id>
 		<Name><![CDATA[connector15]]></Name>
-		<X>900</X>
-		<Y>770</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -590,8 +602,9 @@
 	<Connector>
 		<Id>1787938889375</Id>
 		<Name><![CDATA[connector16]]></Name>
-		<X>620</X>
-		<Y>970</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-860</X>
+		<Y>350</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -633,8 +646,9 @@
 	<Connector>
 		<Id>1787938889377</Id>
 		<Name><![CDATA[connector17]]></Name>
-		<X>700</X>
-		<Y>1020</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-780</X>
+		<Y>400</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -680,8 +694,9 @@
 	<Connector>
 		<Id>1787938889379</Id>
 		<Name><![CDATA[connector18]]></Name>
-		<X>550</X>
-		<Y>1070</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-930</X>
+		<Y>450</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -727,8 +742,9 @@
 	<Connector>
 		<Id>1787938889381</Id>
 		<Name><![CDATA[connector8]]></Name>
-		<X>900</X>
-		<Y>970</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>350</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -770,8 +786,9 @@
 	<Connector>
 		<Id>1787938889383</Id>
 		<Name><![CDATA[connector19]]></Name>
-		<X>830</X>
-		<Y>970</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-650</X>
+		<Y>350</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -813,8 +830,9 @@
 	<Connector>
 		<Id>1787938889385</Id>
 		<Name><![CDATA[connector20]]></Name>
-		<X>720</X>
-		<Y>1020</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-760</X>
+		<Y>400</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -864,8 +882,9 @@
 	<Connector>
 		<Id>1787938889387</Id>
 		<Name><![CDATA[connector21]]></Name>
-		<X>900</X>
-		<Y>1020</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>400</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -911,8 +930,9 @@
 	<Connector>
 		<Id>1787938915642</Id>
 		<Name><![CDATA[connector22]]></Name>
-		<X>620</X>
-		<Y>1250</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-860</X>
+		<Y>630</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -954,8 +974,9 @@
 	<Connector>
 		<Id>1787938915644</Id>
 		<Name><![CDATA[connector23]]></Name>
-		<X>700</X>
-		<Y>1300</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-780</X>
+		<Y>680</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1001,8 +1022,9 @@
 	<Connector>
 		<Id>1787938915646</Id>
 		<Name><![CDATA[connector24]]></Name>
-		<X>550</X>
-		<Y>1350</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-930</X>
+		<Y>730</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1048,8 +1070,9 @@
 	<Connector>
 		<Id>1787938915648</Id>
 		<Name><![CDATA[connector9]]></Name>
-		<X>900</X>
-		<Y>1250</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>630</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1091,8 +1114,9 @@
 	<Connector>
 		<Id>1787938915650</Id>
 		<Name><![CDATA[connector25]]></Name>
-		<X>830</X>
-		<Y>1250</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-650</X>
+		<Y>630</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1134,8 +1158,9 @@
 	<Connector>
 		<Id>1787938915652</Id>
 		<Name><![CDATA[connector26]]></Name>
-		<X>720</X>
-		<Y>1300</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-760</X>
+		<Y>680</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1185,8 +1210,9 @@
 	<Connector>
 		<Id>1787938915654</Id>
 		<Name><![CDATA[connector27]]></Name>
-		<X>900</X>
-		<Y>1300</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-580</X>
+		<Y>680</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1232,7 +1258,7 @@
 	<Connector>
 		<Id>1790794891277</Id>
 		<Name><![CDATA[connector28]]></Name>
-		<X>1280</X>
+		<X>1500</X>
 		<Y>150</Y>
 		<Label>
 			<X>10</X>
@@ -1275,7 +1301,7 @@
 	<Connector>
 		<Id>1791552683811</Id>
 		<Name><![CDATA[connector29]]></Name>
-		<X>940</X>
+		<X>1160</X>
 		<Y>150</Y>
 		<Label>
 			<X>10</X>
@@ -1318,7 +1344,7 @@
 	<Connector>
 		<Id>1791552973247</Id>
 		<Name><![CDATA[connector32]]></Name>
-		<X>1270</X>
+		<X>1490</X>
 		<Y>250</Y>
 		<Label>
 			<X>10</X>
@@ -1443,24 +1469,16 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>10</X>
+				<X>70</X>
 				<Y>0</Y>
-			</Point>
-			<Point>
-				<X>10</X>
-				<Y>-70</Y>
-			</Point>
-			<Point>
-				<X>30</X>
-				<Y>-70</Y>
 			</Point>
 		</Points>
 	</Connector>
 	<Connector>
 		<Id>1799500000009</Id>
 		<Name><![CDATA[con_liberar_antes_saida]]></Name>
-		<X>680</X>
-		<Y>80</Y>
+		<X>720</X>
+		<Y>150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1494,24 +1512,16 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>10</X>
+				<X>50</X>
 				<Y>0</Y>
-			</Point>
-			<Point>
-				<X>10</X>
-				<Y>-60</Y>
-			</Point>
-			<Point>
-				<X>20</X>
-				<Y>-60</Y>
 			</Point>
 		</Points>
 	</Connector>
 	<Connector>
 		<Id>1800300000009</Id>
 		<Name><![CDATA[con_pegar_cruzamento_saida]]></Name>
-		<X>740</X>
-		<Y>20</Y>
+		<X>810</X>
+		<Y>150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1545,24 +1555,8 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>10</X>
+				<X>100</X>
 				<Y>0</Y>
-			</Point>
-			<Point>
-				<X>10</X>
-				<Y>60</Y>
-			</Point>
-			<Point>
-				<X>-60</X>
-				<Y>60</Y>
-			</Point>
-			<Point>
-				<X>-60</X>
-				<Y>130</Y>
-			</Point>
-			<Point>
-				<X>-50</X>
-				<Y>130</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -1612,7 +1606,7 @@
 				<Y>140</Y>
 			</Point>
 			<Point>
-				<X>90</X>
+				<X>310</X>
 				<Y>140</Y>
 			</Point>
 		</Points>
@@ -1620,7 +1614,7 @@
 	<Connector>
 		<Id>1799700000009</Id>
 		<Name><![CDATA[con_seize_cruzamento_entrada]]></Name>
-		<X>730</X>
+		<X>950</X>
 		<Y>300</Y>
 		<Label>
 			<X>10</X>
@@ -1663,7 +1657,7 @@
 	<Connector>
 		<Id>1797330000030</Id>
 		<Name><![CDATA[con_dvs_4]]></Name>
-		<X>840</X>
+		<X>1060</X>
 		<Y>300</Y>
 		<Label>
 			<X>10</X>
@@ -1879,23 +1873,19 @@
 			</Point>
 			<Point>
 				<X>50</X>
-				<Y>-160</Y>
-			</Point>
-			<Point>
-				<X>-100</X>
 				<Y>-310</Y>
 			</Point>
 			<Point>
-				<X>-470</X>
+				<X>-450</X>
 				<Y>-310</Y>
 			</Point>
 			<Point>
-				<X>-470</X>
-				<Y>-430</Y>
+				<X>-450</X>
+				<Y>-360</Y>
 			</Point>
 			<Point>
-				<X>-460</X>
-				<Y>-430</Y>
+				<X>-420</X>
+				<Y>-360</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -2298,7 +2288,7 @@
 	<Connector>
 		<Id>1797330000043</Id>
 		<Name><![CDATA[con_dvs_17]]></Name>
-		<X>800</X>
+		<X>1020</X>
 		<Y>150</Y>
 		<Label>
 			<X>10</X>
@@ -2341,7 +2331,7 @@
 	<Connector>
 		<Id>1797330000044</Id>
 		<Name><![CDATA[con_dvs_18]]></Name>
-		<X>980</X>
+		<X>1200</X>
 		<Y>150</Y>
 		<Label>
 			<X>10</X>
@@ -2384,7 +2374,7 @@
 	<Connector>
 		<Id>1797330000045</Id>
 		<Name><![CDATA[con_dvs_19]]></Name>
-		<X>1080</X>
+		<X>1300</X>
 		<Y>160</Y>
 		<Label>
 			<X>10</X>
@@ -2431,7 +2421,7 @@
 	<Connector>
 		<Id>1797330000046</Id>
 		<Name><![CDATA[con_dvs_20]]></Name>
-		<X>1090</X>
+		<X>1310</X>
 		<Y>150</Y>
 		<Label>
 			<X>10</X>
@@ -2560,7 +2550,7 @@
 	<Connector>
 		<Id>1798150000003</Id>
 		<Name><![CDATA[conn_ocupar_val_via2_saida]]></Name>
-		<X>760</X>
+		<X>980</X>
 		<Y>150</Y>
 		<Label>
 			<X>10</X>

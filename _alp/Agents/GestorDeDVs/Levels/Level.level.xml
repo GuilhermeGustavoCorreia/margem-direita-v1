@@ -28,8 +28,9 @@
 	<Text>
 		<Id>1787925854571</Id>
 		<Name><![CDATA[text35]]></Name>
-		<X>1420</X>
-		<Y>-220</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-980</X>
+		<Y>780</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -53,8 +54,9 @@
 	<Text>
 		<Id>1787937280198</Id>
 		<Name><![CDATA[text36]]></Name>
-		<X>500</X>
-		<Y>650</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-980</X>
+		<Y>30</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -78,8 +80,9 @@
 	<Text>
 		<Id>1787937406005</Id>
 		<Name><![CDATA[text37]]></Name>
-		<X>500</X>
-		<Y>900</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-980</X>
+		<Y>280</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -103,8 +106,9 @@
 	<Text>
 		<Id>1787937413664</Id>
 		<Name><![CDATA[text38]]></Name>
-		<X>500</X>
-		<Y>1180</Y>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>-980</X>
+		<Y>560</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -153,8 +157,8 @@
 	<Text>
 		<Id>1787939131361</Id>
 		<Name><![CDATA[text40]]></Name>
-		<X>500</X>
-		<Y>40</Y>
+		<X>480</X>
+		<Y>60</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
