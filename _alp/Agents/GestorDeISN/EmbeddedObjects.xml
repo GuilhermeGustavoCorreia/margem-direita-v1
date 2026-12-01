@@ -6993,8 +6993,9 @@ if (troca_acopladas < troca_n) chamar_loco_rumo();]]></Code>
 			<Parameter>
 				<Name><![CDATA[condition]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[// ainda falta loco rumo: volta para o acoplar_loco e espera a próxima
-troca_acopladas < troca_n]]></Code>
+					<Code><![CDATA[// ainda falta loco rumo? conta as locos já acopladas na cabeça do trem
+// (não usar troca_acopladas: ele muda no On exit do acoplar_loco, entre as duas avaliações do SelectOutput)
+locos_cabeca((Trem) agent) < troca_n]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>

@@ -2846,3 +2846,11 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Problema:** rodada de 01/12 parou em 01:16 de 01/01 (1,27 h, 0,2% das 720 h) no `ir_cabeca`: `There is no straight route from isn_linha08_e, offset 1821 to isn_linha04_d`. O TrainEnter põe a frente da loco no offset da `isn_loco_inject`, perto do início da `isn_linha04_f`; o corpo (22,5 m) ia para trás e a traseira passava do AMV para a `isn_linha08_e`, de onde não há rota de recuo até a 04_d.
 - **O que:** nova variável `loco_inject_offset` (double); `chamar_loco_rumo()` calcula `max(offset da isn_loco_inject, comprimento da loco + 1 m)` (reserva 25 m); `loco_rumo_enter` usa esse offset. A loco entra inteira na 04_f.
 - **Arquivos:** `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`
+
+## ALT-247 — isn-falta-loco-condicao
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 01/12 16:55 parou em 01:17 de 01/01 (1,28 h, 0,2% das 720 h), depois de acoplar as 2 locos Rumo no M64: `falta_loco: The choice for agent 147 changed before the agent transmission: it was true, but became false`. O SelectOutput avalia a condição antes e no momento da passagem; `troca_acopladas++` fica no On exit do `acoplar_loco`, entre as duas avaliações.
+- **O que:** condição do `falta_loco` passa a ser `locos_cabeca((Trem) agent) < troca_n` (locos já acopladas na cabeça). `troca_acopladas` fica só para o log.
+- **Rodada:** troca funcionou até o fim do acoplamento (locos MRS devolvidas pelo `guardar_loco`; 2 locos Rumo entraram na `isn_loco_inject`, recuaram e acoplaram).
+- **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`
