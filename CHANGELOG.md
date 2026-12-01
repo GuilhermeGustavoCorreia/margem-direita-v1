@@ -2761,3 +2761,14 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Problema:** 1ª rodada com a velocidade por faixa caiu às 00:03 de 01/01, no `ir_isn_a`: `Cannot cast from Agent to Main` e `gestorDeCirculacao/gestorDeISN cannot be resolved` em `Trem.velocidade`. O `Trem` tinha a importação acidental `import org.eclipse.jdt.internal.compiler.batch.Main;`, então `Main` ali era a classe do compilador Eclipse, não o Main do modelo.
 - **O que:** `Trem.velocidade` usa o nome completo `margemdireitamodel.Main`; removida a importação acidental do `Trem` (nenhum código usava).
 - **Arquivos:** `_alp/Agents/Trem/AOC.Trem.xml`, `_alp/Agents/Trem/Code/Functions.java`
+
+## ALT-238 — isn-faixas-linha04-e-f
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 1 da troca de locos MRS → Rumo no ISN (linhas 04 e 06). Só a estrutura das faixas da saída comum das linhas 04 e 06; o fluxo ainda não usa.
+  - GestorDeISN: novas faixas `faixa_isn_linha04_e` (ordem 8, track `isn_linha04_e`) e `faixa_isn_linha04_f` (ordem 9, track `isn_linha04_f`), pátio ISN, cada uma com seu pool (`rp_isn_linha04_e`, `rp_isn_linha04_f`, capacidade 1), seu Enter (`circular_isn_linha04_e`, `circular_isn_linha04_f`, ainda sem saída ligada) e sua polyline no TMDS.
+  - `registrar_faixas()`: 9 faixas registradas no GestorDeCirculacao (antes 7).
+  - Renomeadas as polylines do TMDS `isn_linha04_a..f` → `pl_isn_linha04_a..f`.
+  - Main: stoplines `positionOnTrack3` → `_isn_estacionar_linha06` (isn_linha06_d) e `positionOnTrack4` → `_isn_estacionar_linha08` (isn_linha08_e).
+- **Decidido:** uma faixa por track (04_e e 04_f), no padrão do ISN. Saída da 04/06: atual 04_e / próxima 04_f, depois atual 04_f / próxima val_via2_a. A troca de locos pega as duas.
+- **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Levels/Level.level.xml`, `_alp/Agents/Main/Levels/Level.level.xml`
