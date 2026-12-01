@@ -2793,3 +2793,13 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - Nova função `atualizar_indicadores()` (GestorDeISN): para cada `lote_linha02/04/06/08`, vagões, ferrovia e segmento do 1º vagão e `trem.status` (vazio: `-` e `LIVRE`). Pinta as polylines da linha 02 (`pl_isn_linha02_g`, `l_isn_linha02_h`, `pl_isn_linha02_i`), 04 (`pl_isn_linha04_b..d`) e 06 (`pl_isn_linha06_a..d`): branco livre, verde reservada com trem a caminho (`ISN_INDO_LINHA02/TROCA`), vermelho trem na linha. 02_f e 04_a ficam de fora (trechos comuns).
   - Chamada no fim do `verificar_saida()` (a cada minuto: cobre liberação e vaga solta), no `receber_trem` do GestorDeChegadas (reserva) e no onEnter do `espera_linha02` e do `espera_troca`.
 - **Arquivos:** `_alp/Agents/GestorDeISN/Levels/Level.level.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Code/Functions.xml`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`, `docs/gestores.md`
+
+## ALT-241 — isn-diagnostico-painel
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** indicadores e polylines do painel do ISN não mudavam. O `logs/sim.log` do GitHub era de uma rodada às 11:20, antes das ALT-239/240 (MRS ainda ia "direto para a circulação").
+- **O que (diagnóstico):**
+  - GestorDeISN: `atualizar_indicadores()` loga `painel` quando o estado de uma linha muda (status/trem, vagões, ferrovia/segmento, cor). Nova variável `painel_ultimo` (String[4]).
+  - `registrar_faixas()` (On startup) loga `painel_inicio` e chama `atualizar_indicadores()` uma vez.
+  - GestorDeChegadas: `decidir_destino` loga `decisao_mrs` (pode_trocar, lote_linha04, lote_linha06) quando um MRS tem vaga.
+- **Arquivos:** `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`

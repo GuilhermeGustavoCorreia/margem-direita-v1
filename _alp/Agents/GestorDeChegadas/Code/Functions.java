@@ -99,7 +99,14 @@ return motivo_entrada() == null;
 String decidir_destino(Pedido p)
 {/*ALCODESTART::1795840000111*/
 // MRS: sempre para no ISN para trocar as locos (linha 04 ou 06); sem vaga, espera na fila.
-if ("mrs".equalsIgnoreCase(p.ferrovia)) return main().gestorDeISN.pode_trocar() ? "isn_troca" : null;
+if ("mrs".equalsIgnoreCase(p.ferrovia)) {
+	GestorDeISN isn = main().gestorDeISN;
+	// diagnóstico: só quando há vaga (a espera já sai no registrar_motivo)
+	if (isn.pode_trocar()) Log.info("Chegadas", "decisao_mrs", String.format("%s pode_trocar=%b lote_linha04=%s lote_linha06=%s", p, isn.pode_trocar(),
+		isn.lote_linha04 == null ? "livre" : isn.lote_linha04.getId() + "/" + isn.lote_linha04.prefixo,
+		isn.lote_linha06 == null ? "livre" : isn.lote_linha06.getId() + "/" + isn.lote_linha06.prefixo));
+	return isn.pode_trocar() ? "isn_troca" : null;
+}
 // Rumo/VLI: se o terminal pode receber e não há outro trem a caminho dele, vai direto para a circulação.
 // Senão estaciona no ISN, se a linha 02 estiver livre. Senão espera na fila.
 if (pode_receber_tipo(p.terminal, p.ferrovia, p.segmento) && trem_a_caminho(p) == null) return "circulacao";

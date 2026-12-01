@@ -47,6 +47,10 @@ List<Faixa> faixas_isn = java.util.List.of(faixa_isn_a, faixa_isn_b, faixa_isn_c
 for (Faixa f : faixas_isn)
 	if (!main().gestorDeCirculacao.faixas.contains(f)) main().gestorDeCirculacao.faixas.add(f);
 Log.info("ISN", "registrar_faixas", String.format("%d faixas registradas no GestorDeCirculacao", faixas_isn.size()));
+// diagnóstico do painel: confirma que os indicadores e as polylines das linhas existem
+Log.info("ISN", "painel_inicio", String.format("atualizar_indicadores ativo; ind_status_linha04=%s, pl_isn_linha04_d=%s",
+	ind_status_linha04 == null ? "null" : "ok", pl_isn_linha04_d == null ? "null" : "ok"));
+atualizar_indicadores();
 /*ALCODEEND*/}
 
 Main main()
@@ -173,6 +177,7 @@ ShapePolyLine[][] linhas = {
 	{ pl_isn_linha06_a, pl_isn_linha06_b, pl_isn_linha06_c, pl_isn_linha06_d },
 	{ }   // linha 08: processo ainda não existe
 };
+String[] nomes = { "02", "04", "06", "08" };
 for (int i = 0; i < lotes.length; i++) {
 	Trem t = lotes[i];
 	int n = 0;
@@ -193,5 +198,14 @@ for (int i = 0; i < lotes.length; i++) {
 	boolean a_caminho = t != null && (t.status == StatusTrem.ISN_INDO_LINHA02 || t.status == StatusTrem.ISN_INDO_TROCA);
 	Color cor = t == null ? Color.WHITE : a_caminho ? Color.GREEN : Color.RED;
 	for (ShapePolyLine pl : linhas[i]) pl.setLineColor(cor);
+	// diagnóstico: loga só quando o estado da linha muda
+	String estado = t == null ? "LIVRE" : (t.status == null ? "null" : t.status.name()) + "/" + t.getId();
+	if (!estado.equals(painel_ultimo[i])) {
+		Log.info("ISN", "painel", String.format("linha %s: %s -> %s (trem=%s, %s vgs, %s/%s, cor=%s)", nomes[i],
+			painel_ultimo[i] == null ? "inicio" : painel_ultimo[i], estado,
+			t == null ? "-" : t.getId() + "/" + t.prefixo, t == null ? "-" : String.valueOf(n), fer, seg,
+			t == null ? "branco" : a_caminho ? "verde" : "vermelho"));
+		painel_ultimo[i] = estado;
+	}
 }
 /*ALCODEEND*/}
