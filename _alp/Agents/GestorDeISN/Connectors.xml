@@ -433,7 +433,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>60</X>
+				<X>100</X>
 				<Y>0</Y>
 			</Point>
 		</Points>
@@ -441,8 +441,8 @@
 	<Connector>
 		<Id>1795850000169</Id>
 		<Name><![CDATA[connector_isn11]]></Name>
-		<X>1040</X>
-		<Y>1050</Y>
+		<X>1190</X>
+		<Y>1150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -484,8 +484,8 @@
 	<Connector>
 		<Id>1795850000170</Id>
 		<Name><![CDATA[connector_isn12]]></Name>
-		<X>1140</X>
-		<Y>1050</Y>
+		<X>1290</X>
+		<Y>1150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -527,8 +527,8 @@
 	<Connector>
 		<Id>1795850000171</Id>
 		<Name><![CDATA[connector_isn13]]></Name>
-		<X>1240</X>
-		<Y>1050</Y>
+		<X>1390</X>
+		<Y>1150</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -828,8 +828,8 @@
 	<Connector>
 		<Id>1801710000001</Id>
 		<Name><![CDATA[connector_isn20]]></Name>
-		<X>960</X>
-		<Y>1150</Y>
+		<X>1050</X>
+		<Y>1060</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -863,16 +863,24 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>30</X>
-				<Y>-110</Y>
+				<X>0</X>
+				<Y>40</Y>
+			</Point>
+			<Point>
+				<X>50</X>
+				<Y>90</Y>
+			</Point>
+			<Point>
+				<X>100</X>
+				<Y>90</Y>
 			</Point>
 		</Points>
 	</Connector>
 	<Connector>
 		<Id>1801710000002</Id>
 		<Name><![CDATA[connector_isn21]]></Name>
-		<X>960</X>
-		<Y>1140</Y>
+		<X>1060</X>
+		<Y>1050</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -906,16 +914,16 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>80</X>
-				<Y>100</Y>
+				<X>90</X>
+				<Y>0</Y>
 			</Point>
 		</Points>
 	</Connector>
 	<Connector>
 		<Id>1801710000003</Id>
 		<Name><![CDATA[connector_isn22]]></Name>
-		<X>1060</X>
-		<Y>1240</Y>
+		<X>1190</X>
+		<Y>1050</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -949,16 +957,16 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>80</X>
-				<Y>-10</Y>
+				<X>60</X>
+				<Y>0</Y>
 			</Point>
 		</Points>
 	</Connector>
 	<Connector>
 		<Id>1801710000004</Id>
 		<Name><![CDATA[connector_isn23]]></Name>
-		<X>1160</X>
-		<Y>1230</Y>
+		<X>1290</X>
+		<Y>1050</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -992,7 +1000,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>80</X>
+				<X>60</X>
 				<Y>0</Y>
 			</Point>
 		</Points>
@@ -1000,8 +1008,8 @@
 	<Connector>
 		<Id>1801710000005</Id>
 		<Name><![CDATA[connector_isn24]]></Name>
-		<X>1260</X>
-		<Y>1230</Y>
+		<X>1390</X>
+		<Y>1050</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1035,8 +1043,8 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>80</X>
-				<Y>10</Y>
+				<X>60</X>
+				<Y>0</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -1170,10 +1178,10 @@
 		</Points>
 	</Connector>
 	<Connector>
-		<Id>1801710000009</Id>
-		<Name><![CDATA[connector_isn28]]></Name>
-		<X>360</X>
-		<Y>1360</Y>
+		<Id>1796147811330</Id>
+		<Name><![CDATA[connector]]></Name>
+		<X>500</X>
+		<Y>1370</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -1184,22 +1192,22 @@
 		<SourceEmbeddedObjectReference>
 			<PackageName>margemdireitamodel</PackageName>
 			<ClassName>GestorDeISN</ClassName>
-			<ItemName>ir_isn_linha04_f</ItemName>
+			<ItemName>para_val_via3</ItemName>
 		</SourceEmbeddedObjectReference>
 		<SourceConnectableItemReference>
-			<PackageName>com.anylogic.libraries.rail</PackageName>
-			<ClassName>TrainMoveTo</ClassName>
-			<ItemName>out</ItemName>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Exit</ClassName>
+			<ItemName>in</ItemName>
 		</SourceConnectableItemReference>
 		<TargetEmbeddedObjectReference>
 			<PackageName>margemdireitamodel</PackageName>
 			<ClassName>GestorDeISN</ClassName>
-			<ItemName>para_val_via2</ItemName>
+			<ItemName>ir_isn_linha04_f</ItemName>
 		</TargetEmbeddedObjectReference>
 		<TargetConnectableItemReference>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Exit</ClassName>
-			<ItemName>in</ItemName>
+			<PackageName>com.anylogic.libraries.rail</PackageName>
+			<ClassName>TrainMoveTo</ClassName>
+			<ItemName>out</ItemName>
 		</TargetConnectableItemReference>
 		<Points>
 			<Point>
@@ -1207,8 +1215,8 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>130</X>
-				<Y>-300</Y>
+				<X>-110</X>
+				<Y>0</Y>
 			</Point>
 		</Points>
 	</Connector>

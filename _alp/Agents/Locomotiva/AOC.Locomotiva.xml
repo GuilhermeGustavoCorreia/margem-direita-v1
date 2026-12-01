@@ -89,8 +89,8 @@
 	<ScaleRuler>
 		<Id>1781871528817</Id>
 		<Name><![CDATA[scale]]></Name>
-		<X>0</X>
-		<Y>-100</Y>
+		<X>-75</X>
+		<Y>30</Y>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>false</PresentationFlag>
 		<ShowLabel>false</ShowLabel>

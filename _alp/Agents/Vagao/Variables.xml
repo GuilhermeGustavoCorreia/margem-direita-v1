@@ -4,7 +4,7 @@
 		<Id>1773066591714</Id>
 		<Name><![CDATA[carregado]]></Name>
 		<X>150</X>
-		<Y>100</Y>
+		<Y>160</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -23,56 +23,10 @@
 		</Properties>
 	</Variable>
 	<Variable Class="PlainVariable">
-		<Id>1773066591716</Id>
-		<Name><![CDATA[produto]]></Name>
-		<ExcludeFromBuild>true</ExcludeFromBuild>
-		<X>-220</X>
-		<Y>-90</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true"
-              Constant="false"
-              AccessType="public"
-              StaticVariable="false">
-			<Type><![CDATA[String]]></Type>
-			<InitialValue Class="CodeValue">
-				<Code><![CDATA["Grao"]]></Code>
-			</InitialValue>
-		</Properties>
-	</Variable>
-	<Variable Class="PlainVariable">
-		<Id>1782411098169</Id>
-		<Name><![CDATA[moegaDestino]]></Name>
-		<ExcludeFromBuild>true</ExcludeFromBuild>
-		<X>-220</X>
-		<Y>-110</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true"
-              Constant="false"
-              AccessType="public"
-              StaticVariable="false">
-			<Type><![CDATA[String]]></Type>
-			<InitialValue Class="CodeValue">
-				<Code><![CDATA["Grao"]]></Code>
-			</InitialValue>
-		</Properties>
-	</Variable>
-	<Variable Class="PlainVariable">
 		<Id>1782411109300</Id>
 		<Name><![CDATA[segmento]]></Name>
 		<X>150</X>
-		<Y>120</Y>
+		<Y>180</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -94,30 +48,7 @@
 		<Id>1782411125320</Id>
 		<Name><![CDATA[ferrovia]]></Name>
 		<X>150</X>
-		<Y>140</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<Properties SaveInSnapshot="true"
-              Constant="false"
-              AccessType="public"
-              StaticVariable="false">
-			<Type><![CDATA[String]]></Type>
-			<InitialValue Class="CodeValue">
-				<Code><![CDATA["Grao"]]></Code>
-			</InitialValue>
-		</Properties>
-	</Variable>
-	<Variable Class="PlainVariable">
-		<Id>1782421584294</Id>
-		<Name><![CDATA[terminalDestino]]></Name>
-		<ExcludeFromBuild>true</ExcludeFromBuild>
-		<X>-220</X>
-		<Y>-70</Y>
+		<Y>200</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -139,7 +70,7 @@
 		<Id>1791556980766</Id>
 		<Name><![CDATA[terminal]]></Name>
 		<X>150</X>
-		<Y>160</Y>
+		<Y>220</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -161,7 +92,7 @@
 		<Id>1801260000001</Id>
 		<Name><![CDATA[hora_criacao_h]]></Name>
 		<X>150</X>
-		<Y>180</Y>
+		<Y>240</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -183,7 +114,7 @@
 		<Id>1801260000002</Id>
 		<Name><![CDATA[hora_descarga_h]]></Name>
 		<X>150</X>
-		<Y>200</Y>
+		<Y>260</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -205,7 +136,7 @@
 		<Id>1801260000003</Id>
 		<Name><![CDATA[hora_descarte_h]]></Name>
 		<X>150</X>
-		<Y>220</Y>
+		<Y>280</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -227,7 +158,7 @@
 		<Id>1801260000004</Id>
 		<Name><![CDATA[posicao_absoluta]]></Name>
 		<X>150</X>
-		<Y>240</Y>
+		<Y>300</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -249,7 +180,7 @@
 		<Id>1801260000005</Id>
 		<Name><![CDATA[posicao_relativa]]></Name>
 		<X>150</X>
-		<Y>260</Y>
+		<Y>320</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -270,8 +201,8 @@
 	<Variable Class="PlainVariable">
 		<Id>1801260000021</Id>
 		<Name><![CDATA[trem_criado_id]]></Name>
-		<X>25</X>
-		<Y>60</Y>
+		<X>305</X>
+		<Y>160</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -292,8 +223,8 @@
 	<Variable Class="PlainVariable">
 		<Id>1801260000022</Id>
 		<Name><![CDATA[prefixo_trem_criado]]></Name>
-		<X>25</X>
-		<Y>80</Y>
+		<X>305</X>
+		<Y>180</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>

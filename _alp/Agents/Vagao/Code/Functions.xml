@@ -6,7 +6,7 @@
 		<Id>1781892511343</Id>
 		<Name><![CDATA[descarregar]]></Name>
 		<X>50</X>
-		<Y>100</Y>
+		<Y>160</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -22,7 +22,7 @@
 		<Id>1791556207683</Id>
 		<Name><![CDATA[setSegmento]]></Name>
 		<X>50</X>
-		<Y>120</Y>
+		<Y>180</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -42,7 +42,7 @@
 		<Id>1791556216106</Id>
 		<Name><![CDATA[setFerrovia]]></Name>
 		<X>50</X>
-		<Y>140</Y>
+		<Y>200</Y>
 		<Label>
 			<X>11</X>
 			<Y>0</Y>
@@ -62,7 +62,7 @@
 		<Id>1791556912046</Id>
 		<Name><![CDATA[setTerminal]]></Name>
 		<X>50</X>
-		<Y>160</Y>
+		<Y>220</Y>
 		<Label>
 			<X>11</X>
 			<Y>0</Y>
