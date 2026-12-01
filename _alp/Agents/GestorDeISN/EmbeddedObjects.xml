@@ -6863,8 +6863,8 @@ chamar_loco_rumo();]]></Code>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[// locos MRS voltam ao GestorDeLocomotivas (saem da via no devolverLocomotiva)
-main().gestorDeLocomotivas.devolverLocomotiva.take(agent);]]></Code>
+					<Code><![CDATA[// locos MRS voltam ao GestorDeLocomotivas: guardar_loco separa uma a uma, tira da via e põe no locomotivasMRS
+main().gestorDeLocomotivas.guardar_loco.take(agent);]]></Code>
 				</Value>
 			</Parameter>
 		</Parameters>

@@ -2832,3 +2832,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Decidido:** N = locos seguidas na cabeça do trem (MRS: 2); 1 loco = 1 unidade de `rp_locoRumo`; a liberação das unidades é feita nos terminais (já existente, segundo Guilherme); MRS para MoegaoMar/MoegaoTerra passa pela linha 04/06 mas não troca.
 - **A conferir no teste:** se o `ir_cabeca` encosta a loco no trem a ponto de o `TrainCouple` acoplar; se o `TrainDecouple` separa as locos da cabeça (padrão, como no TEC).
 - **Arquivos:** `_alp/Agents/GestorDeISN/{EmbeddedObjects,Connectors,Variables}.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Code/Functions.xml`, `docs/gestores.md`
+
+## ALT-245 — isn-troca-devolver-locos-mrs
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 01/12 16:15 parou em 01:16 de 01/01 (1,27 h, 0,2% das 720 h), na 1ª troca (M64, linha 04): `Agent can't leave the port root.gestorDeLocomotivas.devolverLocomotiva.out: it has no connections`. O `para_devolver_mrs` mandava as locos MRS para o Enter `devolverLocomotiva` do GestorDeLocomotivas, que não tem saída ligada (bloco antigo, sem uso).
+- **O que:** `para_devolver_mrs` usa `main().gestorDeLocomotivas.guardar_loco.take(agent)`, a mesma entrada do bloco `DevolverLocomotiva` dos terminais (separa as locos uma a uma, TrainExit e Wait da ferrovia).
+- **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `docs/gestores.md`

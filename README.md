@@ -258,3 +258,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-242**: Indicadores de prefixo, terminal e quantidade no painel do ISN
 - **ALT-243**: Locomotivas criadas com setFerrovia (cor por ferrovia)
 - **ALT-244**: Troca de locos MRS -> Rumo nas linhas 04/06 do ISN
+- **ALT-245**: Troca no ISN devolve as locos MRS pelo guardar_loco
