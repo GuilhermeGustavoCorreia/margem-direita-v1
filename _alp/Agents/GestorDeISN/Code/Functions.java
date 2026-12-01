@@ -9,6 +9,7 @@ double verificar_saida()
 // chamada a cada minuto pelo evento ev_verificar_saida.
 // A linha 02 vem primeiro: o trem que ela liberar já entra em trens_em_circulacao
 // e as linhas 04/06 o veem como trem a caminho do mesmo terminal.
+verificar_troca();
 verificar_saida_linha02();
 verificar_saida_troca(4);
 verificar_saida_troca(6);
@@ -218,3 +219,65 @@ for (int i = 0; i < lotes.length; i++) {
 }
 /*ALCODEEND*/}
 
+boolean precisa_troca(Trem t)
+{/*ALCODESTART::1801790000004*/
+// MRS para MoegaoMar e MoegaoTerra não troca as locos (só espera o terminal na linha 04/06)
+Object d = t.ITerminalMoega_destino;
+return d != main().moegaoMar && d != main().moegaoTerra;
+/*ALCODEEND*/}
+
+int locos_cabeca(Trem t)
+{/*ALCODESTART::1801790000005*/
+// locomotivas seguidas a partir do 1º carro (cabeça, lado Ponta da Praia)
+int n = 0;
+while (n < t.size() && t.getCar(n) instanceof Locomotiva) n++;
+return n;
+/*ALCODEEND*/}
+
+double verificar_troca()
+{/*ALCODESTART::1801790000006*/
+// a cada minuto: começa a troca de um trem da espera_loco quando há locos Rumo suficientes
+// no GestorDeLocomotivas e as faixas 04_e/04_f (caminho das locos) estão livres. Uma troca por vez.
+if (troca_trem != null || espera_loco.size() == 0) return;
+if (faixa_isn_linha04_e.estado != Faixa.EstadoFaixa.LIVRE || faixa_isn_linha04_f.estado != Faixa.EstadoFaixa.LIVRE) return;
+for (int i = 0; i < espera_loco.size(); i++) {
+	Trem t = (Trem) espera_loco.get(i);
+	int n = locos_cabeca(t);
+	if (main().gestorDeLocomotivas.locomotivasRumo.size() < n) continue;
+	troca_trem      = t;
+	troca_n         = n;
+	troca_acopladas = 0;
+	t.status = StatusTrem.ISN_TROCANDO_LOCO;
+	Log.info("ISN", "inicio_troca", String.format("trem=%d/%s linha %02d: troca de %d loco(s) mrs por rumo (rumo no gestor: %d)",
+		t.getId(), t.prefixo, linha_troca(t), n, main().gestorDeLocomotivas.locomotivasRumo.size()));
+	espera_loco.free(t);
+	return;
+}
+/*ALCODEEND*/}
+
+double chamar_loco_rumo()
+{/*ALCODESTART::1801790000007*/
+// tira uma loco Rumo do GestorDeLocomotivas e a coloca na isn_loco_inject
+Wait<Agent> w = main().gestorDeLocomotivas.locomotivasRumo;
+if (w.size() == 0) { error("chamar_loco_rumo: sem loco rumo no GestorDeLocomotivas"); return; }
+Agent loco = w.remove(w.get(0));
+entrada_loco_rumo.take(loco);
+/*ALCODEEND*/}
+
+RailwayTrack track_cabeca_troca()
+{/*ALCODESTART::1801790000008*/
+// track da frente do 1º carro do trem em troca (onde a loco Rumo encosta)
+try {
+	Agent c = troca_trem.getFirst();
+	return (RailwayTrack) c.getClass().getMethod("getTrack", boolean.class).invoke(c, true);
+} catch (Exception e) { error("track_cabeca_troca: " + e); return null; }
+/*ALCODEEND*/}
+
+double offset_cabeca_troca()
+{/*ALCODESTART::1801790000009*/
+// offset da frente do 1º carro do trem em troca
+try {
+	Agent c = troca_trem.getFirst();
+	return (double) c.getClass().getMethod("getOffset", boolean.class).invoke(c, true);
+} catch (Exception e) { error("offset_cabeca_troca: " + e); return 0; }
+/*ALCODEEND*/}

@@ -2820,3 +2820,15 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **O que:** os 44 `carSetup` que criam locomotivas (16 agentes: terminais, GestorDeLocomotivas e GestorDeAlivios) passam a usar `((Locomotiva) car).setFerrovia("<ferrovia>")` em vez de `((Locomotiva) car).ferrovia = "<ferrovia>"`. A função `setFerrovia` (criada por Guilherme no agente Locomotiva) grava a ferrovia e mostra o retângulo da cor da ferrovia (`locoRumo`, `LocoMRS`, `locoVLI`, `locoFips`).
 - **Decidido:** a ferrovia de uma loco nunca muda depois da criação e não há ferrovia fora de rumo/mrs/vli/fips, então `setFerrovia` não esconde os outros retângulos.
 - **Arquivos:** `_alp/Agents/{ADM,Bracell,CoperXI,CoperXXI,CostaLeite,Eldorado,GestorDeAlivios,GestorDeLocomotivas,MoegaoMar,MoegaoTerra,Suzano,T39,TEC,TEC_ACUCAR,TES,Tgrao}/EmbeddedObjects.xml`
+
+## ALT-244 — isn-troca-locos-mrs-rumo
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** parte 3 da troca de locos no ISN: trem MRS parado na linha 04/06 solta as locos MRS e recebe locos Rumo.
+  - Fluxo do trem: `liberar_troca` → `e_precisa_troca` → (MoegaoMar/MoegaoTerra: `espera_troca` direto) → `espera_loco` (`ISN_AGUARDANDO_LOCO`) → `seize_saida_04` (`rp_isn_linha04_e/f`, faixas bloqueadas) → `tirar_locos_mrs` (TrainDecouple, N carros da cabeça) → `acoplar_loco` (TrainCouple) → `falta_loco` (volta ao `acoplar_loco` até N) → `liberar_saida_04` (solta as faixas) → `espera_troca`.
+  - Locos MRS: saída `outDecoupled` → `para_devolver_mrs` → `gestorDeLocomotivas.devolverLocomotiva` (saem da via na linha de espera).
+  - Locos Rumo, uma por vez: `chamar_loco_rumo()` tira do `locomotivasRumo` → `entrada_loco_rumo` → `usar_loco_rumo` (1 unidade de `rp_locoRumo` por loco) → `loco_rumo_enter` (TrainEnter na `isn_loco_inject`) → `ir_cabeca` (recua até a frente do 1º carro do trem) → `acoplar_loco.in2`.
+  - Novas funções: `verificar_troca` (chamada no `verificar_saida`, uma troca por vez; precisa de N locos no `locomotivasRumo` e faixas 04_e/04_f LIVRES), `precisa_troca`, `locos_cabeca`, `chamar_loco_rumo`, `track_cabeca_troca`, `offset_cabeca_troca`. Novas variáveis: `troca_trem`, `troca_n`, `troca_acopladas`.
+- **Decidido:** N = locos seguidas na cabeça do trem (MRS: 2); 1 loco = 1 unidade de `rp_locoRumo`; a liberação das unidades é feita nos terminais (já existente, segundo Guilherme); MRS para MoegaoMar/MoegaoTerra passa pela linha 04/06 mas não troca.
+- **A conferir no teste:** se o `ir_cabeca` encosta a loco no trem a ponto de o `TrainCouple` acoplar; se o `TrainDecouple` separa as locos da cabeça (padrão, como no TEC).
+- **Arquivos:** `_alp/Agents/GestorDeISN/{EmbeddedObjects,Connectors,Variables}.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Code/Functions.xml`, `docs/gestores.md`
