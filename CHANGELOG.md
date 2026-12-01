@@ -2839,3 +2839,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Problema:** rodada de 01/12 16:15 parou em 01:16 de 01/01 (1,27 h, 0,2% das 720 h), na 1ª troca (M64, linha 04): `Agent can't leave the port root.gestorDeLocomotivas.devolverLocomotiva.out: it has no connections`. O `para_devolver_mrs` mandava as locos MRS para o Enter `devolverLocomotiva` do GestorDeLocomotivas, que não tem saída ligada (bloco antigo, sem uso).
 - **O que:** `para_devolver_mrs` usa `main().gestorDeLocomotivas.guardar_loco.take(agent)`, a mesma entrada do bloco `DevolverLocomotiva` dos terminais (separa as locos uma a uma, TrainExit e Wait da ferrovia).
 - **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `docs/gestores.md`
+
+## ALT-246 — isn-loco-inject-offset
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 01/12 parou em 01:16 de 01/01 (1,27 h, 0,2% das 720 h) no `ir_cabeca`: `There is no straight route from isn_linha08_e, offset 1821 to isn_linha04_d`. O TrainEnter põe a frente da loco no offset da `isn_loco_inject`, perto do início da `isn_linha04_f`; o corpo (22,5 m) ia para trás e a traseira passava do AMV para a `isn_linha08_e`, de onde não há rota de recuo até a 04_d.
+- **O que:** nova variável `loco_inject_offset` (double); `chamar_loco_rumo()` calcula `max(offset da isn_loco_inject, comprimento da loco + 1 m)` (reserva 25 m); `loco_rumo_enter` usa esse offset. A loco entra inteira na 04_f.
+- **Arquivos:** `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`

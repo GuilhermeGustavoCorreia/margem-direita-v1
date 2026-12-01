@@ -261,6 +261,11 @@ double chamar_loco_rumo()
 Wait<Agent> w = main().gestorDeLocomotivas.locomotivasRumo;
 if (w.size() == 0) { error("chamar_loco_rumo: sem loco rumo no GestorDeLocomotivas"); return; }
 Agent loco = w.remove(w.get(0));
+// a frente da loco fica no offset do TrainEnter e o corpo vai para trás:
+// garante que a loco inteira caiba na isn_linha04_f (senão a traseira passa do AMV para a isn_linha08_e)
+double comp = 25;   // reserva, se não der para medir
+try { comp = ((Trem) loco).getLength(METER) + 1; } catch (Exception e) {}
+loco_inject_offset = Math.max(main().isn_loco_inject.getOffset(METER), comp);
 entrada_loco_rumo.take(loco);
 /*ALCODEEND*/}
 

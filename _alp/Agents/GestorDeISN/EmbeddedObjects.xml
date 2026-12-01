@@ -7523,7 +7523,7 @@ troca_trem = null;]]></Code>
 			<Parameter>
 				<Name><![CDATA[offset]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[main().isn_loco_inject.getOffset(METER)]]></Code>
+					<Code><![CDATA[loco_inject_offset]]></Code>
 					<Unit Class="LengthUnits">METER</Unit>
 				</Value>
 			</Parameter>
