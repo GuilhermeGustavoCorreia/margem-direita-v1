@@ -214,7 +214,7 @@
 	((Vagao) car).setTerminal(main().eldorado);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo";
+    ((Locomotiva) car).setFerrovia("rumo");
 }]]></Code>
 				</Value>
 			</Parameter>

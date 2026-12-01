@@ -2739,7 +2739,7 @@ main().gestorDeAlivios.retornar_alivio_pmc(trem);]]></Code>
 	((Vagao) car).ferrovia = "rumo"; // ALT-014: ferrovia do trem de teste
 }
 if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo"; // ALT-014: guardar_loco precisa da ferrovia
+    ((Locomotiva) car).setFerrovia("rumo"); // ALT-014: guardar_loco precisa da ferrovia
 }]]></Code>
 				</Value>
 			</Parameter>

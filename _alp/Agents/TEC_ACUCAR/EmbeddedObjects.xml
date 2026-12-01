@@ -270,7 +270,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().tecAcucar);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "mrs";
+    ((Locomotiva) car).setFerrovia("mrs");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -524,7 +524,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().tecAcucar);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "vli";
+    ((Locomotiva) car).setFerrovia("vli");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -778,7 +778,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().tecAcucar);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo";
+    ((Locomotiva) car).setFerrovia("rumo");
     ((Locomotiva) car).de_tracao = (carindex == 42);
 }]]></Code>
 				</Value>

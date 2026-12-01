@@ -679,7 +679,7 @@ main().pmc_linha6000_d]]></Code>
 	((Vagao) car).setTerminal(main().suzano); // ALT-057: era costaLeite
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo";
+    ((Locomotiva) car).setFerrovia("rumo");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -12846,7 +12846,7 @@ linha03a.take(agent)]]></Code>
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio 	= "pcx";
 }]]></Code>
 				</Value>

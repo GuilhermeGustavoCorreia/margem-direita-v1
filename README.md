@@ -256,3 +256,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-240**: Indicadores do painel do ISN e cor das linhas 02/04/06
 - **ALT-241**: Logs de diagnóstico do painel do ISN e da decisão MRS
 - **ALT-242**: Indicadores de prefixo, terminal e quantidade no painel do ISN
+- **ALT-243**: Locomotivas criadas com setFerrovia (cor por ferrovia)

@@ -270,7 +270,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().adm);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "mrs";
+    ((Locomotiva) car).setFerrovia("mrs");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -524,7 +524,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().adm);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "vli";
+    ((Locomotiva) car).setFerrovia("vli");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -3469,7 +3469,7 @@ Log.info("ADM", "liberar_silosMuro_c_loco", String.format("lote=%d engatou a loc
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio 	= "pcx";
 }]]></Code>
 				</Value>
@@ -5651,7 +5651,7 @@ linha_moegaX.take(agent);]]></Code>
 	((Vagao) car).setTerminal(main().adm);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo";
+    ((Locomotiva) car).setFerrovia("rumo");
     ((Locomotiva) car).de_tracao = (carindex == 42);
 }]]></Code>
 				</Value>

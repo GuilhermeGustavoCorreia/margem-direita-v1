@@ -1165,7 +1165,7 @@
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio 	= "pmc";
 }]]></Code>
 				</Value>

@@ -2813,3 +2813,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - Os 28 `ind_*` começam com `--` no painel (antes textos de exemplo).
 - **Rodada de 01/12 14:05 (ALT-241):** painel e linha 04 funcionando (M64: LIVRE → INDO_TROCA → AGUARDANDO_TERMINAL → SAINDO → ENTREGUE → LIVRE); rodada parou em 11,38 h (1,6% das 720 h), sem erro no log.
 - **Arquivos:** `_alp/Agents/GestorDeISN/Levels/Level.level.xml`, `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `docs/gestores.md`
+
+## ALT-243 — locomotiva-cor-por-ferrovia
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **O que:** os 44 `carSetup` que criam locomotivas (16 agentes: terminais, GestorDeLocomotivas e GestorDeAlivios) passam a usar `((Locomotiva) car).setFerrovia("<ferrovia>")` em vez de `((Locomotiva) car).ferrovia = "<ferrovia>"`. A função `setFerrovia` (criada por Guilherme no agente Locomotiva) grava a ferrovia e mostra o retângulo da cor da ferrovia (`locoRumo`, `LocoMRS`, `locoVLI`, `locoFips`).
+- **Decidido:** a ferrovia de uma loco nunca muda depois da criação e não há ferrovia fora de rumo/mrs/vli/fips, então `setFerrovia` não esconde os outros retângulos.
+- **Arquivos:** `_alp/Agents/{ADM,Bracell,CoperXI,CoperXXI,CostaLeite,Eldorado,GestorDeAlivios,GestorDeLocomotivas,MoegaoMar,MoegaoTerra,Suzano,T39,TEC,TEC_ACUCAR,TES,Tgrao}/EmbeddedObjects.xml`

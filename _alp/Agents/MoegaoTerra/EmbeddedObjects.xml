@@ -510,7 +510,7 @@
 	((Vagao) car).setTerminal(main().moegaoTerra);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo";
+    ((Locomotiva) car).setFerrovia("rumo");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -819,7 +819,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().moegaoTerra);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "mrs";
+    ((Locomotiva) car).setFerrovia("mrs");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -1073,7 +1073,7 @@ main().gestorDeChegadas.receber_trem((Trem) agent);]]></Code>
 	((Vagao) car).setTerminal(main().moegaoTerra);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "vli";
+    ((Locomotiva) car).setFerrovia("vli");
 }]]></Code>
 				</Value>
 			</Parameter>
@@ -8477,7 +8477,7 @@ loco_fips.inject();]]></Code>
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio    = "pst";
 }]]></Code>
 				</Value>

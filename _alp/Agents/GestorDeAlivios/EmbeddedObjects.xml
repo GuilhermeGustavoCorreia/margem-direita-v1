@@ -1583,7 +1583,7 @@ trem_espera_alivio_pcx = agent;]]></Code>
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio 	= "pcx";
 }]]></Code>
 				</Value>
@@ -6497,7 +6497,7 @@ for (Faixa f : alivio_em_andamento_pst.get_faixas_saida()) {
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio 	= alivio_em_andamento_pst.patio;
 }]]></Code>
 				</Value>
@@ -7708,7 +7708,7 @@ get_conjunto_faixas_pmc()]]></Code>
 				<Name><![CDATA[carSetup]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "fips";
+    ((Locomotiva) car).setFerrovia("fips");
     ((Locomotiva) car).patio 	= alivio_em_andamento_pst.patio;
 }]]></Code>
 				</Value>

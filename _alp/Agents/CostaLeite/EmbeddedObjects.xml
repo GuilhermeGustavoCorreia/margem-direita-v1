@@ -547,7 +547,7 @@ encostes_moega.take(agent)]]></Code>
 	((Vagao) car).setTerminal(main().costaLeite);
 
 } else if (car instanceof Locomotiva) {
-    ((Locomotiva) car).ferrovia = "rumo";
+    ((Locomotiva) car).setFerrovia("rumo");
 }]]></Code>
 				</Value>
 			</Parameter>
