@@ -12,6 +12,7 @@ double verificar_saida()
 verificar_saida_linha02();
 verificar_saida_troca(4);
 verificar_saida_troca(6);
+atualizar_indicadores();
 /*ALCODEEND*/}
 
 boolean esta_na_linha02(Trem t)
@@ -155,4 +156,42 @@ lote.status = StatusTrem.ISN_SAINDO;
 Log.info("ISN", "liberado_troca", String.format("trem=%d/%s liberado da linha %02d: %s pode receber", lote.getId(), lote.prefixo, linha, ((Agent) lote.ITerminalMoega_destino).getName()));
 if (linha == 4) saindo_linha04 = lote; else saindo_linha06 = lote;
 espera_troca.free(lote);   // segue pelo sair_troca -> isn_linha04_e/f
+/*ALCODEEND*/}
+
+double atualizar_indicadores()
+{/*ALCODESTART::1801740000001*/
+// painel do ISN: vagões, ferrovia, segmento e status do trem de cada linha de espera,
+// e a cor das polylines da linha (branco = livre, verde = reservada, trem a caminho, vermelho = trem na linha)
+Trem[] lotes = { lote_linha02, lote_linha04, lote_linha06, lote_linha08 };
+ShapeText[] vgs      = { ind_vgs_linha02, ind_vgs_linha04, ind_vgs_linha06, ind_vgs_linha08 };
+ShapeText[] ferrovia = { ind_ferrovia_linha02, ind_ferrovia_linha04, ind_ferrovia_linha06, ind_ferrovia_linha08 };
+ShapeText[] segmento = { ind_segmento_linha02, ind_segmento_linha04, ind_segmento_linha06, ind_segmento_linha08 };
+ShapeText[] status   = { ind_status_linha02, ind_status_linha04, ind_status_linha06, ind_status_linha08 };
+ShapePolyLine[][] linhas = {
+	{ pl_isn_linha02_g, l_isn_linha02_h, pl_isn_linha02_i },
+	{ pl_isn_linha04_b, pl_isn_linha04_c, pl_isn_linha04_d },
+	{ pl_isn_linha06_a, pl_isn_linha06_b, pl_isn_linha06_c, pl_isn_linha06_d },
+	{ }   // linha 08: processo ainda não existe
+};
+for (int i = 0; i < lotes.length; i++) {
+	Trem t = lotes[i];
+	int n = 0;
+	String fer = "-", seg = "-";
+	if (t != null) {
+		for (int k = 0; k < t.size(); k++) {
+			Agent c = t.getCar(k);
+			if (c instanceof Vagao) {
+				if (n == 0) { fer = ((Vagao) c).ferrovia; seg = ((Vagao) c).segmento; }
+				n++;
+			}
+		}
+	}
+	vgs[i].setText(t == null ? "-" : String.valueOf(n));
+	ferrovia[i].setText(fer == null ? "-" : fer);
+	segmento[i].setText(seg == null ? "-" : seg);
+	status[i].setText(t == null ? "LIVRE" : (t.status == null ? "-" : t.status.name()));
+	boolean a_caminho = t != null && (t.status == StatusTrem.ISN_INDO_LINHA02 || t.status == StatusTrem.ISN_INDO_TROCA);
+	Color cor = t == null ? Color.WHITE : a_caminho ? Color.GREEN : Color.RED;
+	for (ShapePolyLine pl : linhas[i]) pl.setLineColor(cor);
+}
 /*ALCODEEND*/}

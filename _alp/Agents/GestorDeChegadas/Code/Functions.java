@@ -147,6 +147,7 @@ if (p == null) {
 		main().gestorDeCirculacao.trens_em_circulacao.add(trem);   // a caminho do terminal
 		trem.status = StatusTrem.ISN_CIRCULANDO;
 	}
+	main().gestorDeISN.atualizar_indicadores();   // painel: linha reservada
 	atendidos.add(p);
 	aguardando_porteira.put(trem.getId(), p);   // a linha do CSV é gravada quando a cauda sai da psn_linha_porteira
 	Log.info("Chegadas", "entrou_trilho", String.format("%s trem=%d/%s entrou no trilho -> %s",

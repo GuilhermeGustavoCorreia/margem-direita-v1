@@ -3501,6 +3501,7 @@ main().gestorDeCirculacao.liberar_faixas_ocupadas((Trem) agent)]]></Code>
 					<Code><![CDATA[// parado na linha 02; verificar_saida() libera quando o terminal puder receber
 parado_linha02 = true;
 ((Trem) agent).status = StatusTrem.ISN_AGUARDANDO_TERMINAL;
+atualizar_indicadores();
 Log.info("ISN", "estacionado_linha02", String.format("trem=%d/%s estacionado na linha 02, esperando %s", agent.getId(), ((Trem) agent).prefixo, ((Agent) ((Trem) agent).ITerminalMoega_destino).getName()));]]></Code>
 				</Value>
 			</Parameter>
@@ -5765,6 +5766,7 @@ main().gestorDeCirculacao.liberar_faixas_ocupadas((Trem) agent)]]></Code>
 					<Code><![CDATA[// parado na linha 04/06; verificar_saida() libera quando o terminal puder receber
 Trem t = (Trem) agent;
 t.status = StatusTrem.ISN_AGUARDANDO_TERMINAL;
+atualizar_indicadores();
 Log.info("ISN", "estacionado_troca", String.format("trem=%d/%s estacionado na linha %02d, esperando %s", t.getId(), t.prefixo, linha_troca(t), ((Agent) t.ITerminalMoega_destino).getName()));]]></Code>
 				</Value>
 			</Parameter>

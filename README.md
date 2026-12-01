@@ -253,3 +253,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-237**: Trem.velocidade com o Main do modelo (removida importação acidental do Main do Eclipse)
 - **ALT-238**: Faixas isn_linha04_e/f (saída das linhas 04 e 06) e renomeações do ISN
 - **ALT-239**: MRS pelas linhas 04/06 do ISN (sem troca de locos ainda) e Trem.status como enum StatusTrem
+- **ALT-240**: Indicadores do painel do ISN e cor das linhas 02/04/06

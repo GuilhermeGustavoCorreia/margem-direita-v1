@@ -2784,3 +2784,12 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - Status gravado: Chegadas (`CIRCULANDO`, `INDO_LINHA02`, `INDO_TROCA`), `espera_linha02`/`espera_troca` (`AGUARDANDO_TERMINAL`), liberação (`SAINDO`), `para_val_via2` (`ENTREGUE`).
 - **Risco a conferir:** enum em arquivo de classe próprio (primeira vez no modelo). Se o AnyLogic não aceitar, mover para dentro de uma classe.
 - **Arquivos:** `MargemDireitaModel1.alpx`, `_alp/Classes/Class.StatusTrem.java`, `_alp/Classes/Class.Pedido.java`, `_alp/Agents/Trem/Variables.xml`, `_alp/Agents/CoperXI/Code/Functions.java`, `_alp/Agents/CoperXI/Code/Functions.xml`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`, `_alp/Agents/GestorDeISN/{EmbeddedObjects,Connectors,Variables}.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Code/Functions.xml`, `docs/gestores.md`
+
+## ALT-240 — isn-indicadores-painel
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste (abrir no AnyLogic e compilar)
+- **O que:** indicadores do painel do ISN e cor das linhas de espera.
+  - Renomeados `ind_segmento_linha03/05/07/09` → `ind_status_linha02/04/06/08`; cabeçalho "Stautus" → "Status".
+  - Nova função `atualizar_indicadores()` (GestorDeISN): para cada `lote_linha02/04/06/08`, vagões, ferrovia e segmento do 1º vagão e `trem.status` (vazio: `-` e `LIVRE`). Pinta as polylines da linha 02 (`pl_isn_linha02_g`, `l_isn_linha02_h`, `pl_isn_linha02_i`), 04 (`pl_isn_linha04_b..d`) e 06 (`pl_isn_linha06_a..d`): branco livre, verde reservada com trem a caminho (`ISN_INDO_LINHA02/TROCA`), vermelho trem na linha. 02_f e 04_a ficam de fora (trechos comuns).
+  - Chamada no fim do `verificar_saida()` (a cada minuto: cobre liberação e vaga solta), no `receber_trem` do GestorDeChegadas (reserva) e no onEnter do `espera_linha02` e do `espera_troca`.
+- **Arquivos:** `_alp/Agents/GestorDeISN/Levels/Level.level.xml`, `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Code/Functions.xml`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`, `docs/gestores.md`

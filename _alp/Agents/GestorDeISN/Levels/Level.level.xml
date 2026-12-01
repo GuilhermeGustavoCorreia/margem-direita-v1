@@ -2960,7 +2960,7 @@
 		<Z>0</Z>
 		<Rotation>0.0</Rotation>
 		<Color>-12566464</Color>
-		<Text><![CDATA[Stautus]]></Text>
+		<Text><![CDATA[Status]]></Text>
 		<Font>
 			<Name><![CDATA[Saira Thin]]></Name>
 			<Size>14</Size>
@@ -2970,7 +2970,7 @@
 	</Text>
 	<Text>
 		<Id>1796140599287</Id>
-		<Name><![CDATA[ind_segmento_linha09]]></Name>
+		<Name><![CDATA[ind_status_linha08]]></Name>
 		<X>-190</X>
 		<Y>95</Y>
 		<Label>
@@ -2995,7 +2995,7 @@
 	</Text>
 	<Text>
 		<Id>1796140599293</Id>
-		<Name><![CDATA[ind_segmento_linha07]]></Name>
+		<Name><![CDATA[ind_status_linha06]]></Name>
 		<X>-190</X>
 		<Y>125</Y>
 		<Label>
@@ -3020,7 +3020,7 @@
 	</Text>
 	<Text>
 		<Id>1796140599296</Id>
-		<Name><![CDATA[ind_segmento_linha05]]></Name>
+		<Name><![CDATA[ind_status_linha04]]></Name>
 		<X>-187.89</X>
 		<Y>156</Y>
 		<Label>
@@ -3045,7 +3045,7 @@
 	</Text>
 	<Text>
 		<Id>1796140599298</Id>
-		<Name><![CDATA[ind_segmento_linha03]]></Name>
+		<Name><![CDATA[ind_status_linha02]]></Name>
 		<X>-188.854</X>
 		<Y>185</Y>
 		<Label>
