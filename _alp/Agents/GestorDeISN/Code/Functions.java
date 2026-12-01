@@ -171,6 +171,9 @@ ShapeText[] vgs      = { ind_vgs_linha02, ind_vgs_linha04, ind_vgs_linha06, ind_
 ShapeText[] ferrovia = { ind_ferrovia_linha02, ind_ferrovia_linha04, ind_ferrovia_linha06, ind_ferrovia_linha08 };
 ShapeText[] segmento = { ind_segmento_linha02, ind_segmento_linha04, ind_segmento_linha06, ind_segmento_linha08 };
 ShapeText[] status   = { ind_status_linha02, ind_status_linha04, ind_status_linha06, ind_status_linha08 };
+ShapeText[] prefixo  = { ind_prefixo_linha02, ind_prefixo_linha04, ind_prefixo_linha06, ind_prefixo_linha08 };
+ShapeText[] destino  = { ind_destino_linha02, ind_destino_linha04, ind_destino_linha06, ind_destino_linha08 };
+ShapeText[] qt       = { ind_qt_linha02, ind_qt_linha04, ind_qt_linha06, ind_qt_linha08 };
 ShapePolyLine[][] linhas = {
 	{ pl_isn_linha02_g, l_isn_linha02_h, pl_isn_linha02_i },
 	{ pl_isn_linha04_b, pl_isn_linha04_c, pl_isn_linha04_d },
@@ -181,7 +184,7 @@ String[] nomes = { "02", "04", "06", "08" };
 for (int i = 0; i < lotes.length; i++) {
 	Trem t = lotes[i];
 	int n = 0;
-	String fer = "-", seg = "-";
+	String fer = "--", seg = "--";
 	if (t != null) {
 		for (int k = 0; k < t.size(); k++) {
 			Agent c = t.getCar(k);
@@ -191,10 +194,15 @@ for (int i = 0; i < lotes.length; i++) {
 			}
 		}
 	}
-	vgs[i].setText(t == null ? "-" : String.valueOf(n));
-	ferrovia[i].setText(fer == null ? "-" : fer);
-	segmento[i].setText(seg == null ? "-" : seg);
-	status[i].setText(t == null ? "LIVRE" : (t.status == null ? "-" : t.status.name()));
+	// trem novo na linha (reserva): conta para a Qtde. da rodada
+	if (t != null && t.getId() != painel_trem_id[i]) { painel_qt[i]++; painel_trem_id[i] = (int) t.getId(); }
+	vgs[i].setText(t == null ? "--" : String.valueOf(n));
+	ferrovia[i].setText(fer == null ? "--" : fer);
+	segmento[i].setText(seg == null ? "--" : seg);
+	status[i].setText(t == null ? "LIVRE" : (t.status == null ? "--" : t.status.name()));
+	prefixo[i].setText(t == null || t.prefixo == null ? "--" : t.prefixo);
+	destino[i].setText(t == null || t.ITerminalMoega_destino == null ? "--" : ((Agent) t.ITerminalMoega_destino).getName());
+	qt[i].setText(String.valueOf(painel_qt[i]));
 	boolean a_caminho = t != null && (t.status == StatusTrem.ISN_INDO_LINHA02 || t.status == StatusTrem.ISN_INDO_TROCA);
 	Color cor = t == null ? Color.WHITE : a_caminho ? Color.GREEN : Color.RED;
 	for (ShapePolyLine pl : linhas[i]) pl.setLineColor(cor);

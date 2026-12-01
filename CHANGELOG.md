@@ -2803,3 +2803,13 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - `registrar_faixas()` (On startup) loga `painel_inicio` e chama `atualizar_indicadores()` uma vez.
   - GestorDeChegadas: `decidir_destino` loga `decisao_mrs` (pode_trocar, lote_linha04, lote_linha06) quando um MRS tem vaga.
 - **Arquivos:** `_alp/Agents/GestorDeISN/Code/Functions.java`, `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeChegadas/Code/Functions.java`
+
+## ALT-242 — isn-indicadores-prefixo-destino-qtde
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **O que:** novos indicadores do painel do ISN (criados por Guilherme) ligados ao `atualizar_indicadores()`.
+  - `ind_prefixo_*` = `trem.prefixo`; `ind_destino_*` = nome do terminal de destino; `ind_qt_*` = trens que usaram a linha na rodada (conta cada trem novo reservado; variáveis `painel_qt` e `painel_trem_id`, int[4]).
+  - Linha vazia: `--` em prefixo, terminal, vagões, ferrovia e segmento (antes `-`); status continua `LIVRE`.
+  - Os 28 `ind_*` começam com `--` no painel (antes textos de exemplo).
+- **Rodada de 01/12 14:05 (ALT-241):** painel e linha 04 funcionando (M64: LIVRE → INDO_TROCA → AGUARDANDO_TERMINAL → SAINDO → ENTREGUE → LIVRE); rodada parou em 11,38 h (1,6% das 720 h), sem erro no log.
+- **Arquivos:** `_alp/Agents/GestorDeISN/Levels/Level.level.xml`, `_alp/Agents/GestorDeISN/Variables.xml`, `_alp/Agents/GestorDeISN/Code/Functions.java`, `docs/gestores.md`
