@@ -274,6 +274,7 @@ for (String l : new String[] { "DIR", "DV2", "DV3", "DV4" }) {
 // as linhas novas do ISN (04, 06, 08) ficam fora da rota: a saída das DVs passa pela linha 02, como antes,
 // e não cruza a troca de locos nem os MRS parados nas linhas 04/06
 evitar.addAll(java.util.List.of(
+	main().val_via2_a,
     main().isn_linha04_a, main().isn_linha04_b, main().isn_linha04_c, main().isn_linha04_d,
     main().isn_linha04_e, main().isn_linha04_f,
     main().isn_linha06_a, main().isn_linha06_b, main().isn_linha06_c, main().isn_linha06_d,
