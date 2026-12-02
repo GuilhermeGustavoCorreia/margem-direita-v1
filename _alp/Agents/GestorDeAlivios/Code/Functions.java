@@ -911,7 +911,7 @@ return terminal == main().coperXI || terminal == main().coperXXI || terminal == 
 double atualizar_indicadores()
 {/*ALCODESTART::1802021500001*/
 // painel do PST: os 8 terminais ordenados pelo overload (maior em cima).
-// Overload em %, fundo vermelho com overload >= 100%, tempo (hh:mm) desde que chegou a 100%.
+// Overload em %, fundo verde em alívio e vermelho com overload >= 100%, tempo (hh:mm) desde que chegou a 100%.
 ITerminalMoega[] terminais = { main().coperXI, main().moegaoTerra, main().costaLeite, main().tgrao,
                                main().coperXXI, main().moegaoMar, main().tec, main().tecAcucar };
 ShapeText[] nome     = { ind_pst_terminal_linha01, ind_pst_terminal_linha02, ind_pst_terminal_linha03, ind_pst_terminal_linha04,
@@ -956,6 +956,9 @@ for (int i = 0; i < nome.length; i++) {
 		int min = (int) Math.floor((agora - ini) * 60);
 		tempo[i].setText(String.format("%02d:%02d", min / 60, min % 60));
 	}
-	fundo[i].setVisible(o >= 1);
+	// em alívio (fora de terminais_pst) = verde; overload >= 100% esperando = vermelho; abaixo = sem fundo
+	boolean em_alivio = !terminais_pst.contains(t);
+	fundo[i].setFillColor(em_alivio ? COR_FUNDO_ALIVIO : COR_FUNDO_OVERLOAD);
+	fundo[i].setVisible(em_alivio || o >= 1);
 }
 /*ALCODEEND*/}

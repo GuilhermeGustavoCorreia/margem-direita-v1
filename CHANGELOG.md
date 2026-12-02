@@ -2924,3 +2924,9 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Status:** aplicada, em teste
 - **O que:** GestorDeAlivios ganha `atualizar_indicadores()`, chamada no evento `atualizar_analises` (1 s) depois das análises. Tabela "Gestor de Alívios - PST": linhas 01..08 com os 8 terminais do PST (lista fixa) ordenados pelo overload, maior em cima. `ind_pst_terminal/ferrovia/segmento/vazios/overload/tempo_linhaNN`: overload em % (`getOverloadVazios() × 100`), vazios = `get_quantidade_vazios()`, tempo `hh:mm` desde que o overload chegou a 100% (`--` abaixo; variável `inicio_overload_pst`). `ind_bgRed_linhaNN` visível com overload ≥ 100%.
 - **Arquivos:** `_alp/Agents/GestorDeAlivios/Code/Events.java`, `_alp/Agents/GestorDeAlivios/Code/Functions.java`, `_alp/Agents/GestorDeAlivios/Code/Functions.xml`, `_alp/Agents/GestorDeAlivios/Variables.xml`, `docs/gestores.md`
+
+## ALT-256 — alivios-painel-pst-verde
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **O que:** no painel do PST, `ind_bgRed_linhaNN` fica verde (`COR_FUNDO_ALIVIO`) quando o terminal está em alívio (fora de `terminais_pst`, vale também para o alívio com loco própria do TEC), vermelho (`COR_FUNDO_OVERLOAD`, a cor do desenho) com overload ≥ 100% esperando, e invisível abaixo disso.
+- **Arquivos:** `_alp/Agents/GestorDeAlivios/Code/Functions.java`, `_alp/Agents/GestorDeAlivios/Variables.xml`, `docs/gestores.md`
