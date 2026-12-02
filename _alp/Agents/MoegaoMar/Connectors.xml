@@ -226,7 +226,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>90</X>
+				<X>110</X>
 				<Y>0</Y>
 			</Point>
 		</Points>
@@ -234,7 +234,7 @@
 	<Connector>
 		<Id>1793298472821</Id>
 		<Name><![CDATA[connector1005]]></Name>
-		<X>820</X>
+		<X>840</X>
 		<Y>300</Y>
 		<Label>
 			<X>10</X>
@@ -269,7 +269,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>330</X>
+				<X>310</X>
 				<Y>0</Y>
 			</Point>
 		</Points>
@@ -809,7 +809,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>110</X>
+				<X>140</X>
 				<Y>0</Y>
 			</Point>
 		</Points>
@@ -817,7 +817,7 @@
 	<Connector>
 		<Id>1793298472847</Id>
 		<Name><![CDATA[connector1018]]></Name>
-		<X>3380</X>
+		<X>3410</X>
 		<Y>300</Y>
 		<Label>
 			<X>10</X>
@@ -852,7 +852,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>470</X>
+				<X>140</X>
 				<Y>0</Y>
 			</Point>
 		</Points>
@@ -1056,8 +1056,12 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>70</X>
+				<X>20</X>
 				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>70</X>
+				<Y>-50</Y>
 			</Point>
 			<Point>
 				<X>70</X>
@@ -1150,7 +1154,7 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>60</X>
+				<X>110</X>
 				<Y>-50</Y>
 			</Point>
 			<Point>
@@ -1158,7 +1162,7 @@
 				<Y>-50</Y>
 			</Point>
 			<Point>
-				<X>310</X>
+				<X>360</X>
 				<Y>0</Y>
 			</Point>
 			<Point>
@@ -1303,8 +1307,12 @@
 				<Y>0</Y>
 			</Point>
 			<Point>
-				<X>80</X>
+				<X>30</X>
 				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>80</X>
+				<Y>-50</Y>
 			</Point>
 			<Point>
 				<X>80</X>
@@ -2005,7 +2013,7 @@
 		<Id>1793298472897</Id>
 		<Name><![CDATA[connector1043]]></Name>
 		<X>2700</X>
-		<Y>520</Y>
+		<Y>550</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -2787,7 +2795,7 @@
 	<Connector>
 		<Id>1793298472931</Id>
 		<Name><![CDATA[connector1060]]></Name>
-		<X>3370</X>
+		<X>3400</X>
 		<Y>310</Y>
 		<Label>
 			<X>10</X>
@@ -2823,11 +2831,15 @@
 			</Point>
 			<Point>
 				<X>0</X>
-				<Y>50</Y>
+				<Y>40</Y>
 			</Point>
 			<Point>
-				<X>480</X>
-				<Y>50</Y>
+				<X>50</X>
+				<Y>90</Y>
+			</Point>
+			<Point>
+				<X>150</X>
+				<Y>90</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -3687,8 +3699,12 @@
 				<Y>30</Y>
 			</Point>
 			<Point>
+				<X>50</X>
+				<Y>80</Y>
+			</Point>
+			<Point>
 				<X>100</X>
-				<Y>30</Y>
+				<Y>80</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -3790,7 +3806,7 @@
 		<Id>1793298472975</Id>
 		<Name><![CDATA[connector1083]]></Name>
 		<X>1730</X>
-		<Y>560</Y>
+		<Y>610</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -3825,11 +3841,15 @@
 			</Point>
 			<Point>
 				<X>0</X>
-				<Y>20</Y>
+				<Y>40</Y>
 			</Point>
 			<Point>
-				<X>180</X>
-				<Y>20</Y>
+				<X>70</X>
+				<Y>-10</Y>
+			</Point>
+			<Point>
+				<X>120</X>
+				<Y>-10</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -4248,7 +4268,7 @@
 		<Id>1793298472995</Id>
 		<Name><![CDATA[connector1093]]></Name>
 		<X>2350</X>
-		<Y>520</Y>
+		<Y>550</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>

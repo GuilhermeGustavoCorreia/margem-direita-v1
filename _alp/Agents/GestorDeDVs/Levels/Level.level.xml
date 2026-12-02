@@ -1,5 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Presentation>
+	<RoundedRectangle>
+		<Id>1790106972574</Id>
+		<Name><![CDATA[roundRectangle]]></Name>
+		<X>-400</X>
+		<Y>20</Y>
+		<Label>
+			<X>10</X>
+			<Y>10</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<ZHeight>10</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor>-4144960</LineColor>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>390</Width>
+		<Height>270</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>-1</FillColor>
+		<FillMaterial>null</FillMaterial>
+		<ArcRadius>10</ArcRadius>
+	</RoundedRectangle>
+	<Rectangle>
+		<Id>1796216693508</Id>
+		<Name><![CDATA[rectangle]]></Name>
+		<X>-388</X>
+		<Y>85</Y>
+		<Label>
+			<X>10</X>
+			<Y>10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<ZHeight>10</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor/>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>103</Width>
+		<Height>120</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>1807794368</FillColor>
+		<FillMaterial>null</FillMaterial>
+	</Rectangle>
 	<Text>
 		<Id>1787925564030</Id>
 		<Name><![CDATA[text]]></Name>
@@ -182,8 +235,8 @@
 	<Text>
 		<Id>1790106972564</Id>
 		<Name><![CDATA[text1]]></Name>
-		<X>-361.21</X>
-		<Y>5</Y>
+		<X>-261.21</X>
+		<Y>15</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -204,38 +257,11 @@
 		</Font>
 		<Alignment>LEFT</Alignment>
 	</Text>
-	<RoundedRectangle>
-		<Id>1790106972574</Id>
-		<Name><![CDATA[roundRectangle]]></Name>
-		<X>-390</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>10</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<ZHeight>10</ZHeight>
-		<LineWidth>1</LineWidth>
-		<LineColor>-4144960</LineColor>
-		<LineMaterial>null</LineMaterial>
-		<LineStyle>SOLID</LineStyle>
-		<Width>389.5626822157434</Width>
-		<Height>230</Height>
-		<Rotation>0.0</Rotation>
-		<FillColor>-1</FillColor>
-		<FillMaterial>null</FillMaterial>
-		<ArcRadius>10</ArcRadius>
-	</RoundedRectangle>
 	<Rectangle>
 		<Id>1790106972576</Id>
 		<Name><![CDATA[rectangle1]]></Name>
-		<X>-389.854</X>
-		<Y>10</Y>
+		<X>-400</X>
+		<Y>20</Y>
 		<Label>
 			<X>10</X>
 			<Y>10</Y>
@@ -251,7 +277,7 @@
 		<LineColor/>
 		<LineMaterial>null</LineMaterial>
 		<LineStyle>SOLID</LineStyle>
-		<Width>389.5626822157434</Width>
+		<Width>388.99502994011976</Width>
 		<Height>20</Height>
 		<Rotation>0.0</Rotation>
 		<FillColor>-15536</FillColor>
@@ -260,8 +286,8 @@
 	<Line>
 		<Id>1790106972578</Id>
 		<Name><![CDATA[line1]]></Name>
-		<X>-378.131</X>
-		<Y>65</Y>
+		<X>-388.081</X>
+		<Y>85</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -281,15 +307,15 @@
 		<BeginArrowStyle>0</BeginArrowStyle>
 		<EndArrowSize>1</EndArrowSize>
 		<EndArrowStyle>0</EndArrowStyle>
-		<Dx>357</Dx>
+		<Dx>366</Dx>
 		<Dy>0</Dy>
 		<Dz>0</Dz>
 	</Line>
 	<Text>
 		<Id>1790106972582</Id>
 		<Name><![CDATA[text5]]></Name>
-		<X>-182.26</X>
-		<Y>40</Y>
+		<X>-192.26</X>
+		<Y>60</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -312,9 +338,9 @@
 	</Text>
 	<Text>
 		<Id>1790106972588</Id>
-		<Name><![CDATA[text42]]></Name>
-		<X>-252.361</X>
-		<Y>70</Y>
+		<Name><![CDATA[ind_dv4_qtd]]></Name>
+		<X>-262.361</X>
+		<Y>90</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -339,8 +365,8 @@
 	<RoundedRectangle>
 		<Id>1790106979766</Id>
 		<Name><![CDATA[roundRectangle2]]></Name>
-		<X>-390</X>
-		<Y>0</Y>
+		<X>-400</X>
+		<Y>10</Y>
 		<Label>
 			<X>10</X>
 			<Y>10</Y>
@@ -356,7 +382,7 @@
 		<LineColor/>
 		<LineMaterial>null</LineMaterial>
 		<LineStyle>SOLID</LineStyle>
-		<Width>389.5626822157434</Width>
+		<Width>388.881377245509</Width>
 		<Height>20</Height>
 		<Rotation>0.0</Rotation>
 		<FillColor>-15536</FillColor>
@@ -366,8 +392,8 @@
 	<Text>
 		<Id>1790106987374</Id>
 		<Name><![CDATA[text6]]></Name>
-		<X>-252.361</X>
-		<Y>5</Y>
+		<X>-242.361</X>
+		<Y>15</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -391,8 +417,8 @@
 	<Text>
 		<Id>1790107217091</Id>
 		<Name><![CDATA[text9]]></Name>
-		<X>-90.598</X>
-		<Y>40</Y>
+		<X>-100.598</X>
+		<Y>60</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -416,8 +442,8 @@
 	<Text>
 		<Id>1790107227366</Id>
 		<Name><![CDATA[text10]]></Name>
-		<X>-248.09</X>
-		<Y>40</Y>
+		<X>-268.09</X>
+		<Y>60</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -441,8 +467,8 @@
 	<Text>
 		<Id>1790107462074</Id>
 		<Name><![CDATA[text11]]></Name>
-		<X>-366.939</X>
-		<Y>70</Y>
+		<X>-376.939</X>
+		<Y>90</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -466,8 +492,8 @@
 	<Text>
 		<Id>1790107476882</Id>
 		<Name><![CDATA[text12]]></Name>
-		<X>-366.939</X>
-		<Y>100</Y>
+		<X>-376.939</X>
+		<Y>120</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -491,8 +517,8 @@
 	<Text>
 		<Id>1790107484897</Id>
 		<Name><![CDATA[text13]]></Name>
-		<X>-366.939</X>
-		<Y>130</Y>
+		<X>-376.939</X>
+		<Y>150</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -516,8 +542,8 @@
 	<Text>
 		<Id>1790107492451</Id>
 		<Name><![CDATA[text14]]></Name>
-		<X>-366.939</X>
-		<Y>160</Y>
+		<X>-376.939</X>
+		<Y>180</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -538,36 +564,11 @@
 		</Font>
 		<Alignment>LEFT</Alignment>
 	</Text>
-	<Text>
-		<Id>1790107504846</Id>
-		<Name><![CDATA[text15]]></Name>
-		<X>-366.939</X>
-		<Y>190</Y>
-		<Label>
-			<X>0</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<Color>-12566464</Color>
-		<Text><![CDATA[Slot Direita]]></Text>
-		<Font>
-			<Name><![CDATA[Saira Thin]]></Name>
-			<Size>14</Size>
-			<Style>1</Style>
-		</Font>
-		<Alignment>LEFT</Alignment>
-	</Text>
 	<Line>
 		<Id>1790107569181</Id>
 		<Name><![CDATA[line2]]></Name>
-		<X>-378.131</X>
-		<Y>95</Y>
+		<X>-388.081</X>
+		<Y>115</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -587,15 +588,15 @@
 		<BeginArrowStyle>0</BeginArrowStyle>
 		<EndArrowSize>1</EndArrowSize>
 		<EndArrowStyle>0</EndArrowStyle>
-		<Dx>357</Dx>
+		<Dx>366</Dx>
 		<Dy>0</Dy>
 		<Dz>0</Dz>
 	</Line>
 	<Line>
 		<Id>1790107574203</Id>
 		<Name><![CDATA[line3]]></Name>
-		<X>-378.131</X>
-		<Y>125</Y>
+		<X>-388.081</X>
+		<Y>145</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -615,15 +616,15 @@
 		<BeginArrowStyle>0</BeginArrowStyle>
 		<EndArrowSize>1</EndArrowSize>
 		<EndArrowStyle>0</EndArrowStyle>
-		<Dx>357</Dx>
+		<Dx>366</Dx>
 		<Dy>0</Dy>
 		<Dz>0</Dz>
 	</Line>
 	<Line>
 		<Id>1790107577624</Id>
 		<Name><![CDATA[line4]]></Name>
-		<X>-378.131</X>
-		<Y>155</Y>
+		<X>-388.081</X>
+		<Y>175</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -643,15 +644,15 @@
 		<BeginArrowStyle>0</BeginArrowStyle>
 		<EndArrowSize>1</EndArrowSize>
 		<EndArrowStyle>0</EndArrowStyle>
-		<Dx>357</Dx>
+		<Dx>366</Dx>
 		<Dy>0</Dy>
 		<Dz>0</Dz>
 	</Line>
 	<Line>
 		<Id>1790107580758</Id>
 		<Name><![CDATA[line5]]></Name>
-		<X>-378.131</X>
-		<Y>185</Y>
+		<X>-388.081</X>
+		<Y>205</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -671,15 +672,15 @@
 		<BeginArrowStyle>0</BeginArrowStyle>
 		<EndArrowSize>1</EndArrowSize>
 		<EndArrowStyle>0</EndArrowStyle>
-		<Dx>357</Dx>
+		<Dx>366</Dx>
 		<Dy>0</Dy>
 		<Dz>0</Dz>
 	</Line>
 	<Line>
 		<Id>1790107594436</Id>
 		<Name><![CDATA[line6]]></Name>
-		<X>-275.277</X>
-		<Y>215</Y>
+		<X>-285</X>
+		<Y>205</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -700,14 +701,14 @@
 		<EndArrowSize>1</EndArrowSize>
 		<EndArrowStyle>0</EndArrowStyle>
 		<Dx>0</Dx>
-		<Dy>-150</Dy>
+		<Dy>-120</Dy>
 		<Dz>0</Dz>
 	</Line>
 	<Text>
 		<Id>1790107725500</Id>
-		<Name><![CDATA[text43]]></Name>
-		<X>-252.361</X>
-		<Y>100</Y>
+		<Name><![CDATA[ind_dv3_qtd]]></Name>
+		<X>-262.361</X>
+		<Y>120</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -731,9 +732,9 @@
 	</Text>
 	<Text>
 		<Id>1790107728522</Id>
-		<Name><![CDATA[text44]]></Name>
-		<X>-252.361</X>
-		<Y>130</Y>
+		<Name><![CDATA[ind_dv2_qtd]]></Name>
+		<X>-262.361</X>
+		<Y>150</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -757,9 +758,9 @@
 	</Text>
 	<Text>
 		<Id>1790107731385</Id>
-		<Name><![CDATA[text45]]></Name>
-		<X>-252.361</X>
-		<Y>160</Y>
+		<Name><![CDATA[ind_direita_qtd]]></Name>
+		<X>-262.361</X>
+		<Y>180</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -782,36 +783,10 @@
 		<Alignment>LEFT</Alignment>
 	</Text>
 	<Text>
-		<Id>1790107734345</Id>
-		<Name><![CDATA[text46]]></Name>
-		<X>-252.361</X>
-		<Y>190</Y>
-		<Label>
-			<X>0</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<Color>-12566464</Color>
-		<Text><![CDATA[0]]></Text>
-		<TextCode>main().getTamanhoDoTrem(lote_slot_via2) + "/" + CAPACIDADE_SLOT_VIA2</TextCode>
-		<Font>
-			<Name><![CDATA[Saira Thin]]></Name>
-			<Size>14</Size>
-			<Style>1</Style>
-		</Font>
-		<Alignment>LEFT</Alignment>
-	</Text>
-	<Text>
 		<Id>1790107740942</Id>
-		<Name><![CDATA[text47]]></Name>
-		<X>-176.53</X>
-		<Y>70</Y>
+		<Name><![CDATA[ind_dv4_ferrovia]]></Name>
+		<X>-186.53</X>
+		<Y>90</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -834,9 +809,9 @@
 	</Text>
 	<Text>
 		<Id>1790107763719</Id>
-		<Name><![CDATA[text48]]></Name>
-		<X>-67.682</X>
-		<Y>70</Y>
+		<Name><![CDATA[ind_dv4_segmento]]></Name>
+		<X>-77.682</X>
+		<Y>90</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -859,9 +834,9 @@
 	</Text>
 	<Text>
 		<Id>1790107776467</Id>
-		<Name><![CDATA[text49]]></Name>
-		<X>-176.53</X>
-		<Y>100</Y>
+		<Name><![CDATA[ind_dv3_ferrovia]]></Name>
+		<X>-186.53</X>
+		<Y>120</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -884,9 +859,9 @@
 	</Text>
 	<Text>
 		<Id>1790107776469</Id>
-		<Name><![CDATA[text50]]></Name>
-		<X>-67.682</X>
-		<Y>100</Y>
+		<Name><![CDATA[ind_dv3_segmento]]></Name>
+		<X>-77.682</X>
+		<Y>120</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -909,9 +884,9 @@
 	</Text>
 	<Text>
 		<Id>1790107781843</Id>
-		<Name><![CDATA[text51]]></Name>
-		<X>-175.385</X>
-		<Y>131</Y>
+		<Name><![CDATA[ind_dv2_ferrovia]]></Name>
+		<X>-185.385</X>
+		<Y>151</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -934,9 +909,9 @@
 	</Text>
 	<Text>
 		<Id>1790107781845</Id>
-		<Name><![CDATA[text52]]></Name>
-		<X>-66.536</X>
-		<Y>131</Y>
+		<Name><![CDATA[ind_dv2_segmento]]></Name>
+		<X>-76.536</X>
+		<Y>151</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -959,9 +934,9 @@
 	</Text>
 	<Text>
 		<Id>1790107790570</Id>
-		<Name><![CDATA[text53]]></Name>
-		<X>-175.385</X>
-		<Y>160</Y>
+		<Name><![CDATA[ind_direita_ferrovia]]></Name>
+		<X>-185.385</X>
+		<Y>180</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -984,9 +959,9 @@
 	</Text>
 	<Text>
 		<Id>1790107790572</Id>
-		<Name><![CDATA[text54]]></Name>
-		<X>-66.536</X>
-		<Y>160</Y>
+		<Name><![CDATA[ind_direita_segmento]]></Name>
+		<X>-76.536</X>
+		<Y>180</Y>
 		<Label>
 			<X>0</X>
 			<Y>-10</Y>
@@ -1007,14 +982,40 @@
 		</Font>
 		<Alignment>LEFT</Alignment>
 	</Text>
-	<Text>
-		<Id>1790107798744</Id>
-		<Name><![CDATA[text55]]></Name>
-		<X>-175.385</X>
-		<Y>189</Y>
+	<Rectangle>
+		<Id>1796216732030</Id>
+		<Name><![CDATA[rectangle2]]></Name>
+		<X>-388</X>
+		<Y>55</Y>
 		<Label>
-			<X>0</X>
-			<Y>-10</Y>
+			<X>10</X>
+			<Y>10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<ZHeight>10</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor/>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>366</Width>
+		<Height>30</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>1807794368</FillColor>
+		<FillMaterial>null</FillMaterial>
+	</Rectangle>
+	<RoundedRectangle>
+		<Id>1796216916757</Id>
+		<Name><![CDATA[roundRectangle1]]></Name>
+		<X>-390</X>
+		<Y>220</Y>
+		<Label>
+			<X>10</X>
+			<Y>10</Y>
 		</Label>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
@@ -1022,39 +1023,16 @@
 		<DrawMode>SHAPE_DRAW_2D</DrawMode>
 		<EmbeddedIcon>false</EmbeddedIcon>
 		<Z>0</Z>
+		<ZHeight>10</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor>-4144960</LineColor>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>370</Width>
+		<Height>60</Height>
 		<Rotation>0.0</Rotation>
-		<Color>-12566464</Color>
-		<Text><![CDATA[rumo]]></Text>
-		<Font>
-			<Name><![CDATA[Saira Thin]]></Name>
-			<Size>14</Size>
-			<Style>1</Style>
-		</Font>
-		<Alignment>LEFT</Alignment>
-	</Text>
-	<Text>
-		<Id>1790107798746</Id>
-		<Name><![CDATA[text56]]></Name>
-		<X>-66.536</X>
-		<Y>189</Y>
-		<Label>
-			<X>0</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<Color>-12566464</Color>
-		<Text><![CDATA[grao]]></Text>
-		<Font>
-			<Name><![CDATA[Saira Thin]]></Name>
-			<Size>14</Size>
-			<Style>1</Style>
-		</Font>
-		<Alignment>LEFT</Alignment>
-	</Text>
+		<FillColor>1038542586</FillColor>
+		<FillMaterial>null</FillMaterial>
+		<ArcRadius>10</ArcRadius>
+	</RoundedRectangle>
 </Presentation>

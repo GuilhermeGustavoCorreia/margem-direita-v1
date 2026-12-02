@@ -2749,7 +2749,7 @@ if ("b".equals(etapa_alivio)) {
 	<EmbeddedObject>
 		<Id>1793298471149</Id>
 		<Name><![CDATA[liberar_faixas_circulacao1]]></Name>
-		<X>780</X>
+		<X>800</X>
 		<Y>280</Y>
 		<Label>
 			<X>-45</X>
@@ -3390,10 +3390,10 @@ if (get_espaco_vazios() <= 0) aguarda_espaco_vazios.block();]]></Code>
 		<Id>1793298471291</Id>
 		<Name><![CDATA[aguarda_espaco_vazios]]></Name>
 		<X>2680</X>
-		<Y>510</Y>
+		<Y>540</Y>
 		<Label>
-			<X>-30</X>
-			<Y>-17</Y>
+			<X>-50</X>
+			<Y>-15</Y>
 		</Label>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
@@ -3688,7 +3688,7 @@ _grupo_carros >= ((Trem) agent).size()]]></Code>
 	<EmbeddedObject>
 		<Id>1793298471341</Id>
 		<Name><![CDATA[linha_b]]></Name>
-		<X>3350</X>
+		<X>3380</X>
 		<Y>290</Y>
 		<Label>
 			<X>0</X>
@@ -5574,7 +5574,7 @@ aguarda_grupo.unblock();]]></Code>
 		<Id>1793298471696</Id>
 		<Name><![CDATA[para_reavaliar_espaco]]></Name>
 		<X>3120</X>
-		<Y>510</Y>
+		<Y>540</Y>
 		<Label>
 			<X>-10</X>
 			<Y>-15</Y>
@@ -6673,7 +6673,7 @@ if ("b".equals(etapa_alivio)) {
 	<EmbeddedObject>
 		<Id>1793298471908</Id>
 		<Name><![CDATA[para_ponto_b]]></Name>
-		<X>3850</X>
+		<X>3550</X>
 		<Y>290</Y>
 		<Label>
 			<X>-10</X>
@@ -6727,8 +6727,8 @@ if ("b".equals(etapa_alivio)) {
 	<EmbeddedObject>
 		<Id>1793298471914</Id>
 		<Name><![CDATA[para_ponto_a]]></Name>
-		<X>3850</X>
-		<Y>350</Y>
+		<X>3550</X>
+		<Y>390</Y>
 		<Label>
 			<X>-10</X>
 			<Y>-15</Y>
@@ -8142,7 +8142,7 @@ loco_fips.inject();]]></Code>
 		<Id>1793298472202</Id>
 		<Name><![CDATA[levar_loco]]></Name>
 		<X>1700</X>
-		<Y>540</Y>
+		<Y>590</Y>
 		<Label>
 			<X>-5</X>
 			<Y>-25</Y>
@@ -10258,8 +10258,8 @@ traceln(String.format("[%.1f][MoegaoMar][moega] trem=%d lote da moega com %d vgs
 	<EmbeddedObject>
 		<Id>1793298472633</Id>
 		<Name><![CDATA[para_acoplar_loco_segunda]]></Name>
-		<X>1910</X>
-		<Y>570</Y>
+		<X>1850</X>
+		<Y>590</Y>
 		<Label>
 			<X>-10</X>
 			<Y>-15</Y>
@@ -10541,7 +10541,7 @@ traceln(String.format("[%.1f][MoegaoMar][moega] trem=%d lote da moega com %d vgs
 		<Id>1793298472679</Id>
 		<Name><![CDATA[entrar_aguarda_alivio]]></Name>
 		<X>2330</X>
-		<Y>510</Y>
+		<Y>540</Y>
 		<Label>
 			<X>-10</X>
 			<Y>-10</Y>
