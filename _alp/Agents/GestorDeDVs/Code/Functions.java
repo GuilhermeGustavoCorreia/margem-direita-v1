@@ -412,3 +412,81 @@ Log.info("GesDVs", "entra_da_fila", texto_trem(t) + " | fila=" + fila_dvs.size()
 entrarNasDVs.take(t);
 /*ALCODEEND*/}
 
+boolean precisa_loco_cabeca(Trem trem)
+{/*ALCODESTART::1802020000201*/
+// só o trem que fechou 82 nas DVs (não o que segue direto nem o que sai pelo sem_linha)
+return formando && trem == trem_em_manobra && main().getNumeroDeVagoes(trem) >= TAMANHO_TREM_FORMADO;
+/*ALCODEEND*/}
+
+Wait<Agent> locos_da_ferrovia(String ferrovia)
+{/*ALCODESTART::1802020000202*/
+if (ferrovia == null) return null;
+switch (ferrovia.toLowerCase()) {
+	case "rumo": return main().gestorDeLocomotivas.locomotivasRumo;
+	case "mrs":  return main().gestorDeLocomotivas.locomotivasMRS;
+	case "vli":  return main().gestorDeLocomotivas.locomotivasVLI;
+}
+return null;
+/*ALCODEEND*/}
+
+double offset_cauda_dvs(Trem trem)
+{/*ALCODESTART::1802020000203*/
+// ponta do trem do lado Valongo (último carro). Na railwayTrack203 o offset cresce para o Valongo,
+// então é o maior offset das duas pontas do último carro. -1 se o carro não estiver inteiro nela.
+try {
+	Agent c = trem.getLast();
+	RailwayTrack t1 = (RailwayTrack) c.getClass().getMethod("getTrack", boolean.class).invoke(c, true);
+	RailwayTrack t2 = (RailwayTrack) c.getClass().getMethod("getTrack", boolean.class).invoke(c, false);
+	if (t1 != main().railwayTrack203 || t2 != main().railwayTrack203) return -1;
+	double o1 = (double) c.getClass().getMethod("getOffset", boolean.class).invoke(c, true);
+	double o2 = (double) c.getClass().getMethod("getOffset", boolean.class).invoke(c, false);
+	return Math.max(o1, o2);
+} catch (Exception e) {
+	Log.warn("GesDVs", "cauda_dvs", "nao consegui ler a cauda de " + texto_trem(trem) + ": " + e);
+	return -1;
+}
+/*ALCODEEND*/}
+
+double verificar_loco_dvs()
+{/*ALCODESTART::1802020000204*/
+// chamada a cada minuto pelo ev_verificar_loco_dvs
+if (espera_loco_dvs.size() == 0 || loco_cabeca_dvs != null) return;
+Trem t = (Trem) espera_loco_dvs.get(0);
+String ferrovia = t.getPrimeiroVagao().ferrovia;
+Wait<Agent> w = locos_da_ferrovia(ferrovia);
+if (w == null) {
+	Log.warn("GesDVs", "sem_loco_cabeca", texto_trem(t) + " | ferrovia sem wait de locos: " + ferrovia + " -> sai so com a loco do MNB");
+	espera_loco_dvs.free(t);
+	return;
+}
+if (w.size() == 0) return;
+
+Agent loco = w.get(0);
+double comp = 25;   // reserva, se não der para medir
+try { comp = ((Trem) loco).getLength(METER); } catch (Exception e) {}
+double cauda = offset_cauda_dvs(t);
+if (cauda < 0 || cauda + DIST_LOCO_CABECA + comp > main().railwayTrack203.length(METER) - 1) {
+	Log.warn("GesDVs", "sem_espaco_loco_cabeca", texto_trem(t) + " | cauda=" + String.format("%.0f", cauda) + " m na railwayTrack203 -> sai so com a loco do MNB");
+	espera_loco_dvs.free(t);
+	return;
+}
+loco_cabeca_dvs = w.remove(loco);
+Log.info("GesDVs", "loco_cabeca_reservada", String.format("loco=%d %s para %s | restam %d no gestor", loco.getId(), ferrovia, texto_trem(t), w.size()));
+espera_loco_dvs.free(t);
+/*ALCODEEND*/}
+
+double chamar_loco_dvs()
+{/*ALCODESTART::1802020000205*/
+// chamada no sel_acoplar_loco, com as licenças de saída já pegas: a loco entra na railwayTrack203,
+// DIST_LOCO_CABECA a oeste da cauda, e recua até encostar na loco do MNB (acoplar_loco_dvs)
+Agent loco = loco_cabeca_dvs;
+loco_cabeca_dvs = null;
+double comp = 25;
+try { comp = ((Trem) loco).getLength(METER); } catch (Exception e) {}
+double cauda = offset_cauda_dvs(trem_em_manobra);
+if (cauda < 0) { error("chamar_loco_dvs: cauda de " + texto_trem(trem_em_manobra) + " fora da railwayTrack203"); return; }
+// a frente da loco fica no offset do TrainEnter e o corpo vai para trás (para o lado do trem)
+loco_dvs_offset_enter = Math.min(cauda + DIST_LOCO_CABECA + comp, main().railwayTrack203.length(METER) - 1);
+loco_dvs_offset_alvo  = cauda;
+entrada_loco_dvs.take(loco);
+/*ALCODEEND*/}

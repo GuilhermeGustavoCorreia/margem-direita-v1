@@ -264,3 +264,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-248**: Saída das DVs evita as linhas 04/06/08 do ISN
 - **ALT-249**: Tgrao não recebe trem novo enquanto o anterior encosta
 - **ALT-250**: troca de locos do ISN não consome o `rp_locoRumo`
+- **ALT-251**: Trem de 82 formado nas DVs ganha uma loco da ferrovia na cabeça (lado Valongo)

@@ -2878,3 +2878,17 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Problema:** rodada de 01/12 (22:52) travou sem erro em 17:19 de 03/01 (65,3 h, 9,1% das 720 h). Cada loco Rumo da troca pegava 1 unidade de `rp_locoRumo` no `usar_loco_rumo` e nunca soltava, porque o agente da loco acopla no trem MRS. 5 trocas consumiram 9 unidades; a troca do M60 (10:55) pegou a 10ª e a 2ª loco (29577) ficou presa. A troca não terminou, as faixas `isn_linha04_e/f` ficaram bloqueadas (M80 parado na linha 06) e os alívios Rumo do PST (MNB45, CoperXXI, 19:15) travaram no mesmo pool. CoperXXI, MoegaoTerra e MoegaoMar ficaram com 41 vazios parados.
 - **O que:** GestorDeISN sem o Seize `usar_loco_rumo`: `entrada_loco_rumo` → `loco_rumo_enter`. A quantidade de locos continua limitada pelo Wait `locomotivasRumo`. Alívios não mudam.
 - **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Connectors.xml`, `docs/gestores.md`
+
+## ALT-251 — dvs-loco-cabeca-trem-formado
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **Pedido:** o trem de 82 formado nas DVs sai com mais uma loco na cabeça (lado Valongo), da ferrovia do 1º vagão.
+- **O que:** GestorDeDVs:
+  - `sel_acao.outF` → `sel_precisa_loco` (`precisa_loco_cabeca`: `formando` e ≥ 82 vagões). Não → `liberar_antes_saida` como antes. Sim → Wait `espera_loco_dvs` (parado no ponto) → `liberar_antes_saida`.
+  - Evento `ev_verificar_loco_dvs` (1 min) → `verificar_loco_dvs`: tira uma loco do Wait da ferrovia (`locomotivasRumo/MRS/VLI`), guarda em `loco_cabeca_dvs` e solta o trem. A loco é reservada antes das licenças de saída. Sem Wait da ferrovia ou sem espaço na `railwayTrack203` a oeste da cauda: aviso `sem_loco_cabeca`/`sem_espaco_loco_cabeca` e o trem sai só com a loco do MNB.
+  - `ocupar_val_via2_saida` → `sel_acoplar_loco` (`loco_cabeca_dvs != null`; `onExitTrue` → `chamar_loco_dvs`). A loco entra na `railwayTrack203` (`entrada_loco_dvs` → `loco_dvs_enter`), `DIST_LOCO_CABECA` (50 m) a oeste da cauda, recua (`loco_dvs_ir`, `VELOCIDADE_DV`, `out` e `outHit`) e acopla (`acoplar_loco_dvs`) → `ir_saida`.
+  - `trainDecouple3` sem mudança: as 2 locos ficam no fim e vão para o `devolverLocomotiva`.
+- **Novos:** variáveis `loco_cabeca_dvs`, `loco_dvs_offset_enter`, `loco_dvs_offset_alvo`, `DIST_LOCO_CABECA`; funções `precisa_loco_cabeca`, `locos_da_ferrovia`, `offset_cauda_dvs`, `verificar_loco_dvs`, `chamar_loco_dvs`; evento `ev_verificar_loco_dvs`; logs `aguardando_loco_cabeca`, `loco_cabeca_reservada`, `loco_cabeca_saiu_do_gestor`, `loco_cabeca_enter`, `loco_cabeca_indo`, `acoplou_loco_cabeca`.
+- **Efeito colateral:** enquanto o trem espera loco, `trem_em_manobra` continua preenchido: não começa alívio novo e a `fila_dvs` cresce.
+- **A verificar:** sentido do TrainEnter/`loco_dvs_ir` na `railwayTrack203` (offset cresce para o Valongo; frente da loco no offset, corpo para o lado do trem) e se a cauda do trem de 82 fica inteira na `railwayTrack203` depois do ponto.
+- **Arquivos:** `_alp/Agents/GestorDeDVs/` (`EmbeddedObjects.xml`, `Connectors.xml`, `Variables.xml`, `AOC.GestorDeDVs.xml`, `Code/Functions.java`, `Code/Functions.xml`, `Code/Events.java`, `Code/Events.xml`), `docs/gestores.md`
