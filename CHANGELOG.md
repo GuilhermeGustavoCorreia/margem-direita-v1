@@ -2930,3 +2930,14 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Status:** aplicada, em teste
 - **O que:** no painel do PST, `ind_bgRed_linhaNN` fica verde (`COR_FUNDO_ALIVIO`) quando o terminal está em alívio (fora de `terminais_pst`, vale também para o alívio com loco própria do TEC), vermelho (`COR_FUNDO_OVERLOAD`, a cor do desenho) com overload ≥ 100% esperando, e invisível abaixo disso.
 - **Arquivos:** `_alp/Agents/GestorDeAlivios/Code/Functions.java`, `_alp/Agents/GestorDeAlivios/Variables.xml`, `docs/gestores.md`
+
+## ALT-257 — dvs-a-caminho-e-saida-com-82
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 02/12 14:05 (71,5 h, 9,9% das 720 h): DVs travaram em 17:06 de 01/01 com 92 rumo/grão. `quantos_vagoes_cabem` só contava o que estava parado nas linhas: a costaLeite consultou às 13:40 (traz 24) e às 14:33, com os 24 ainda a caminho, recebeu de novo "falta 42" (traz 20). 40 + 24 + 20 + 8 = 92; com mais de 82 o `formando` (soma exata) nunca mais vale.
+- **O que:**
+  - **A caminho:** `GestorDeAlivios.colocar_terminal_em_alivio_pst` chama `gestorDeDVs.reservar_a_caminho(terminal, quantidade)`; `chegar_nas_dvs` chama `liberar_a_caminho(trem)` (reserva mais antiga do `trem.origem`). Lista `reservas_a_caminho` ({origem, tipo, vagões}). Em `quantos_vagoes_cabem`, acumulado = linhas + `a_caminho_do_tipo`, livre do tipo desconta `total_a_caminho()`, e o líder também conta o que está a caminho. O `formando` continua olhando só as linhas.
+  - **Saída com 82:** `formando` passa a valer com acumulado + vagões **≥** 82. `sel_formando` volta ao ponto só com ≤ 82; passando de 82, vai ao `deixar_lote`, que corta a sobra (`n_vagoes_deixar` = vagões − 82, primeiros carros = lote acoplado) e a deixa na mesma linha; o trem volta ao ponto com 82 e sai.
+  - **Destravar:** com ≥ 82 do tipo nas linhas e nada a caminho, `quantos_vagoes_cabem` libera os vazios do terminal (o MNB acopla, deixa a sobra e parte com 82).
+- **Logs:** `reservou_a_caminho`, `liberou_a_caminho`; `consulta_cabem` mostra `a_caminho`.
+- **Arquivos:** `_alp/Agents/GestorDeDVs/` (`Code/Functions.java`, `Code/Functions.xml`, `Variables.xml`, `EmbeddedObjects.xml`), `_alp/Agents/GestorDeAlivios/Code/Functions.java`, `docs/gestores.md`

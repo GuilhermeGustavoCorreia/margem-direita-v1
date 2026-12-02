@@ -3877,7 +3877,8 @@ finalizar_manobra((Trem) train);]]></Code>
 			<Parameter>
 				<Name><![CDATA[condition]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[formando]]></Code>
+					<Code><![CDATA[// formando: volta ao ponto para acoplar o proximo lote ou sair; passou de 82: deixar_lote corta a sobra
+formando && main().getNumeroDeVagoes((Trem) agent) <= TAMANHO_TREM_FORMADO]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>

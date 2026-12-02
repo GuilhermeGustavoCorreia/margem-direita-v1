@@ -13,21 +13,28 @@ int quantos_vagoes_cabem(ITerminalMoega terminal)
 String ferrovia = terminal.getFerrovia();
 String segmento = terminal.getSegmento();
 
-int acumulado = acumulado_do_tipo(ferrovia, segmento);
-int falta     = TAMANHO_TREM_FORMADO - acumulado;
-int vazios    = terminal.get_quantidade_vazios();
-int livre     = espaco_livre_tipo(ferrovia, segmento);
+// acumulado = parado nas linhas + alivios ja decididos que ainda nao chegaram (a_caminho)
+int nas_linhas = acumulado_do_tipo(ferrovia, segmento);
+int vindo      = a_caminho_do_tipo(ferrovia, segmento);
+int acumulado  = nas_linhas + vindo;
+int falta      = TAMANHO_TREM_FORMADO - acumulado;
+int vazios     = terminal.get_quantidade_vazios();
+// o que esta a caminho (de qualquer tipo) ja tem lugar prometido
+int livre      = Math.max(0, espaco_livre_tipo(ferrovia, segmento) - total_a_caminho());
 
 // reserva: tipo com mais vagoes acumulados que este (null = sem lider)
 Trem lider = lote_do_lider(ferrovia, segmento, acumulado);
 int falta_lider = 0, sobra_lider = 0;
 if (lider != null) {
-    falta_lider = TAMANHO_TREM_FORMADO - acumulado_do_tipo(lider.getFerrovia(), lider.getSegmento());
+    falta_lider = TAMANHO_TREM_FORMADO - acumulado_do_tipo(lider.getFerrovia(), lider.getSegmento())
+                - a_caminho_do_tipo(lider.getFerrovia(), lider.getSegmento());
     sobra_lider = espaco_lider_apos(ferrovia, segmento, vazios, lider.getFerrovia(), lider.getSegmento());
 }
 
 int retorno;
-if (falta <= 0)                                   retorno = 0;
+// tipo ja passou de 82 nas linhas e nada dele a caminho: o proximo MNB acopla, deixa a sobra e parte com 82
+if (nas_linhas >= TAMANHO_TREM_FORMADO && vindo == 0) retorno = vazios;
+else if (falta <= 0)                              retorno = 0;
 else if (vazios >= falta)                         retorno = falta;
 else if (vazios > livre)                          retorno = 0;
 else if (lider != null && sobra_lider < falta_lider) retorno = 0;
@@ -35,8 +42,8 @@ else                                              retorno = vazios;
 
 if (trace_dvs && (retorno > 0 || ((int) time()) % 60 == 0)) {
     String txt_lider = (lider == null) ? "-" : String.format("%s/%s falta=%d sobra=%d", lider.getFerrovia(), lider.getSegmento(), falta_lider, sobra_lider);
-    Log.info("GesDVs", "consulta_cabem", String.format("%s | tipo=%s/%s | acumulado=%d | falta=%d | vazios=%d | livre=%d | livre_tipo=%d | lider=%s | retorno=%d",
-        ((Agent) terminal).getName(), ferrovia, segmento, acumulado, falta, vazios, espaco_livre(), livre, txt_lider, retorno));
+    Log.info("GesDVs", "consulta_cabem", String.format("%s | tipo=%s/%s | acumulado=%d (a_caminho=%d) | falta=%d | vazios=%d | livre=%d | livre_tipo=%d | lider=%s | retorno=%d",
+        ((Agent) terminal).getName(), ferrovia, segmento, acumulado, vindo, falta, vazios, espaco_livre(), livre, txt_lider, retorno));
     log_estado();
 }
 
@@ -159,8 +166,9 @@ linha_destino   = null;
 
 Vagao v = trem.getPrimeiroVagao();
 int acumulado = (v == null) ? 0 : acumulado_do_tipo(v.ferrovia, v.segmento);
+// fecha 82 com o que ja esta nas linhas; passando de 82, deixa a sobra na ultima linha acoplada
 formando = !segue_direto(trem) && acumulado > 0
-        && acumulado + main().getNumeroDeVagoes(trem) == TAMANHO_TREM_FORMADO;
+        && acumulado + main().getNumeroDeVagoes(trem) >= TAMANHO_TREM_FORMADO;
 
 if (trace_dvs) {
     Log.info("GesDVs", "comecou_manobra", texto_trem(trem) + " | livre=" + espaco_livre()
@@ -312,6 +320,8 @@ atualizar_indicadores();
 int n_vagoes_deixar(Trem trem)
 {/*ALCODESTART::1797340000012*/
 // primeiros vagoes (lado da Ponta da Praia) que ficam na linha
+// formando com mais de 82: fica so a sobra (o lote acoplado e o primeiro do trem) e o trem sai com 82
+if (formando) return Math.max(0, main().getNumeroDeVagoes(trem) - TAMANHO_TREM_FORMADO);
 return Math.min(get_capacidade(linha_destino), main().getNumeroDeVagoes(trem));
 /*ALCODEEND*/}
 
@@ -366,7 +376,7 @@ int maior = acumulado;
 for (String l : linhas) {
     Trem lote = get_lote(l);
     if (lote == null || lote_do_tipo(lote, ferrovia, segmento)) continue;
-    int acum = acumulado_do_tipo(lote.getFerrovia(), lote.getSegmento());
+    int acum = acumulado_do_tipo(lote.getFerrovia(), lote.getSegmento()) + a_caminho_do_tipo(lote.getFerrovia(), lote.getSegmento());
     if (acum > maior) { maior = acum; lider = lote; }
 }
 return lider;
@@ -404,6 +414,7 @@ return espaco;
 double chegar_nas_dvs(Trem trem)
 {/*ALCODESTART::1797400000501*/
 // entrada das DVs: um trem manobra por vez; quem chega com manobra em andamento espera parado na entrada
+liberar_a_caminho(trem);
 if (trem_em_manobra == null && fila_dvs.isEmpty()) {
     entrarNasDVs.take(trem);
     return;
@@ -517,3 +528,43 @@ for (int i = 0; i < lotes.length; i++) {
 }
 /*ALCODEEND*/}
 
+double reservar_a_caminho(ITerminalMoega terminal,int vagoes)
+{/*ALCODESTART::1802021600001*/
+// alivio do PST decidido: os vagoes contam como acumulado do tipo ate o MNB chegar nas DVs
+if (vagoes <= 0) return;
+String origem = ((Agent) terminal).getName();
+String tipo   = (terminal.getFerrovia() + "/" + terminal.getSegmento()).toLowerCase();
+reservas_a_caminho.add(new Object[] { origem, tipo, vagoes });
+Log.info("GesDVs", "reservou_a_caminho", String.format("%s | %s %d vgs | a caminho do tipo=%d | total a caminho=%d",
+	origem, tipo, vagoes, a_caminho_do_tipo(terminal.getFerrovia(), terminal.getSegmento()), total_a_caminho()));
+/*ALCODEEND*/}
+
+double liberar_a_caminho(Trem trem)
+{/*ALCODESTART::1802021600002*/
+// MNB chegou nas DVs: sai da reserva a mais antiga do terminal de origem
+if (trem == null || trem.origem == null) return;
+for (int i = 0; i < reservas_a_caminho.size(); i++) {
+	Object[] r = reservas_a_caminho.get(i);
+	if (trem.origem.equals(r[0])) {
+		reservas_a_caminho.remove(i);
+		Log.info("GesDVs", "liberou_a_caminho", String.format("%s | %s reservados=%d chegaram=%d | total a caminho=%d",
+			r[0], r[1], (int) r[2], main().getNumeroDeVagoes(trem), total_a_caminho()));
+		return;
+	}
+}
+/*ALCODEEND*/}
+
+int a_caminho_do_tipo(String ferrovia,String segmento)
+{/*ALCODESTART::1802021600003*/
+String tipo = (ferrovia + "/" + segmento).toLowerCase();
+int n = 0;
+for (Object[] r : reservas_a_caminho) if (tipo.equals(r[1])) n += (int) r[2];
+return n;
+/*ALCODEEND*/}
+
+int total_a_caminho()
+{/*ALCODESTART::1802021600004*/
+int n = 0;
+for (Object[] r : reservas_a_caminho) n += (int) r[2];
+return n;
+/*ALCODEEND*/}

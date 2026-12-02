@@ -482,6 +482,8 @@ Log.info("GesAlivios", "qtd_alivio", "" + ((Agent) terminal).getName()
     + (cabem_na_dv < vazios_no_terminal ? " (limitado pelas DVs)" : ""));
 
 terminal.set_quantidade_alivio(quantidade);
+// as DVs contam esses vagoes como acumulado do tipo ate o MNB chegar
+main().gestorDeDVs.reservar_a_caminho(terminal, quantidade);
 /*ALCODEEND*/}
 
 int quantos_vagoes_as_dvs_precisam(ITerminalMoega terminal)
