@@ -263,3 +263,4 @@ Detalhes no [`CHANGELOG.md`](CHANGELOG.md).
 - **ALT-247**: Condição do falta_loco pelas locos na cabeça do trem
 - **ALT-248**: Saída das DVs evita as linhas 04/06/08 do ISN
 - **ALT-249**: Tgrao não recebe trem novo enquanto o anterior encosta
+- **ALT-250**: troca de locos do ISN não consome o `rp_locoRumo`

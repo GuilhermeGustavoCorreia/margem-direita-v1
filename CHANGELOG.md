@@ -2871,3 +2871,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **O que:** `Tgrao.podeReceberNovoLote()` também exige `_trem_chegando == null`. A variável já existia: vira o trem no `comecar_encoste` e volta a `null` no `tirarLote` (1º lote deixado, quando os carregados passam a contar).
 - **Observação:** outros terminais podem ter a mesma janela entre sair da circulação e registrar os lotes; não alterados.
 - **Arquivos:** `_alp/Agents/Tgrao/Code/Functions.java`
+
+## ALT-250 — isn-troca-sem-pool-loco-rumo
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 01/12 (22:52) travou sem erro em 17:19 de 03/01 (65,3 h, 9,1% das 720 h). Cada loco Rumo da troca pegava 1 unidade de `rp_locoRumo` no `usar_loco_rumo` e nunca soltava, porque o agente da loco acopla no trem MRS. 5 trocas consumiram 9 unidades; a troca do M60 (10:55) pegou a 10ª e a 2ª loco (29577) ficou presa. A troca não terminou, as faixas `isn_linha04_e/f` ficaram bloqueadas (M80 parado na linha 06) e os alívios Rumo do PST (MNB45, CoperXXI, 19:15) travaram no mesmo pool. CoperXXI, MoegaoTerra e MoegaoMar ficaram com 41 vazios parados.
+- **O que:** GestorDeISN sem o Seize `usar_loco_rumo`: `entrada_loco_rumo` → `loco_rumo_enter`. A quantidade de locos continua limitada pelo Wait `locomotivasRumo`. Alívios não mudam.
+- **Arquivos:** `_alp/Agents/GestorDeISN/EmbeddedObjects.xml`, `_alp/Agents/GestorDeISN/Connectors.xml`, `docs/gestores.md`
