@@ -908,3 +908,54 @@ return terminal == main().coperXI || terminal == main().coperXXI || terminal == 
     || terminal == main().moegaoMar || terminal == main().moegaoTerra;
 /*ALCODEEND*/}
 
+double atualizar_indicadores()
+{/*ALCODESTART::1802021500001*/
+// painel do PST: os 8 terminais ordenados pelo overload (maior em cima).
+// Overload em %, fundo vermelho com overload >= 100%, tempo (hh:mm) desde que chegou a 100%.
+ITerminalMoega[] terminais = { main().coperXI, main().moegaoTerra, main().costaLeite, main().tgrao,
+                               main().coperXXI, main().moegaoMar, main().tec, main().tecAcucar };
+ShapeText[] nome     = { ind_pst_terminal_linha01, ind_pst_terminal_linha02, ind_pst_terminal_linha03, ind_pst_terminal_linha04,
+                         ind_pst_terminal_linha05, ind_pst_terminal_linha06, ind_pst_terminal_linha07, ind_pst_terminal_linha08 };
+ShapeText[] ferrovia = { ind_pst_ferrovia_linha01, ind_pst_ferrovia_linha02, ind_pst_ferrovia_linha03, ind_pst_ferrovia_linha04,
+                         ind_pst_ferrovia_linha05, ind_pst_ferrovia_linha06, ind_pst_ferrovia_linha07, ind_pst_ferrovia_linha08 };
+ShapeText[] segmento = { ind_pst_segmento_linha01, ind_pst_segmento_linha02, ind_pst_segmento_linha03, ind_pst_segmento_linha04,
+                         ind_pst_segmento_linha05, ind_pst_segmento_linha06, ind_pst_segmento_linha07, ind_pst_segmento_linha08 };
+ShapeText[] vazios   = { ind_pst_vazios_linha01, ind_pst_vazios_linha02, ind_pst_vazios_linha03, ind_pst_vazios_linha04,
+                         ind_pst_vazios_linha05, ind_pst_vazios_linha06, ind_pst_vazios_linha07, ind_pst_vazios_linha08 };
+ShapeText[] overload = { ind_pst_overload_linha01, ind_pst_overload_linha02, ind_pst_overload_linha03, ind_pst_overload_linha04,
+                         ind_pst_overload_linha05, ind_pst_overload_linha06, ind_pst_overload_linha07, ind_pst_overload_linha08 };
+ShapeText[] tempo    = { ind_pst_tempo_linha01, ind_pst_tempo_linha02, ind_pst_tempo_linha03, ind_pst_tempo_linha04,
+                         ind_pst_tempo_linha05, ind_pst_tempo_linha06, ind_pst_tempo_linha07, ind_pst_tempo_linha08 };
+ShapeRectangle[] fundo = { ind_bgRed_linha01, ind_bgRed_linha02, ind_bgRed_linha03, ind_bgRed_linha04,
+                           ind_bgRed_linha05, ind_bgRed_linha06, ind_bgRed_linha07, ind_bgRed_linha08 };
+
+double agora = time(HOUR);
+List<ITerminalMoega> lista = new ArrayList<ITerminalMoega>();
+for (ITerminalMoega t : terminais) {
+	String n = ((Agent) t).getName();
+	// relógio do overload: começa quando chega a 100% e zera quando cai abaixo
+	if (t.getOverloadVazios() >= 1) { if (!inicio_overload_pst.containsKey(n)) inicio_overload_pst.put(n, agora); }
+	else inicio_overload_pst.remove(n);
+	lista.add(t);
+}
+lista.sort((a, b) -> Float.compare(b.getOverloadVazios(), a.getOverloadVazios()));
+
+for (int i = 0; i < nome.length; i++) {
+	ITerminalMoega t = lista.get(i);
+	String n   = ((Agent) t).getName();
+	float  o   = t.getOverloadVazios();
+	String fer = t.getFerrovia(), seg = t.getSegmento();
+	nome[i].setText(n);
+	ferrovia[i].setText(fer == null || fer.isEmpty() ? "--" : fer);
+	segmento[i].setText(seg == null || seg.isEmpty() ? "--" : seg);
+	vazios[i].setText(String.valueOf(t.get_quantidade_vazios()));
+	overload[i].setText(String.format("%.0f%%", o * 100));
+	Double ini = inicio_overload_pst.get(n);
+	if (ini == null) tempo[i].setText("--");
+	else {
+		int min = (int) Math.floor((agora - ini) * 60);
+		tempo[i].setText(String.format("%02d:%02d", min / 60, min % 60));
+	}
+	fundo[i].setVisible(o >= 1);
+}
+/*ALCODEEND*/}

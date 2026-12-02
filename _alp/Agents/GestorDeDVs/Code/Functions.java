@@ -319,7 +319,14 @@ double log_saida(Trem trem)
 {/*ALCODESTART::1797340000013*/
 int vagoes = main().getNumeroDeVagoes(trem);
 String evento = vagoes >= TAMANHO_TREM_FORMADO ? "saida_82" : (vagoes == 0 ? "saida_loco" : "saida");
-Log.info("GesDVs", evento, texto_trem(trem) + " -> circ_pos_fim_placa_2");
+// contadores: formado nas DVs, passou direto (82 ou celulose) ou saiu incompleto (sem_linha)
+String tipo = "";
+if (formando && trem == trem_em_manobra && vagoes >= TAMANHO_TREM_FORMADO) { trens_formados++;    tipo = "formado"; }
+else if (segue_direto(trem))                                                { trens_diretos++;     tipo = "direto"; }
+else if (vagoes > 0)                                                        { trens_incompletos++; tipo = "incompleto"; }
+Log.info("GesDVs", evento, texto_trem(trem) + " -> circ_pos_fim_placa_2"
+	+ (tipo.isEmpty() ? "" : " | " + tipo)
+	+ String.format(" | formados=%d diretos=%d incompletos=%d", trens_formados, trens_diretos, trens_incompletos));
 /*ALCODEEND*/}
 
 double finalizar_manobra(Trem trem)

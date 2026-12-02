@@ -14,6 +14,8 @@ void atualizar_analises()
 analisar_pst();
 analisar_pmc();
 analisar_pcx();
+// painel do PST (tabela ordenada pelo overload)
+atualizar_indicadores();
 // 2º lote do ADM: promove quando o terminal libera (descarga e alívio)
 main().adm.tentar_promover_segundo_lote();
 // T39: vagão parado por falta de espaço nas linhas de vazios

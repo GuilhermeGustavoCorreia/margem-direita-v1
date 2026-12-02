@@ -837,4 +837,21 @@
 		</Parameter>
 		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
+	<Function AccessType="default" StaticFunction="false">
+		<ReturnModificator>VOID</ReturnModificator>
+		<ReturnType>double</ReturnType>
+		<Id>1802021500001</Id>
+		<Name><![CDATA[atualizar_indicadores]]></Name>
+		<Description><![CDATA[Painel do PST: 8 terminais ordenados pelo overload (%), fundo vermelho >= 100%, tempo hh:mm]]></Description>
+		<X>650</X>
+		<Y>950</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Body xmlns:al="http://anylogic.com"/>
+	</Function>
 </Functions>

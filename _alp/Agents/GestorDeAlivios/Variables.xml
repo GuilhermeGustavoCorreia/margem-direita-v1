@@ -674,4 +674,26 @@
 			</CollectionInitializer>
 		</Properties>
 	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1802021500002</Id>
+		<Name><![CDATA[inicio_overload_pst]]></Name>
+		<X>650</X>
+		<Y>980</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[HashMap<String,Double>]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[new HashMap<String,Double>()]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
 </Variables>

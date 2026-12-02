@@ -2911,3 +2911,16 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Novos (Moegões):** variáveis `quantidade_alivio`, `qt_vgs_inicio_alivio`, `_peca_linha`, `_peca_vagoes`, `_ultima_linha_engatada`; funções `proxima_peca`, `guardar_peca`, `cauda_no_ponto`, `distancia_peca_moega`, `get_vgs_trazidos_alivio`, `ainda_tem_lote_vazios`; 16 blocos copiados do CoperXXI (sem os `log_analise`).
 - **A verificar:** sentido das manobras de corte nos Moegões (`mover_peca_moega` recua para o `pos_Valongo`; `distancia_peca_moega` supõe offset crescendo da moega para o encoste; `mover_peca_a/b` com `sentidoPontaDaPraia = false`) e se a cauda do lote b fica no `_moegao*_lote_a` (lote b em outra track).
 - **Arquivos:** `_alp/Agents/GestorDeAlivios/Code/*`, `_alp/Agents/MoegaoMar/*`, `_alp/Agents/MoegaoTerra/*`, `docs/gestores.md`
+
+## ALT-254 — dvs-contador-trens
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **O que:** GestorDeDVs ganha `trens_formados` (`formando` e ≥ 82: montado nas DVs), `trens_diretos` (`segue_direto`: chegou com 82 ou celulose) e `trens_incompletos` (saiu com menos de 82, `sem_linha`). Somados no `log_saida` (`ir_saida.onEnter`); o log de saída mostra o tipo e os três totais.
+- **Observação:** reaplicada; o primeiro commit desta ALT foi perdido num `push --force`.
+- **Arquivos:** `_alp/Agents/GestorDeDVs/Code/Functions.java`, `_alp/Agents/GestorDeDVs/Variables.xml`, `docs/gestores.md`
+
+## ALT-255 — alivios-painel-pst
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **O que:** GestorDeAlivios ganha `atualizar_indicadores()`, chamada no evento `atualizar_analises` (1 s) depois das análises. Tabela "Gestor de Alívios - PST": linhas 01..08 com os 8 terminais do PST (lista fixa) ordenados pelo overload, maior em cima. `ind_pst_terminal/ferrovia/segmento/vazios/overload/tempo_linhaNN`: overload em % (`getOverloadVazios() × 100`), vazios = `get_quantidade_vazios()`, tempo `hh:mm` desde que o overload chegou a 100% (`--` abaixo; variável `inicio_overload_pst`). `ind_bgRed_linhaNN` visível com overload ≥ 100%.
+- **Arquivos:** `_alp/Agents/GestorDeAlivios/Code/Events.java`, `_alp/Agents/GestorDeAlivios/Code/Functions.java`, `_alp/Agents/GestorDeAlivios/Code/Functions.xml`, `_alp/Agents/GestorDeAlivios/Variables.xml`, `docs/gestores.md`
