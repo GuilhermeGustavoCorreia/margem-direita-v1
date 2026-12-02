@@ -27,8 +27,10 @@ alivioVazios.take(agent);
 
 boolean podeReceberNovoLote()
 {/*ALCODESTART::1787242590653*/
-// ainda há carregados ou vazios (esperando alívio ou em alívio) no terminal
-return _getVagoesCarregados() == 0 && _getVagoesVazios() == 0;
+// ainda há carregados ou vazios (esperando alívio ou em alívio) no terminal,
+// ou um trem encostando: entre sair da circulação (comecar_encoste) e deixar o 1º lote (tirarLote)
+// os vagões dele ainda não contam no terminal
+return _getVagoesCarregados() == 0 && _getVagoesVazios() == 0 && _trem_chegando == null;
 /*ALCODEEND*/}
 
 PositionOnTrack get_pos_alivio()

@@ -2863,3 +2863,11 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Rodada:** trocas funcionando (M64 trocou e chegou ao TES; M90 para MoegaoTerra passou pela linha 04 sem troca e saiu pela 04_e/04_f).
 - **Pendência antiga mantida:** saída das DVs pela linha 02 com trem estacionado nela.
 - **Arquivos:** `_alp/Agents/GestorDeDVs/Code/Functions.java`
+
+## ALT-249 — tgrao-pode-receber-trem-encostando
+- **Data:** 2026-12-01
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 01/12 parou em 22:16 de 01/01 (22,27 h, 3,1% das 720 h): `tgrao.encostar_linhaMar.outHit: it has no connections`. O Y76 (31193) entrou no Tgrao às 20:46 (`comecar_encoste`); às 20:47 a Chegadas viu o Tgrao vazio (os vagões do Y76 ainda não contavam no terminal e ele já tinha saído de `trens_em_circulacao`) e injetou o X16 (31315). Os 40 vazios do Y76 ficaram esperando alívio (DVs cheias, `livre=0`) e o X16 bateu neles na linha Mar às 22:15.
+- **O que:** `Tgrao.podeReceberNovoLote()` também exige `_trem_chegando == null`. A variável já existia: vira o trem no `comecar_encoste` e volta a `null` no `tirarLote` (1º lote deixado, quando os carregados passam a contar).
+- **Observação:** outros terminais podem ter a mesma janela entre sair da circulação e registrar os lotes; não alterados.
+- **Arquivos:** `_alp/Agents/Tgrao/Code/Functions.java`
