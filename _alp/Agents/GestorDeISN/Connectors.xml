@@ -1779,4 +1779,47 @@
 			</Point>
 		</Points>
 	</Connector>
+	<Connector>
+		<Id>1802021700001</Id>
+		<Name><![CDATA[conn_ir_cabeca_hit]]></Name>
+		<X>1460</X>
+		<Y>1700</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>margemdireitamodel</PackageName>
+			<ClassName>GestorDeISN</ClassName>
+			<ItemName>ir_cabeca</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.rail</PackageName>
+			<ClassName>TrainMoveTo</ClassName>
+			<ItemName>outHit</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>margemdireitamodel</PackageName>
+			<ClassName>GestorDeISN</ClassName>
+			<ItemName>acoplar_loco</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.rail</PackageName>
+			<ClassName>TrainCouple</ClassName>
+			<ItemName>in2</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>130</X>
+				<Y>-130</Y>
+			</Point>
+		</Points>
+	</Connector>
 </Connectors>

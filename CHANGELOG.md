@@ -2941,3 +2941,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
   - **Destravar:** com ≥ 82 do tipo nas linhas e nada a caminho, `quantos_vagoes_cabem` libera os vazios do terminal (o MNB acopla, deixa a sobra e parte com 82).
 - **Logs:** `reservou_a_caminho`, `liberou_a_caminho`; `consulta_cabem` mostra `a_caminho`.
 - **Arquivos:** `_alp/Agents/GestorDeDVs/` (`Code/Functions.java`, `Code/Functions.xml`, `Variables.xml`, `EmbeddedObjects.xml`), `_alp/Agents/GestorDeAlivios/Code/Functions.java`, `docs/gestores.md`
+
+## ALT-258 — isn-ir-cabeca-outhit
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **Problema:** rodada de 02/12 parou em 18:20 de 02/01 (42,3 h, 5,9% das 720 h): `root.gestorDeISN.ir_cabeca: Agent can't leave the port ir_cabeca.outHit: it has no connections`. Na troca do M76 (linha 04), a 2ª loco Rumo encostou na 1ª antes de chegar ao alvo e saiu pelo `outHit`, que não tinha conexão.
+- **O que:** conector `ir_cabeca.outHit → acoplar_loco.in2` (o `out` já ia para lá).
+- **Arquivos:** `_alp/Agents/GestorDeISN/Connectors.xml`
