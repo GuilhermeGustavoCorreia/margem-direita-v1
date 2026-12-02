@@ -36829,3 +36829,5 @@ erro: trem não tem nenhum vagão
 [23:28 - 03/01] INFO  GesDVs          estado                       DIR 41/41 rumo/grao | DV2 32/32 rumo/grao | DV3 19/28 rumo/grao | DV4 0/7 | livre=16
 [23:28 - 03/01] INFO  TES             fundo_05                     lote=39365 com 17 vazios
 [23:28 - 03/01] INFO  TES             descarga_04e5                vagao=39558 para a moega 04, fundo 5
+[23:28 - 03/01] INFO  Chegadas        csv                          1314 vagões no_modelo gravados no fim da rodada (71,48 h)
+[23:28 - 03/01] INFO  Chegadas        pedidos_pendentes            56 trens sem cauda_porteira e 2002 pedidos não criados gravados no fim da rodada (aguardando=2002, injetado=0) em C:\Users\cs404937\Desktop\projetos-digitais\anylogic\margem-direita\margem-direita-desktop\simulacao\output\trens_criados\trens_criados.csv
