@@ -286,3 +286,4 @@ try {
 	return (double) c.getClass().getMethod("getOffset", boolean.class).invoke(c, true);
 } catch (Exception e) { error("offset_cabeca_troca: " + e); return 0; }
 /*ALCODEEND*/}
+
