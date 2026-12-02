@@ -156,6 +156,7 @@ Ainda não desenvolvido. Requisitos já definidos:
 - Precisa informar o espaço livre, em vagões, por ferrovia.
   O GestorDeAlivios usa esse valor antes de aliviar o Tgrao (precisa ser mais de 40).
 - Loco da cabeça do trem formado (ALT-251): o trem que fecha 82 (`formando`) espera no ponto (`espera_loco_dvs`) uma loco da ferrovia do 1º vagão, reservada por `verificar_loco_dvs` (evento de 1 min) no Wait `locomotivasRumo/MRS/VLI` do GestorDeLocomotivas. Depois do `ocupar_val_via2_saida`, a loco entra na `railwayTrack203` a oeste da cauda, recua e acopla atrás da loco do MNB (lado Valongo). Segue direto e `sem_linha` não ganham loco. Na saída, o `trainDecouple3` corta as 2 locos e as devolve.
+- Painel (ALT-252): `atualizar_indicadores()` preenche `ind_<linha>_ferrovia`, `ind_<linha>_segmento` e `ind_<linha>_qtd` (vagões/capacidade) de DIR, DV2, DV3 e DV4; roda no On startup, no `colocar_lote` e no `limpar_lote`.
 
 ## GestorDeChegadas
 

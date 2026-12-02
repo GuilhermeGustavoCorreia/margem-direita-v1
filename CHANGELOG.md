@@ -2892,3 +2892,10 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Efeito colateral:** enquanto o trem espera loco, `trem_em_manobra` continua preenchido: não começa alívio novo e a `fila_dvs` cresce.
 - **A verificar:** sentido do TrainEnter/`loco_dvs_ir` na `railwayTrack203` (offset cresce para o Valongo; frente da loco no offset, corpo para o lado do trem) e se a cauda do trem de 82 fica inteira na `railwayTrack203` depois do ponto.
 - **Arquivos:** `_alp/Agents/GestorDeDVs/` (`EmbeddedObjects.xml`, `Connectors.xml`, `Variables.xml`, `AOC.GestorDeDVs.xml`, `Code/Functions.java`, `Code/Functions.xml`, `Code/Events.java`, `Code/Events.xml`), `docs/gestores.md`
+
+## ALT-252 — dvs-painel-indicadores
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **Pedido:** preencher os labels `ind_*` das DVs.
+- **O que:** GestorDeDVs ganha `atualizar_indicadores()`: para DIR, DV2, DV3 e DV4, `ind_<linha>_ferrovia` e `ind_<linha>_segmento` com o 1º vagão do lote (`--` com a linha vazia) e `ind_<linha>_qtd` com vagões/capacidade (ex.: `26/41`, `0/41` vazia). Chamada no fim do `colocar_lote` e do `limpar_lote` e no On startup do agente.
+- **Arquivos:** `_alp/Agents/GestorDeDVs/` (`AOC.GestorDeDVs.xml`, `Code/Functions.java`, `Code/Functions.xml`), `docs/gestores.md`

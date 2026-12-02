@@ -130,6 +130,7 @@ if (trace_dvs) {
         linha, main().getNumeroDeVagoes(lote), capacidade, texto_trem(lote)));
     log_estado();
 }
+atualizar_indicadores();
 /*ALCODEEND*/}
 
 double log_terminou_manobra(Trem trem)
@@ -305,6 +306,7 @@ switch (linha) {
 if (trace_dvs) {
     Log.info("GesDVs", "acoplou_lote", linha + " | trem agora: " + texto_trem(trem));
 }
+atualizar_indicadores();
 /*ALCODEEND*/}
 
 int n_vagoes_deixar(Trem trem)
@@ -489,4 +491,21 @@ if (cauda < 0) { error("chamar_loco_dvs: cauda de " + texto_trem(trem_em_manobra
 loco_dvs_offset_enter = Math.min(cauda + DIST_LOCO_CABECA + comp, main().railwayTrack203.length(METER) - 1);
 loco_dvs_offset_alvo  = cauda;
 entrada_loco_dvs.take(loco);
+/*ALCODEEND*/}
+
+double atualizar_indicadores()
+{/*ALCODESTART::1802020000401*/
+// painel das DVs: ferrovia, segmento e vagões/capacidade do lote de cada linha
+Trem[] lotes          = { lote_direita, lote_dv2, lote_dv3, lote_dv4 };
+int[] capacidades     = { CAPACIDADE_DIREITA, CAPACIDADE_DV2, CAPACIDADE_DV3, CAPACIDADE_DV4 };
+ShapeText[] ferrovia  = { ind_direita_ferrovia, ind_dv2_ferrovia, ind_dv3_ferrovia, ind_dv4_ferrovia };
+ShapeText[] segmento  = { ind_direita_segmento, ind_dv2_segmento, ind_dv3_segmento, ind_dv4_segmento };
+ShapeText[] qtd       = { ind_direita_qtd, ind_dv2_qtd, ind_dv3_qtd, ind_dv4_qtd };
+for (int i = 0; i < lotes.length; i++) {
+	Trem t = lotes[i];
+	Vagao v = (t == null) ? null : t.getPrimeiroVagao();
+	ferrovia[i].setText(v == null || v.ferrovia == null ? "--" : v.ferrovia);
+	segmento[i].setText(v == null || v.segmento == null ? "--" : v.segmento);
+	qtd[i].setText((t == null ? 0 : main().getNumeroDeVagoes(t)) + "/" + capacidades[i]);
+}
 /*ALCODEEND*/}

@@ -3,6 +3,7 @@
 	<Id>1787925154033</Id>
 	<Name><![CDATA[GestorDeDVs]]></Name>
 	<Folder>1784053155955</Folder>
+	<StartupCode><![CDATA[atualizar_indicadores();]]></StartupCode>
 	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1787925154038</Id>
