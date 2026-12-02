@@ -907,3 +907,4 @@ boolean faz_alivio_parcial(ITerminalMoega terminal)
 return terminal == main().coperXI || terminal == main().coperXXI || terminal == main().costaLeite
     || terminal == main().moegaoMar || terminal == main().moegaoTerra;
 /*ALCODEEND*/}
+

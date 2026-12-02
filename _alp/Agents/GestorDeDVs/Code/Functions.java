@@ -509,3 +509,4 @@ for (int i = 0; i < lotes.length; i++) {
 	qtd[i].setText((t == null ? 0 : main().getNumeroDeVagoes(t)) + "/" + capacidades[i]);
 }
 /*ALCODEEND*/}
+

@@ -430,3 +430,4 @@ boolean ainda_tem_lote_vazios()
 // ainda há lote de vazios parado em b, a ou moega? O alívio engata todos antes de cortar a sobra
 return lote_vazios_b != null || lote_vazios_a != null || lote_vazios_moega != null;
 /*ALCODEEND*/}
+

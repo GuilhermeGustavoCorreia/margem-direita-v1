@@ -6752,6 +6752,214 @@ if (senha.equals("FIPS123")) {
 							<QuantityColumn/>
 						</EmbeddedObject>
 					</RailStopline>
+					<RailStopline>
+						<Id>1796229833985</Id>
+						<Name><![CDATA[_moegaoMar_lote_a_aux_mnb]]></Name>
+						<X>1686</X>
+						<Y>637</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796229833988</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229833987</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>256.0</Offset>
+						<EmbeddedObject>
+							<Id>1796229833988</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229833987</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+					<RailStopline>
+						<Id>1796229987770</Id>
+						<Name><![CDATA[_moegaoMar_lote_b_aux_mnb]]></Name>
+						<X>1649</X>
+						<Y>413</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796229987773</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229987772</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>29.0</Offset>
+						<EmbeddedObject>
+							<Id>1796229987773</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229987772</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
 				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1783955849613" TargetId="1783955849711">
@@ -7012,6 +7220,214 @@ if (senha.equals("FIPS123")) {
 							<InitializationType>SPECIFIED_NUMBER</InitializationType>
 							<InitializationDatabaseTableQuery>
 								<Id>1793300808738</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+					<RailStopline>
+						<Id>1796229840204</Id>
+						<Name><![CDATA[_moegaoTerra_lote_a_aux_mnb]]></Name>
+						<X>1682</X>
+						<Y>638</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796229840207</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229840206</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>251.0</Offset>
+						<EmbeddedObject>
+							<Id>1796229840207</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229840206</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+					<RailStopline>
+						<Id>1796229990636</Id>
+						<Name><![CDATA[_moegaoTerra_lote_b_aux_mnb]]></Name>
+						<X>1646</X>
+						<Y>414</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796229990639</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229990638</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>24.0</Offset>
+						<EmbeddedObject>
+							<Id>1796229990639</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796229990638</Id>
 								<TableReference/>
 							</InitializationDatabaseTableQuery>
 							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
@@ -45617,8 +46033,8 @@ if (senha.equals("FIPS123")) {
 	<EmbeddedObjectPresentation>
 		<Id>1790107905279</Id>
 		<Name><![CDATA[gestorDeDVs_presentation]]></Name>
-		<X>420</X>
-		<Y>320</Y>
+		<X>-60</X>
+		<Y>-800</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
