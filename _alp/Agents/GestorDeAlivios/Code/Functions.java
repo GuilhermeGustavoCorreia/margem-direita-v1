@@ -486,9 +486,12 @@ terminal.set_quantidade_alivio(quantidade);
 
 int quantos_vagoes_as_dvs_precisam(ITerminalMoega terminal)
 {/*ALCODESTART::1791479898277*/
-int quantos_vagoes_cabem = main().gestorDeDVs.quantos_vagoes_cabem(terminal);
-
-return 4; //quantos_vagoes_cabem;
+// terminal com alívio parcial leva o que as DVs aceitam; sem alívio parcial (leva tudo) é tudo ou nada,
+// senão o tipo passa de 82 nas DVs e nunca forma o trem
+int cabem = main().gestorDeDVs.quantos_vagoes_cabem(terminal);
+if (faz_alivio_parcial(terminal)) return cabem;
+int leva = (terminal == main().tgrao) ? 40 : terminal.get_quantidade_vazios();
+return (leva > 0 && cabem >= leva) ? leva : 0;
 /*ALCODEEND*/}
 
 ResourcePool get_recurso_locomotiva_pst()
@@ -898,3 +901,9 @@ if (main().getNumeroDeVagoes(trem) <= LIMITE_VGS_INTERVALO_4000) return new Reso
 return mnb_pcx_faltando(trem);
 /*ALCODEEND*/}
 
+boolean faz_alivio_parcial(ITerminalMoega terminal)
+{/*ALCODESTART::1802021300001*/
+// terminais que engatam tudo e devolvem a sobra (quantidade_alivio); os outros levam todos os vazios
+return terminal == main().coperXI || terminal == main().coperXXI || terminal == main().costaLeite
+    || terminal == main().moegaoMar || terminal == main().moegaoTerra;
+/*ALCODEEND*/}

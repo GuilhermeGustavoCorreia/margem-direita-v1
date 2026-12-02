@@ -2899,3 +2899,15 @@ Convenção: cada alteração recebe um código `ALT-NNN-descricao`, vira um com
 - **Pedido:** preencher os labels `ind_*` das DVs.
 - **O que:** GestorDeDVs ganha `atualizar_indicadores()`: para DIR, DV2, DV3 e DV4, `ind_<linha>_ferrovia` e `ind_<linha>_segmento` com o 1º vagão do lote (`--` com a linha vazia) e `ind_<linha>_qtd` com vagões/capacidade (ex.: `26/41`, `0/41` vazia). Chamada no fim do `colocar_lote` e do `limpar_lote` e no On startup do agente.
 - **Arquivos:** `_alp/Agents/GestorDeDVs/` (`AOC.GestorDeDVs.xml`, `Code/Functions.java`, `Code/Functions.xml`), `docs/gestores.md`
+
+## ALT-253 — alivio-dvs-real-e-moegoes-parcial
+- **Data:** 2026-12-02
+- **Status:** aplicada, em teste
+- **Problema:** `GestorDeAlivios.quantos_vagoes_as_dvs_precisam` devolvia 4 fixo (`return 4; //quantos_vagoes_cabem;`). MoegaoMar e MoegaoTerra ignoravam a quantidade e levavam sempre 41; Tgrao (40), TEC e TEC_ACUCAR também levam tudo. Com o limite real das DVs, esses terminais passariam o tipo de 82 e as DVs travariam (como na rodada de 27/11).
+- **O que:**
+  - GestorDeAlivios: `quantos_vagoes_as_dvs_precisam` devolve `gestorDeDVs.quantos_vagoes_cabem(terminal)` para terminais com alívio parcial (`faz_alivio_parcial`: CoperXI, CoperXXI, CostaLeite, MoegaoMar, MoegaoTerra). Os outros são tudo ou nada: Tgrao 40 se `cabem >= 40`, TEC/TEC_ACUCAR todos os vazios se couberem; senão 0 e o terminal espera.
+  - MoegaoMar e MoegaoTerra: alívio parcial igual ao CoperXXI. `set_quantidade_alivio` grava `quantidade_alivio`; `iniciar_alivio` grava `qt_vgs_inicio_alivio`; depois de cada engate (`para_chegou_vazios`, `para_chegou_vazios1`, `para_moega_engatada`) o trem vai para `entrar_rmv_excesso` → `precisa_mais_vgs` (engata b → a → moega) → `para_fim_alivio` → `proxima_peca`, que corta a sobra moega → a → b (`mover_peca_*`, `cortar_peca`, `guardar_peca`). A peça volta a ser `lote_vazios_*` e entra no Hold `estoque_*` bloqueado. `tem_lote_a/b` entre o `ir_lote_*.outHit` e o `acoplar_*` (`lote_vazios_* != null`).
+  - Pontos da cauda dos lotes: cauda do lote b = `_moegao*_lote_a`, cauda do lote a = `_moegao*_moega` (no CoperXXI os `_aux_mnb` ficam nas mesmas posições que `_coperXXI_lote_a` e `_coperXII_moega`).
+- **Novos (Moegões):** variáveis `quantidade_alivio`, `qt_vgs_inicio_alivio`, `_peca_linha`, `_peca_vagoes`, `_ultima_linha_engatada`; funções `proxima_peca`, `guardar_peca`, `cauda_no_ponto`, `distancia_peca_moega`, `get_vgs_trazidos_alivio`, `ainda_tem_lote_vazios`; 16 blocos copiados do CoperXXI (sem os `log_analise`).
+- **A verificar:** sentido das manobras de corte nos Moegões (`mover_peca_moega` recua para o `pos_Valongo`; `distancia_peca_moega` supõe offset crescendo da moega para o encoste; `mover_peca_a/b` com `sentidoPontaDaPraia = false`) e se a cauda do lote b fica no `_moegao*_lote_a` (lote b em outra track).
+- **Arquivos:** `_alp/Agents/GestorDeAlivios/Code/*`, `_alp/Agents/MoegaoMar/*`, `_alp/Agents/MoegaoTerra/*`, `docs/gestores.md`

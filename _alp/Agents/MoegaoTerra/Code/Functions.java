@@ -90,8 +90,9 @@ return new ArrayList<Faixa>();
 
 double set_quantidade_alivio(int qt_quantidade)
 {/*ALCODESTART::1793300679236*/
-// ALT-003: provisório — alívio do CoperXXI ainda é próprio (leva tudo das linhas a e b)
-Log.info("MoegaoTerra", "qtd_alivio_recebida", String.format(java.util.Locale.ROOT, "t=%.1f pedido=%d vazios=%d (o alívio ainda engata todos)", time(), qt_quantidade, get_quantidade_vazios()));
+// quantos vagões o alívio leva; a sobra volta para as linhas (proxima_peca)
+quantidade_alivio = qt_quantidade;
+Log.info("MoegaoTerra", "qtd_alivio_recebida", String.format(java.util.Locale.ROOT, "t=%.1f pedido=%d vazios=%d", time(), qt_quantidade, get_quantidade_vazios()));
 /*ALCODEEND*/}
 
 int get_quantidade_vazios()
@@ -335,3 +336,97 @@ for (Agent c : new Agent[] { t.getCar(0), t.getCar(t.size() - 1) }) {
 return false;
 /*ALCODEEND*/}
 
+double proxima_peca(Trem trem)
+{/*ALCODESTART::1802021200059*/
+// deixa a sobra do alívio peça a peça, do rabo (lado da moega) para a frente: moega -> a -> b.
+// A cauda do trem é o lado da moega; cada peça é cortada com cortar_peca (primeiros carros).
+int sobra = get_vgs_trazidos_alivio(trem) - quantidade_alivio;
+if (sobra <= 0) {
+	fim_alivio.take(trem);
+} else if (sobra > CAPACIDADE_LOTE_B + CAPACIDADE_LOTE_A) {
+	// moega: peça de sobra - 35, do ponto da moega para o lado do encoste
+	_peca_linha  = "moega";
+	_peca_vagoes = sobra - CAPACIDADE_LOTE_B - CAPACIDADE_LOTE_A;
+	// a cauda vai até moega + peça: a peça começa no ponto da moega e o lote em descarga completa a partir dela
+	if (distancia_peca_moega(trem) < 0.5) entrar_cortar_peca.take(trem);
+	else                                  entrar_mover_moega.take(trem);
+} else if (sobra > CAPACIDADE_LOTE_B) {
+	// a: cauda no _moegaoTerra_moega (cauda do lote a)
+	_peca_linha  = "a";
+	_peca_vagoes = sobra - CAPACIDADE_LOTE_B;
+	// lote a foi o último engatado: a cauda do trem é a cauda do próprio lote, já no lugar
+	if ("a".equals(_ultima_linha_engatada) || cauda_no_ponto(trem, main()._moegaoTerra_moega)) entrar_cortar_peca.take(trem);
+	else                                                                                               entrar_mover_a.take(trem);
+} else {
+	// b: cauda no _moegaoTerra_lote_a (cauda do lote b)
+	_peca_linha  = "b";
+	_peca_vagoes = sobra;
+	// lote b foi o único engatado: a cauda do trem é a cauda do próprio lote, já no lugar
+	if ("b".equals(_ultima_linha_engatada) || cauda_no_ponto(trem, main()._moegaoTerra_lote_a)) entrar_cortar_peca.take(trem);
+	else                                                                                               entrar_mover_b.take(trem);
+}
+if (sobra > 0)
+	Log.info("MoegaoTerra", "proxima_peca", String.format("trem=%d sobra=%d -> %d vgs no lote %s (pedido=%d)",
+		trem.getId(), sobra, _peca_vagoes, _peca_linha, quantidade_alivio));
+/*ALCODEEND*/}
+
+double guardar_peca(Trem lote)
+{/*ALCODESTART::1802021200060*/
+// peça da sobra cortada: vira o lote de vazios da linha e entra no estoque (Wait) dela
+lote.tipoDeLote = "coperXII_vazios_" + _peca_linha;
+if ("b".equals(_peca_linha))      { lote_vazios_b = lote;     estoque_b.block();     entrar_estoque_b.take(lote); }
+else if ("a".equals(_peca_linha)) { lote_vazios_a = lote;     estoque_a.block();     entrar_estoque_a.take(lote); }
+else                              { lote_vazios_moega = lote; estoque_moega.block(); entrar_estoque_moega.take(lote); }
+Log.info("MoegaoTerra", "peca_guardada", String.format("trem=%d %d vgs no lote %s | b=%d a=%d moega=%d",
+	lote.getId(), lote.getNumeroDeVagoes(), _peca_linha,
+	CAPACIDADE_LOTE_B - get_espaco_linha("b"), CAPACIDADE_LOTE_A - get_espaco_linha("a"), get_capacidade_moega() - get_espaco_linha("moega")));
+/*ALCODEEND*/}
+
+boolean cauda_no_ponto(Trem trem,PositionOnTrack ponto)
+{/*ALCODESTART::1802021200061*/
+// a cauda do trem (primeiro carro, lado da moega) já está no ponto? Evita um TrainMoveTo de distância 0
+try {
+	Agent carro = trem.getFirst();
+	java.lang.reflect.Method getTrack  = carro.getClass().getMethod("getTrack", boolean.class);
+	java.lang.reflect.Method getOffset = carro.getClass().getMethod("getOffset", boolean.class);
+	double p = ponto.getOffset(METER);
+	for (boolean frente : new boolean[] { true, false }) {
+		if ((RailwayTrack) getTrack.invoke(carro, frente) == ponto.getTrack()
+			&& Math.abs((double) getOffset.invoke(carro, frente) - p) < 0.5) return true;
+	}
+} catch (Exception e) {
+	Log.warn("MoegaoTerra", "cauda_no_ponto", "nao leu a posicao do trem: " + e);
+}
+return false;
+/*ALCODEEND*/}
+
+double distancia_peca_moega(Trem trem)
+{/*ALCODESTART::1802021200062*/
+// quanto o trem anda de ré (para o Valongo) até a cauda (primeiro carro, lado do encoste) ficar em
+// _moegaoTerra_moega + comprimento da peça. Assim a peça da moega começa sempre no ponto da moega.
+try {
+	double alvo = main()._moegaoTerra_moega.getOffset(METER);
+	for (int i = 0; i < _peca_vagoes; i++) alvo += trem.getCar(i).getLength();
+	Agent cauda = trem.getFirst();
+	java.lang.reflect.Method getOffset = cauda.getClass().getMethod("getOffset", boolean.class);
+	double fim = Math.max((double) getOffset.invoke(cauda, true), (double) getOffset.invoke(cauda, false));
+	double d = fim - alvo;
+	Log.info("MoegaoTerra", "distancia_peca_moega", String.format("trem=%d cauda=%.1f alvo=%.1f distancia=%.1f", trem.getId(), fim, alvo, d));
+	return Math.max(0, d);
+} catch (Exception e) {
+	Log.warn("MoegaoTerra", "distancia_peca_moega", "nao leu a posicao do trem: " + e);
+	return 0;
+}
+/*ALCODEEND*/}
+
+int get_vgs_trazidos_alivio(Trem trem)
+{/*ALCODESTART::1802021200063*/
+// vagões que a loco já engatou neste alívio
+return trem.getNumeroDeVagoes() - qt_vgs_inicio_alivio;
+/*ALCODEEND*/}
+
+boolean ainda_tem_lote_vazios()
+{/*ALCODESTART::1802021200064*/
+// ainda há lote de vazios parado em b, a ou moega? O alívio engata todos antes de cortar a sobra
+return lote_vazios_b != null || lote_vazios_a != null || lote_vazios_moega != null;
+/*ALCODEEND*/}
